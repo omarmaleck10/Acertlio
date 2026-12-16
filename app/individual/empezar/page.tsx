@@ -1,160 +1,371 @@
+/**
+ * /individual/empezar
+ *
+ * Formulario de registro SIN tarjeta. El botón de envío llama a
+ * /api/individual/signup, y en caso de éxito redirige al dashboard.
+ *
+ * Reemplaza la versión anterior que creaba una Stripe Checkout Session.
+ */
+
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, GraduationCap, CheckCircle2 } from "lucide-react";
-import { INDIVIDUAL_PLAN } from "@/lib/stripe/plans";
-import { IndividualRegistrationForm } from "@/components/individual/registration-form";
 
-interface Props {
-  searchParams: { interval?: string; cancelled?: string };
-}
+type Level = "A2" | "B1" | "B2" | "C1" | "C2";
+type Interval = "monthly" | "yearly";
 
-export const metadata = {
-  title: "Empieza tu prueba gratis — Acertlio Individual",
-  description:
-    "Preparación Cambridge con simulacros Computer-Based auténticos. Empieza con 7 días de prueba y hasta 3 simulacros gratis.",
-};
+const LEVELS: { value: Level; label: string }[] = [
+  { value: "A2", label: "A2 Key (KET) · Nivel principiante" },
+  { value: "B1", label: "B1 Preliminary (PET) · Nivel intermedio" },
+  { value: "B2", label: "B2 First (FCE) · Nivel intermedio alto" },
+  { value: "C1", label: "C1 Advanced (CAE) · Nivel avanzado" },
+  { value: "C2", label: "C2 Proficiency (CPE) · Nivel dominio" },
+];
 
+const SOURCES = [
+  { value: "google", label: "Google" },
+  { value: "instagram", label: "Instagram" },
+  { value: "tiktok", label: "TikTok" },
+  { value: "friend", label: "Un amigo o familiar" },
+  { value: "academy", label: "Mi academia" },
+  { value: "other", label: "Otro" },
+];
 
-function fmtPrice(n: number): string {
-  return new Intl.NumberFormat("es-ES", {
-    style: "currency",
-    currency: "EUR",
-    minimumFractionDigits: 2,
-  }).format(n);
-}
+export default function EmpezarIndividualPage() {
+  const router = useRouter();
+  const [form, setForm] = useState({
+    full_name: "",
+    email: "",
+    password: "",
+    password2: "",
+    level: "" as Level | "",
+    source: "" as string,
+    billing_interval: "monthly" as Interval,
+    accept_terms: false,
+  });
+  const [showPwd, setShowPwd] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
+  const set = <K extends keyof typeof form>(k: K, v: (typeof form)[K]) =>
+    setForm((f) => ({ ...f, [k]: v }));
 
-export default function IndividualEmpezarPage({ searchParams }: Props) {
-  const defaultInterval =
-    searchParams.interval === "yearly" ? "yearly" : "monthly";
-  const wasCancelled = searchParams.cancelled === "1";
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
 
-  const monthly = fmtPrice(INDIVIDUAL_PLAN.monthly.price);
-  const yearly = fmtPrice(INDIVIDUAL_PLAN.yearly.price);
-  const yearlyMonthly = fmtPrice(INDIVIDUAL_PLAN.yearly.price / 12);
+    if (form.password.length < 8) {
+      setError("La contraseña debe tener al menos 8 caracteres.");
+      return;
+    }
+    if (form.password !== form.password2) {
+      setError("Las contraseñas no coinciden.");
+      return;
+    }
+    if (!form.level) {
+      setError("Elige un nivel.");
+      return;
+    }
+    if (!form.accept_terms) {
+      setError("Debes aceptar los términos y la política de privacidad.");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const res = await fetch("/api/individual/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          full_name: form.full_name.trim(),
+          email: form.email.trim().toLowerCase(),
+          password: form.password,
+          level: form.level,
+          billing_interval: form.billing_interval,
+          source: form.source || undefined,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setError(data.error || "No se pudo completar el registro.");
+        setLoading(false);
+        return;
+      }
+
+      // Éxito: el user está creado + confirmado; iniciamos sesión y vamos al dashboard
+      // Nota: el signup se hizo con service role, así que ahora hay que loguearse en cliente.
+      const { createClient } = await import("@supabase/supabase-js");
+      const sb = createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL!,
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+      );
+      const { error: signInErr } = await sb.auth.signInWithPassword({
+        email: form.email.trim().toLowerCase(),
+        password: form.password,
+      });
+      if (signInErr) {
+        // Aunque falle el login automático, la cuenta está creada
+        router.push("/login?created=1");
+        return;
+      }
+      router.push("/alumno?welcome=1");
+    } catch (e: any) {
+      setError("Error inesperado: " + (e?.message || String(e)));
+      setLoading(false);
+    }
+  }
 
   return (
-    <div className="min-h-screen bg-paper">
-      {/* Header simple */}
-      <header className="border-b border-rule bg-white">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link href="/" className="text-lg font-semibold text-ink tracking-tight">
-            Acertl<span className="text-saffron">i</span>o
-          </Link>
-          <Link
-            href="/precios"
-            className="text-xs text-muted hover:text-ink transition-colors inline-flex items-center gap-1"
-          >
-            <ArrowLeft className="h-3 w-3" />
-            Ver todos los planes
+    <main className="min-h-screen bg-paper">
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+        <div className="mb-6 flex items-center justify-between text-sm">
+          <Link href="/" className="text-navy font-bold">Acertlio</Link>
+          <Link href="/precios" className="text-muted hover:text-navy">
+            ← Ver todos los planes
           </Link>
         </div>
-      </header>
 
-      <main className="max-w-5xl mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-12">
-          {/* Columna izquierda: formulario */}
+        <div className="grid gap-8 md:grid-cols-[1fr,320px]">
+          {/* Formulario */}
           <div>
-            <div className="mb-8">
-              <p className="text-xs uppercase tracking-wider text-navy font-medium">
-                Plan Individual · Cambridge Computer-Based
-              </p>
-              <h1 className="text-3xl md:text-4xl font-semibold text-ink tracking-tight mt-1">
-                Empieza tu preparación
-              </h1>
-              <p className="text-sm text-muted mt-3 max-w-xl">
-                Rellena estos datos y en menos de 2 minutos tendrás acceso a
-                simulacros oficiales del nivel Cambridge que elijas.
-              </p>
-            </div>
-
-            {wasCancelled && (
-              <div className="mb-6 rounded border border-saffron/40 bg-saffron/10 p-3 text-sm text-ink">
-                Cancelaste el pago. Puedes volver a intentarlo cuando quieras
-                (tus datos siguen aquí).
-              </div>
-            )}
-
-            <IndividualRegistrationForm
-              defaultInterval={defaultInterval}
-              monthlyPrice={monthly}
-              yearlyPrice={yearly}
-              yearlyMonthlyEquivalent={`${yearlyMonthly}/mes`}
-            />
-
-            {/* Link a login */}
-            <p className="mt-8 text-sm text-muted text-center">
-              ¿Ya tienes cuenta?{" "}
-              <Link
-                href="/login"
-                className="text-navy hover:underline font-medium"
-              >
-                Iniciar sesión
-              </Link>
+            <p className="text-xs font-bold uppercase tracking-wider text-saffron">
+              Plan Individual · Cambridge Computer-Based
             </p>
+            <h1 className="mt-2 text-3xl font-bold text-ink sm:text-4xl">
+              Empieza tu preparación
+            </h1>
+            <p className="mt-2 text-muted">
+              Crea tu cuenta y en menos de 1 minuto tendrás acceso a los
+              simulacros de preparación del nivel Cambridge que elijas.
+              <br />
+              <strong className="text-navy">7 días gratis · sin tarjeta.</strong>
+            </p>
+
+            <form onSubmit={onSubmit} className="mt-8 space-y-6">
+              <Field label="1. ¿Cómo te llamas?">
+                <input
+                  type="text"
+                  required
+                  placeholder="Nombre y apellidos"
+                  className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-ink focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/10"
+                  value={form.full_name}
+                  onChange={(e) => set("full_name", e.target.value)}
+                />
+              </Field>
+
+              <Field label="2. Tu email" hint="Con este email accederás a tu cuenta.">
+                <input
+                  type="email"
+                  required
+                  placeholder="tu@email.com"
+                  className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-ink focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/10"
+                  value={form.email}
+                  onChange={(e) => set("email", e.target.value)}
+                />
+              </Field>
+
+              <Field label="3. Elige una contraseña">
+                <div className="relative">
+                  <input
+                    type={showPwd ? "text" : "password"}
+                    required
+                    placeholder="Mínimo 8 caracteres"
+                    minLength={8}
+                    className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 pr-12 text-ink focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/10"
+                    value={form.password}
+                    onChange={(e) => set("password", e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPwd((s) => !s)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-navy"
+                    aria-label={showPwd ? "Ocultar contraseña" : "Mostrar contraseña"}
+                  >
+                    {showPwd ? "🙈" : "👁️"}
+                  </button>
+                </div>
+              </Field>
+
+              <Field label="4. Confirma tu contraseña">
+                <input
+                  type="password"
+                  required
+                  placeholder="Repite la contraseña"
+                  minLength={8}
+                  className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-ink focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/10"
+                  value={form.password2}
+                  onChange={(e) => set("password2", e.target.value)}
+                />
+              </Field>
+
+              <Field
+                label="5. ¿Qué nivel quieres preparar?"
+                hint="Solo verás simulacros de este nivel. Podrás cambiarlo más adelante."
+              >
+                <select
+                  required
+                  className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-ink focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/10"
+                  value={form.level}
+                  onChange={(e) => set("level", e.target.value as Level)}
+                >
+                  <option value="">— Elige tu nivel —</option>
+                  {LEVELS.map((l) => (
+                    <option key={l.value} value={l.value}>
+                      {l.label}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+
+              <Field label="6. ¿Cómo nos has conocido? (opcional)">
+                <select
+                  className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-ink focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/10"
+                  value={form.source}
+                  onChange={(e) => set("source", e.target.value)}
+                >
+                  <option value="">— Elige una opción —</option>
+                  {SOURCES.map((s) => (
+                    <option key={s.value} value={s.value}>
+                      {s.label}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+
+              <Field label="7. ¿Mensualmente o anualmente? (verás el precio después del trial)">
+                <div className="grid grid-cols-2 gap-3">
+                  <IntervalBtn
+                    selected={form.billing_interval === "monthly"}
+                    onClick={() => set("billing_interval", "monthly")}
+                    title="Mensual"
+                    subtitle="14,95 € /mes"
+                  />
+                  <IntervalBtn
+                    selected={form.billing_interval === "yearly"}
+                    onClick={() => set("billing_interval", "yearly")}
+                    title="Anual"
+                    subtitle="149,50 € · 2 meses gratis"
+                    badge="−2 MESES"
+                  />
+                </div>
+              </Field>
+
+              <label className="flex items-start gap-3 text-sm text-ink">
+                <input
+                  type="checkbox"
+                  required
+                  checked={form.accept_terms}
+                  onChange={(e) => set("accept_terms", e.target.checked)}
+                  className="mt-1"
+                />
+                <span>
+                  Acepto los <Link href="/legal/terminos" className="underline">términos y condiciones</Link>{" "}
+                  y la <Link href="/legal/privacidad" className="underline">política de privacidad</Link>.
+                </span>
+              </label>
+
+              {error && (
+                <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                  {error}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full rounded-lg bg-navy px-6 py-4 text-base font-bold text-white hover:bg-navy/90 disabled:opacity-60"
+              >
+                {loading ? "Creando tu cuenta…" : "Crear mi cuenta gratis →"}
+              </button>
+
+              <p className="text-center text-xs text-muted">
+                Sin tarjeta · sin permanencia · podrás cancelar en cualquier momento desde tu panel.
+              </p>
+            </form>
           </div>
 
-          {/* Columna derecha: benefits (sticky) */}
-          <aside className="lg:sticky lg:top-8 lg:self-start">
-            <div className="rounded-lg border border-rule bg-white p-6">
-              <div className="flex items-center gap-2 mb-4">
-                <GraduationCap className="h-5 w-5 text-saffron" />
-                <p className="text-sm font-semibold text-ink">
-                  Qué incluye tu plan
-                </p>
-              </div>
-              <ul className="space-y-3 text-sm">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-ok flex-shrink-0 mt-0.5" />
-                  <span className="text-ink">
-                    Simulacros ilimitados del nivel elegido
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-ok flex-shrink-0 mt-0.5" />
-                  <span className="text-ink">
-                    Interfaz idéntica al examen oficial Computer-Based
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-ok flex-shrink-0 mt-0.5" />
-                  <span className="text-ink">
-                    Autocorrección instantánea de Reading
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-ok flex-shrink-0 mt-0.5" />
-                  <span className="text-ink">
-                    Guarda tus respuestas de Writing para futura corrección
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-ok flex-shrink-0 mt-0.5" />
-                  <span className="text-ink">
-                    Cancela cuando quieras, sin permanencia
-                  </span>
-                </li>
-              </ul>
-
-              <hr className="my-5 border-rule" />
-
-              <p className="text-xs text-muted leading-relaxed">
-                <strong className="text-ink">7 días de prueba gratis</strong>{" "}
-                con hasta 3 simulacros. Sin cobro hasta el día 8.
-              </p>
+          {/* Caja lateral */}
+          <aside className="h-fit space-y-4 rounded-xl border border-slate-200 bg-white p-6">
+            <h2 className="text-sm font-bold text-navy">🎓 Qué incluye tu plan</h2>
+            <ul className="space-y-2 text-sm text-ink">
+              <li>✓ Simulacros ilimitados del nivel elegido</li>
+              <li>✓ Interfaz Computer-Based alineada con el examen oficial</li>
+              <li>✓ Autocorrección instantánea de Reading</li>
+              <li>✓ Primera corrección IA del Writing (menos de 1 minuto)</li>
+              <li>✓ Cancela cuando quieras, sin permanencia</li>
+            </ul>
+            <div className="rounded-lg bg-paper px-4 py-3 text-xs text-ink">
+              <strong>7 días de prueba gratis</strong> con hasta 3 simulacros.
+              <br />
+              No pedimos tarjeta hasta que decidas seguir.
             </div>
-
-            <p className="text-xs text-muted text-center mt-4">
+            <p className="text-xs text-muted">
               ¿Eres de una academia?{" "}
-              <Link
-                href="/precios"
-                className="text-navy underline hover:text-ink"
-              >
+              <Link href="/precios" className="underline">
                 Ver planes para academias
               </Link>
             </p>
           </aside>
         </div>
-      </main>
+      </div>
+    </main>
+  );
+}
+
+function Field({
+  label,
+  hint,
+  children,
+}: {
+  label: string;
+  hint?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-ink">
+        {label}
+      </label>
+      {children}
+      {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
     </div>
+  );
+}
+
+function IntervalBtn({
+  selected,
+  onClick,
+  title,
+  subtitle,
+  badge,
+}: {
+  selected: boolean;
+  onClick: () => void;
+  title: string;
+  subtitle: string;
+  badge?: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`relative rounded-lg border-2 px-4 py-3 text-left transition ${
+        selected
+          ? "border-navy bg-navy/5"
+          : "border-slate-200 hover:border-slate-300"
+      }`}
+    >
+      {badge && (
+        <span className="absolute right-2 top-2 rounded bg-saffron px-2 py-0.5 text-[10px] font-bold text-white">
+          {badge}
+        </span>
+      )}
+      <div className="text-xs font-bold uppercase tracking-wider text-muted">
+        {title}
+      </div>
+      <div className="mt-1 text-lg font-bold text-navy">{subtitle}</div>
+    </button>
   );
 }

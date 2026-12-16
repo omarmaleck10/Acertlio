@@ -1,0 +1,167 @@
+═══════════════════════════════════════════════════════════════
+    REGISTRO INDIVIDUAL SIN TARJETA · PARCHE COMPLETO
+    16 dic 2026
+═══════════════════════════════════════════════════════════════
+
+PROBLEMA QUE RESUELVE
+─────────────────────
+1. El checkout de Stripe se queda esperando → está en modo TEST
+   en producción. Las tarjetas reales son rechazadas.
+2. El marketing promete "sin tarjeta" pero el flujo exigía tarjeta.
+3. Nadie puede registrarse ahora mismo como alumno individual.
+
+QUÉ CAMBIA EL FLUJO
+───────────────────
+ANTES: formulario → POST a API → Stripe Checkout con tarjeta
+       obligatoria → vuelta a la web.
+
+AHORA: formulario → POST a API → cuenta creada en Supabase +
+       subscription 'trialing' en BD sin Stripe → login
+       automático → dashboard.
+
+La tarjeta solo se pide cuando el alumno quiera (día 1, día 7,
+nunca). Se añade desde /alumno/facturacion con un botón
+"Añadir tarjeta". Se preserva el tiempo restante del trial.
+
+
+┌─────────────────────────────────────────────────────────────┐
+│  ARCHIVOS DEL ZIP                                           │
+└─────────────────────────────────────────────────────────────┘
+
+📄 app/api/individual/signup/route.ts    ← NUEVO endpoint (sustituye al antiguo)
+📄 app/api/billing/activate/route.ts     ← NUEVO endpoint
+📄 app/individual/empezar/page.tsx       ← REESCRITO (SUSTITUYE el antiguo)
+📄 app/alumno/facturacion/page.tsx       ← REESCRITO
+📄 components/billing/ActivateButton.tsx ← NUEVO componente
+
+Son 5 archivos. Marave sabrá dónde van.
+
+
+┌─────────────────────────────────────────────────────────────┐
+│  CÓMO APLICAR                                               │
+└─────────────────────────────────────────────────────────────┘
+
+PASO 1 · SUBIR LOS ARCHIVOS AL REPO
+───────────────────────────────────
+Cópialos a las rutas exactas que ves en el ZIP. Es importante
+sustituir:
+  - app/individual/empezar/page.tsx (el antiguo iba a Stripe)
+  - app/api/individual/signup/route.ts (si existía con otra lógica)
+
+Los otros 3 son nuevos.
+
+PASO 2 · VARIABLES DE ENTORNO EN VERCEL
+───────────────────────────────────────
+Verifica que en Vercel → acertlio-production → Settings →
+Environment Variables tienes TODAS estas:
+
+  NEXT_PUBLIC_SUPABASE_URL          (ya lo tienes)
+  NEXT_PUBLIC_SUPABASE_ANON_KEY     (ya lo tienes)
+  SUPABASE_SERVICE_ROLE_KEY         (ya lo tienes)
+  NEXT_PUBLIC_BASE_URL              https://acertlio.com
+  STRIPE_SECRET_KEY                 (solo necesaria para /api/billing/activate)
+  STRIPE_PRICE_PLAN_INDIVIDUAL_MONTHLY
+  STRIPE_PRICE_PLAN_INDIVIDUAL_YEARLY
+
+NOTA SOBRE STRIPE: con este parche, el registro YA NO depende
+de Stripe. Así que aunque Stripe siga en test, los usuarios
+PODRÁN registrarse sin problemas. La llamada a Stripe solo pasa
+cuando pulsen "Añadir tarjeta" desde el panel. Cuando pases a
+modo live (cambiar sk_test_ → sk_live_), también funcionará.
+
+PASO 3 · COMMIT Y DEPLOY
+────────────────────────
+Mensaje de commit:
+  "fix: registro individual sin tarjeta · stripe diferido a
+   /alumno/facturacion"
+
+Vercel compila y despliega.
+
+PASO 4 · PRUEBA EN INCÓGNITO
+────────────────────────────
+Abre https://acertlio.com/individual/empezar en modo incógnito.
+
+[ ] Rellena el formulario con un email real (puedes usar
+    tu+test1@gmail.com).
+[ ] Pulsa "Crear mi cuenta gratis →".
+[ ] Debe redirigir a /alumno?welcome=1 (sin pasar por Stripe).
+[ ] En la BD, debes ver:
+    - 1 fila nueva en auth.users
+    - 1 fila nueva en profiles (role=student, current_level=X)
+    - 1 fila nueva en subscriptions (status=trialing, sin stripe_)
+[ ] Entra en /alumno/facturacion. Debe aparecer el plan + los
+    7 días restantes + un botón "Añadir tarjeta".
+[ ] El botón "Añadir tarjeta" crea una Stripe Checkout Session
+    con trial_end preservado (comprueba que Stripe muestra "0€
+    hoy, X,XX€ después del Y de dic").
+
+
+┌─────────────────────────────────────────────────────────────┐
+│  NOTA: STRIPE TEST VS LIVE                                  │
+└─────────────────────────────────────────────────────────────┘
+
+El parche NO depende de que Stripe esté en modo live para
+el registro. Los alumnos individuales pueden registrarse YA
+sin tocar Stripe.
+
+Pero para cobrar de verdad cuando terminen el trial o cuando
+añadan tarjeta, necesitas pasar a modo live:
+
+1. Dashboard Stripe → arriba derecha → switch a "Live mode"
+2. Developers → API keys → copia la Secret key (sk_live_...)
+3. Crea los productos Individual (mensual y anual) en modo live
+4. En Vercel, sustituye:
+   - STRIPE_SECRET_KEY = sk_live_...
+   - STRIPE_PRICE_PLAN_INDIVIDUAL_MONTHLY = price_...
+   - STRIPE_PRICE_PLAN_INDIVIDUAL_YEARLY = price_...
+5. Redeploy.
+
+El mismo cambio hay que hacerlo para las claves de academias.
+
+
+┌─────────────────────────────────────────────────────────────┐
+│  SI ALGO NO VA                                              │
+└─────────────────────────────────────────────────────────────┘
+
+ERROR "Ya existe una cuenta con ese email"
+→ El email está registrado en auth.users. Pide otro email o
+  recupera la cuenta.
+
+ERROR "No se pudo crear el perfil: new row violates row-level
+      security policy"
+→ Probablemente el servicio no tiene permisos. Comprueba que
+  SUPABASE_SERVICE_ROLE_KEY está correctamente configurada.
+
+El registro funciona pero no se crea subscription
+→ El endpoint NO rompe el flujo si la subscription falla. El
+  error aparece en los logs de Vercel. Normalmente es que falta
+  alguna columna. La actual estructura funciona con los campos
+  que el parche usa.
+
+/alumno/facturacion da 404
+→ El archivo page.tsx debe estar en app/alumno/facturacion/
+  (con la carpeta facturacion/ dentro de alumno/).
+
+
+┌─────────────────────────────────────────────────────────────┐
+│  QUÉ VIENE DESPUÉS (SUGERIDO)                               │
+└─────────────────────────────────────────────────────────────┘
+
+CRON DE AVISOS DE FIN DE TRIAL
+Añadir un cron que a los 5 días del alta envíe email: "tu
+trial termina en 2 días, añade tarjeta para seguir". Se puede
+hacer con un endpoint /api/cron/trial-reminders que Vercel
+llame a diario.
+
+AUTO-CANCEL AL FINAL DEL TRIAL
+Cuando current_period_end pasa y stripe_subscription_id es
+null, pasar status a 'cancelled' automáticamente (otro cron, o
+un trigger en Supabase).
+
+PORTAL DE CLIENTE PARA LOS QUE YA PAGAN
+Endpoint /api/billing/portal que abre el Stripe Customer Portal
+para cambiar tarjeta, ver facturas, cancelar.
+
+═══════════════════════════════════════════════════════════════
+      Acertlio · Fix registro sin tarjeta · 16 dic 2026
+═══════════════════════════════════════════════════════════════
