@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   title:
     "Examen Cambridge por ordenador (Computer-Based): guía y simulacros | Acertlio",
   description:
-    "Todo sobre el examen Cambridge por ordenador: qué es, diferencias con el formato papel, ventajas del computer-based y cómo prepararte con simulacros idénticos al formato oficial. B1, B2, C1 y C2.",
+    "Todo sobre el examen Cambridge por ordenador: qué es, diferencias con el formato papel, ventajas del computer-based y cómo prepararte con simulacros con el mismo formato oficial. B1, B2, C1 y C2.",
   alternates: { canonical: "/examen-cambridge-computer-based" },
   keywords: [
     "examen cambridge por ordenador",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title:
       "Examen Cambridge por ordenador — guía completa y simulacros | Acertlio",
     description:
-      "Diferencias con el papel, ventajas del formato digital y simulacros idénticos al examen oficial.",
+      "Diferencias con el papel, ventajas del formato digital y simulacros con el mismo formato.",
     url: "/examen-cambridge-computer-based",
     type: "article",
   },
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Examen Cambridge por ordenador: guía y simulacros",
     description:
-      "Diferencias con papel, ventajas y simulacros con formato idéntico. B1 a C2.",
+      "Diferencias con papel, ventajas y simulacros con el mismo formato. B1 a C2.",
   },
 };
 
@@ -162,7 +162,7 @@ const faqs = [
   },
   {
     q: "¿Puedo practicar el formato ordenador en casa?",
-    a: "Sí. Nuestros simulacros reproducen exactamente la interfaz oficial: temporizador, editor de Writing con contador de palabras, marcado de preguntas, navegación entre partes. Cuando llegues al examen real, la pantalla no será ninguna sorpresa.",
+    a: "Sí. Nuestros simulacros reproducen ese entorno: temporizador, editor de Writing con contador de palabras, marcado de preguntas, navegación entre partes. Cuando llegues al examen real, la pantalla no será ninguna sorpresa.",
   },
   {
     q: "¿Y si me quedo sin batería o falla el ordenador durante el examen?",
@@ -216,7 +216,7 @@ const jsonLd = {
       headline:
         "Examen Cambridge por ordenador (Computer-Based): guía completa y simulacros",
       description:
-        "Todo sobre el examen Cambridge por ordenador: diferencias con el formato papel, ventajas del computer-based y cómo prepararte con simulacros idénticos.",
+        "Todo sobre el examen Cambridge por ordenador: diferencias con el formato papel, ventajas del computer-based y cómo prepararte con simulacros del mismo formato.",
       author: {
         "@type": "Organization",
         name: "Acertlio",
@@ -290,8 +290,8 @@ export default function ComputerBasedPage() {
                     Cambridge en formato computer-based
                   </strong>
                   . Aquí te contamos qué es, en qué se diferencia del papel,
-                  qué ventajas tiene y cómo practicar con simulacros idénticos
-                  al formato oficial.
+                  qué ventajas tiene y cómo practicar con simulacros con el
+                  mismo formato.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link href="/empezar">
@@ -309,7 +309,7 @@ export default function ComputerBasedPage() {
                 <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted">
                   <span className="flex items-center gap-2">
                     <Check className="h-4 w-4 text-ok" />
-                    Interfaz idéntica al oficial
+                    Mismo formato que el examen
                   </span>
                   <span className="flex items-center gap-2">
                     <Check className="h-4 w-4 text-ok" />
@@ -591,7 +591,7 @@ export default function ComputerBasedPage() {
                 Cómo prepararte
               </p>
               <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                Simulacros con formato idéntico al examen real.
+                Simulacros con el mismo formato que el examen real.
               </h2>
               <p className="mt-4 text-muted leading-relaxed">
                 La única forma de estar preparado para el formato computer-based
@@ -610,8 +610,8 @@ export default function ComputerBasedPage() {
                 },
                 {
                   n: "02",
-                  t: "Haz simulacros con la interfaz oficial",
-                  b: "Formato idéntico al examen real. Timing real, editor completo, todo.",
+                  t: "Haz simulacros en formato ordenador",
+                  b: "Mismo formato que el examen real. Timing real, editor completo, todo.",
                 },
                 {
                   n: "03",

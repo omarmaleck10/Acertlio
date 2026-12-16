@@ -412,7 +412,7 @@ export default function Post() {
                 </p>
                 <p className="text-sm text-muted mt-2">
                   7 días de trial. Sin tarjeta. Formato computer-based
-                  idéntico al examen oficial.
+                  con el formato del examen.
                 </p>
               </div>
               <Link href="/preparacion-b2-first-online" className="flex-shrink-0">

@@ -63,8 +63,9 @@ export function LevelLandingPage({ config }: Props) {
                 Estructura del examen {config.levelShort}
               </h2>
               <p className="mt-3 text-muted">
-                {config.totalDuration}. Todas las partes se practican con la misma
-                interfaz oficial de Cambridge Computer-Based.
+                {config.totalDuration}. En Acertlio ya puedes practicar las partes de
+                Reading, Use of English y Writing en formato Computer-Based. Listening llegará
+                próximamente; Speaking se practica en clase.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -189,7 +190,7 @@ export function LevelLandingPage({ config }: Props) {
               Empieza a preparar tu {config.levelShort} hoy
             </h2>
             <p className="mt-4 text-white/80 leading-relaxed">
-              Prueba gratis 14 días. Sin tarjeta hasta el final del periodo de prueba.
+              Prueba gratis 7 días, sin tarjeta.
               Cancela cuando quieras.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -210,6 +211,12 @@ export function LevelLandingPage({ config }: Props) {
             </div>
           </div>
         </section>
+
+        <p className="bg-paper px-6 py-4 text-center text-xs text-muted">
+          Acertlio es una plataforma independiente de preparación. No está
+          afiliada ni autorizada por Cambridge University Press &amp;
+          Assessment.
+        </p>
       </main>
       <MarketingFooter />
     </>

@@ -218,7 +218,7 @@ const faqs = [
   },
   {
     q: "¿La corrección de la IA es tan precisa como la de un profesor Cambridge examiner?",
-    a: "La correlación con puntuaciones de examiners humanos es alta (Anthropic reporta >85% en tareas de scoring similar) pero no es idéntica. Un examiner humano capta matices que la IA puede pasar por alto. Nuestra recomendación: usar la IA para practicar rápidamente muchas veces, y contrastar con un profesor una o dos veces antes del examen.",
+    a: "No. Es una primera corrección orientativa, útil para practicar muchas veces, pero no sustituye a un examinador: un examinador humano capta matices que la IA puede pasar por alto. Nuestra recomendación: usar la IA para practicar rápidamente muchas veces, y contrastar con un profesor una o dos veces antes del examen.",
   },
   {
     q: "¿Qué niveles Cambridge cubre?",

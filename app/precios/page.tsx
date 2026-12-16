@@ -13,12 +13,12 @@ import { PricingTabs } from "@/components/marketing/pricing-tabs";
 export const metadata: Metadata = {
   title: "Precios — desde 14,95 €/mes",
   description:
-    "Planes para academias de inglés (Starter, Pro, Business, Enterprise) y para alumnos que se preparan por su cuenta. Prueba gratis 14 días sin permanencia.",
+    "Planes para academias de inglés (Starter, Pro, Business, Enterprise) y para alumnos que se preparan por su cuenta. Prueba gratis: 7 días para alumnos y 14 para academias, sin permanencia.",
   alternates: { canonical: "/precios" },
   openGraph: {
     title: "Precios de Acertlio",
     description:
-      "Planes para academias y alumnos. Prueba gratis 14 días, sin permanencia.",
+      "Planes para academias y alumnos. Prueba gratis 7 días (alumnos) o 14 días (academias).",
     url: "/precios",
   },
 };

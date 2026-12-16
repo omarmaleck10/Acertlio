@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   title:
     "Simulacros Cambridge para academias con corrección IA | Acertlio",
   description:
-    "La plataforma de simulacros Cambridge Computer-Based para academias de idiomas. Ahorra 10h/semana en corrección de Writings con IA. Panel del profesor, gestión multi-grupo, informes de progreso. Solicita una demo gratis.",
+    "La plataforma de simulacros Cambridge Computer-Based para academias de idiomas. Menos tiempo de corrección de Writings gracias a la IA. Panel del profesor, gestión multi-grupo, informes de progreso. Solicita una demo gratis.",
   alternates: { canonical: "/academias" },
   keywords: [
     "plataforma simulacros academia inglés",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title:
       "La plataforma de simulacros Cambridge para tu academia — Acertlio",
     description:
-      "Ahorra 10h/semana corrigiendo Writings con IA. Panel del profesor + gestión multi-grupo. Solicita demo gratuita.",
+      "Menos tiempo corrigiendo Writings con IA. Panel del profesor + gestión multi-grupo. Solicita demo gratuita.",
     url: "/academias",
     type: "website",
   },
@@ -53,12 +53,12 @@ export const metadata: Metadata = {
 const benefits = [
   {
     icon: Clock,
-    title: "Ahorra 10 horas a la semana por profesor",
-    body: "El Reading, Use of English y Listening se corrigen solos. El Writing, con IA en 30 segundos usando la rúbrica oficial Cambridge. Tus profesores se dedican a enseñar, no a poner cruces.",
+    title: "Menos tiempo en corrección repetitiva",
+    body: "El Reading y el Use of English se corrigen solos. El Writing recibe una primera corrección con IA en menos de un minuto, con los criterios de Cambridge, que el profesor revisa. Tus profesores se dedican a enseñar, no a poner cruces.",
   },
   {
     icon: Sparkles,
-    title: "Corrección de Writing con IA — rúbrica oficial",
+    title: "Corrección de Writing con IA — criterios de Cambridge",
     body: "Content, Communicative Achievement, Organisation y Language. Puntuación 0–20 según rúbrica Cambridge, con feedback específico en español y sugerencias de mejora.",
   },
   {
@@ -73,8 +73,8 @@ const benefits = [
   },
   {
     icon: ClipboardCheck,
-    title: "Formato idéntico al examen real por ordenador",
-    body: "Interfaz computer-based clavada al examen oficial. Cuando tus alumnos lleguen al día D, la pantalla no será una sorpresa. Bajan los nervios, sube la nota.",
+    title: "El mismo formato que el examen por ordenador",
+    body: "Interfaz computer-based con la estructura, los tipos de pregunta y los tiempos del examen de Cambridge. Cuando tus alumnos lleguen al día D, la pantalla no será una sorpresa. Bajan los nervios, sube la nota.",
   },
   {
     icon: Shield,
@@ -174,7 +174,7 @@ const faqs = [
   },
   {
     q: "¿Qué niveles Cambridge cubrís?",
-    a: "A2 Key, B1 Preliminary, B2 First, C1 Advanced y C2 Proficiency. Con al menos 3 mocks completos por nivel — muy pronto ampliamos con Listening.",
+    a: "A2 Key, B1 Preliminary, B2 First, C1 Advanced y C2 Proficiency. 3 mocks por nivel de A2 a C1 y 1 en C2 (ampliándose). Listening llegará próximamente.",
   },
 ];
 
@@ -239,10 +239,10 @@ export default function AcademiasPage() {
                 La plataforma de simulacros Cambridge para tu academia.
               </h1>
               <p className="mt-6 text-lg text-muted leading-relaxed max-w-2xl">
-                Simulacros oficiales de A2 a C2 en formato computer-based, con
-                corrección de Writing por IA usando la rúbrica Cambridge. Tus
-                profesores ahorran 10 horas a la semana. Tus alumnos aprueban
-                con más nota.
+                Simulacros de preparación de A2 a C2 en formato computer-based, con
+                corrección de Writing por IA con los criterios de Cambridge.
+                Tus profesores dedican menos tiempo a corregir y más a
+                enseñar.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/contacto">

@@ -35,14 +35,14 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     levelFull: "A2 Key (KET)",
     levelShort: "A2 Key",
     cefrLevel: "A2 (elemental)",
-    metaTitle: "Preparación A2 Key online — Simulacros oficiales | Acertlio",
+    metaTitle: "Preparación A2 Key online — Simulacros de preparación | Acertlio",
     metaDescription:
-      "Prepara el examen Cambridge A2 Key online con simulacros oficiales. Interfaz Computer-Based idéntica al examen real. Corrección automática instantánea. Ideal para academias y alumnos.",
+      "Prepara el examen Cambridge A2 Key online con simulacros de preparación. Formato Computer-Based como el del examen. Corrección automática instantánea. Ideal para academias y alumnos.",
     hero: {
       kicker: "A2 Key · KET",
-      title: "Prepara tu A2 Key online con simulacros oficiales",
+      title: "Prepara tu A2 Key online con simulacros de preparación",
       subtitle:
-        "Todo el examen A2 Key Cambridge en un entorno idéntico al oficial: Reading, Writing, Listening y Speaking. Practica cuando quieras, recibe corrección al instante.",
+        "Simulacros A2 Key en formato Computer-Based: Reading y Writing con corrección al instante. Listening, próximamente.",
     },
     examParts: [
       {
@@ -66,11 +66,11 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     whoIsItFor: [
       "Alumnos que se preparan para el A2 Key en una academia",
       "Estudiantes que quieren certificar su A2 por su cuenta",
-      "Profesores particulares que buscan simulacros oficiales para sus alumnos",
+      "Profesores particulares que buscan simulacros de preparación para sus alumnos",
       "Colegios bilingües que preparan a sus estudiantes al A2 Key for Schools",
     ],
     benefits: [
-      "Interfaz Computer-Based idéntica al examen oficial de Cambridge",
+      "Formato Computer-Based con la estructura del examen de Cambridge",
       "Corrección instantánea de Reading con nota Cambridge English Scale",
       "Rúbrica oficial en el Writing para saber cómo evalúa Cambridge",
       "Simulacros repetibles: practica cada mock las veces que necesites",
@@ -107,14 +107,14 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     levelShort: "B1 Preliminary",
     cefrLevel: "B1 (intermedio)",
     metaTitle:
-      "Preparación B1 Preliminary online — Simulacros oficiales | Acertlio",
+      "Preparación B1 Preliminary online — Simulacros de preparación | Acertlio",
     metaDescription:
-      "Prepara el examen Cambridge B1 Preliminary (PET) online. Simulacros con la interfaz Computer-Based oficial. Corrección automática con Cambridge English Scale y feedback pedagógico.",
+      "Prepara el examen Cambridge B1 Preliminary (PET) online. Simulacros en formato Computer-Based. Corrección automática con Cambridge English Scale y feedback pedagógico.",
     hero: {
       kicker: "B1 Preliminary · PET",
-      title: "Prepara tu B1 Preliminary con simulacros oficiales",
+      title: "Prepara tu B1 Preliminary con simulacros de preparación",
       subtitle:
-        "El examen B1 Preliminary completo en interfaz Computer-Based idéntica al oficial. Reading & Writing, Listening y Speaking. Corrección instantánea, sin espera.",
+        "Simulacros B1 Preliminary en formato Computer-Based: Reading y Writing con corrección instantánea. Listening, próximamente.",
     },
     examParts: [
       {
@@ -147,7 +147,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
       "Colegios que preparan al B1 Preliminary for Schools",
     ],
     benefits: [
-      "Interfaz idéntica al Computer-Based oficial de Cambridge",
+      "Formato Computer-Based con la estructura del examen de Cambridge",
       "Corrección instantánea con nota Cambridge English Scale",
       "Rúbrica oficial de Cambridge para el Writing",
       "Feedback pedagógico: sabe dónde estás fallando y qué mejorar",
@@ -175,14 +175,14 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     levelFull: "B2 First (FCE)",
     levelShort: "B2 First",
     cefrLevel: "B2 (intermedio alto)",
-    metaTitle: "Preparación B2 First (FCE) online — Simulacros oficiales | Acertlio",
+    metaTitle: "Preparación B2 First (FCE) online — Simulacros de preparación | Acertlio",
     metaDescription:
-      "Prepara el examen Cambridge B2 First (FCE) online con simulacros oficiales. Reading, Use of English, Writing, Listening y Speaking en interfaz Computer-Based idéntica al examen real.",
+      "Prepara el examen Cambridge B2 First (FCE) online con simulacros de preparación. Reading, Use of English y Writing en formato Computer-Based.",
     hero: {
       kicker: "B2 First · FCE",
-      title: "Prepara tu B2 First online con simulacros oficiales",
+      title: "Prepara tu B2 First online con simulacros de preparación",
       subtitle:
-        "El B2 First completo en interfaz Computer-Based idéntica al examen real. 5 partes evaluadas con Cambridge English Scale y corrección instantánea.",
+        "Simulacros B2 First en formato Computer-Based: Reading & Use of English y Writing, con resultado en Cambridge English Scale. Listening, próximamente.",
     },
     examParts: [
       {
@@ -215,7 +215,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
       "Colegios y bachilleratos con programas B2 First for Schools",
     ],
     benefits: [
-      "Interfaz Computer-Based idéntica al examen oficial",
+      "Formato Computer-Based con la estructura del examen",
       "Corrección automática con Cambridge English Scale",
       "Rúbrica oficial en el Writing (4 criterios × 5 puntos)",
       "Feedback pedagógico personalizado en Reading y Use of English",
@@ -244,14 +244,14 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     levelShort: "C1 Advanced",
     cefrLevel: "C1 (avanzado)",
     metaTitle:
-      "Preparación C1 Advanced (CAE) online — Simulacros oficiales | Acertlio",
+      "Preparación C1 Advanced (CAE) online — Simulacros de preparación | Acertlio",
     metaDescription:
-      "Prepara el examen Cambridge C1 Advanced (CAE) online. Simulacros con la interfaz Computer-Based oficial, corrección automática Cambridge English Scale y feedback pedagógico.",
+      "Prepara el examen Cambridge C1 Advanced (CAE) online. Simulacros en formato Computer-Based, corrección automática Cambridge English Scale y feedback pedagógico.",
     hero: {
       kicker: "C1 Advanced · CAE",
-      title: "Prepara tu C1 Advanced con simulacros oficiales",
+      title: "Prepara tu C1 Advanced con simulacros de preparación",
       subtitle:
-        "El C1 Advanced completo en interfaz Computer-Based idéntica al examen real. Reading, Use of English, Writing, Listening y Speaking evaluados con Cambridge English Scale.",
+        "Simulacros C1 Advanced en formato Computer-Based: Reading & Use of English y Writing, con resultado en Cambridge English Scale. Listening, próximamente.",
     },
     examParts: [
       {
@@ -285,7 +285,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
       "Alumnos de academias con clases enfocadas al CAE",
     ],
     benefits: [
-      "Interfaz Computer-Based idéntica al examen oficial",
+      "Formato Computer-Based con la estructura del examen",
       "Corrección automática con Cambridge English Scale (160-210)",
       "Rúbrica oficial Cambridge para el Writing",
       "Feedback pedagógico: sabe qué grammar/vocabulary trabajar",
@@ -314,14 +314,14 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     levelShort: "C2 Proficiency",
     cefrLevel: "C2 (dominio)",
     metaTitle:
-      "Preparación C2 Proficiency (CPE) online — Simulacros oficiales | Acertlio",
+      "Preparación C2 Proficiency (CPE) online — Simulacros de preparación | Acertlio",
     metaDescription:
-      "Prepara el examen Cambridge C2 Proficiency (CPE) online con simulacros oficiales. El nivel más alto de Cambridge en interfaz Computer-Based con corrección automática.",
+      "Prepara el examen Cambridge C2 Proficiency (CPE) online con simulacros de preparación. El nivel más alto de Cambridge en interfaz Computer-Based con corrección automática.",
     hero: {
       kicker: "C2 Proficiency · CPE",
-      title: "Prepara tu C2 Proficiency online con simulacros oficiales",
+      title: "Prepara tu C2 Proficiency online con simulacros de preparación",
       subtitle:
-        "El nivel más alto de Cambridge en interfaz Computer-Based idéntica al examen real. Reading, Use of English, Writing, Listening y Speaking con corrección instantánea.",
+        "El nivel más alto de Cambridge en formato Computer-Based: Reading & Use of English y Writing con corrección instantánea. Listening, próximamente.",
     },
     examParts: [
       {
@@ -354,7 +354,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
       "Profesionales en entornos internacionales de alto nivel",
     ],
     benefits: [
-      "Interfaz Computer-Based idéntica al examen oficial",
+      "Formato Computer-Based con la estructura del examen",
       "Corrección automática con Cambridge English Scale (180-230)",
       "Rúbrica oficial Cambridge del Writing",
       "Feedback pedagógico específico para nivel proficiency",

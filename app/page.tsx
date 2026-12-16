@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   title:
     "Simulacros Cambridge online con corrección IA del Writing | Acertlio",
   description:
-    "Prepara tu B2 First, C1 Advanced o C2 Proficiency con simulacros reales Computer-Based y corrección IA del Writing en 30 segundos según rúbrica oficial Cambridge. Para alumnos y academias. Trial 7 días gratis.",
+    "Prepara tu B2 First, C1 Advanced o C2 Proficiency con simulacros de preparación Computer-Based y corrección IA del Writing en menos de un minuto con los criterios de Cambridge. Para alumnos y academias. Trial 7 días gratis.",
   alternates: { canonical: "/" },
   keywords: [
     "simulacros cambridge online",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title:
       "Simulacros Cambridge Computer-Based con corrección IA — Acertlio",
     description:
-      "Prepara Cambridge con simulacros reales por ordenador. Corrección IA del Writing en 30 segundos. Trial 7 días.",
+      "Prepara Cambridge con simulacros por ordenador. Corrección IA del Writing en menos de un minuto. Prueba 7 días gratis.",
     url: "/",
     type: "website",
   },
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     title:
       "Simulacros Cambridge online con corrección IA — Acertlio",
     description:
-      "Simulacros oficiales A2-C2 en formato computer-based. Corrección IA del Writing en 30 segundos.",
+      "Simulacros de preparación A2-C2 en formato computer-based. Corrección IA del Writing en menos de un minuto.",
   },
 };
 
@@ -158,8 +158,8 @@ const levels = [
 const features = [
   {
     icon: Monitor,
-    title: "Formato idéntico al examen real",
-    body: "Interfaz computer-based clavada al oficial de Cambridge. Cuando tus alumnos lleguen al día D, la pantalla no será una sorpresa.",
+    title: "El mismo formato que el examen por ordenador",
+    body: "Interfaz computer-based con la misma estructura, tipos de pregunta y tiempos que el examen de Cambridge. Cuando tus alumnos lleguen al día D, la pantalla no será una sorpresa.",
   },
   {
     icon: Sparkles,
@@ -169,7 +169,7 @@ const features = [
   {
     icon: Clock,
     title: "Cronómetro exacto por parte",
-    body: "Tiempos oficiales del examen por sección. Avisos en el último cuarto. Reading, Use of English y Listening auto-corregidos al instante.",
+    body: "Tiempos oficiales del examen por sección. Avisos en el último cuarto. Reading y Use of English auto-corregidos al instante.",
   },
   {
     icon: BarChart3,
@@ -198,11 +198,11 @@ const faqs = [
   },
   {
     q: "¿Los simulacros son iguales al examen oficial de Cambridge?",
-    a: "El formato, la interfaz y los tiempos son idénticos al examen Computer-Based oficial. El contenido es original de Acertlio (no reproducimos exámenes oficiales) pero sigue estrictamente la estructura, los tipos de pregunta y la rúbrica de puntuación oficial.",
+    a: "Siguen la misma estructura, los mismos tipos de pregunta y los mismos tiempos que el examen Computer-Based de Cambridge. El contenido es original de Acertlio (no reproducimos exámenes oficiales). Acertlio es una plataforma independiente: no está afiliada ni autorizada por Cambridge University Press & Assessment.",
   },
   {
     q: "¿Cómo funciona la corrección IA del Writing?",
-    a: "En cuanto envías el Writing, la IA lo analiza siguiendo la rúbrica oficial Cambridge sobre 4 criterios (Content, Communicative Achievement, Organisation, Language). En 30 segundos te da puntuación de 0-20 y feedback específico en español con sugerencias de mejora.",
+    a: "En cuanto envías el Writing, la IA lo analiza siguiendo la rúbrica oficial Cambridge sobre 4 criterios (Content, Communicative Achievement, Organisation, Language). En menos de un minuto te da una puntuación orientativa de 0-20 y feedback específico en español con sugerencias de mejora.",
   },
   {
     q: "¿Puedo usarlo si soy un alumno individual sin academia?",
@@ -264,10 +264,10 @@ export default function HomePage() {
                 Prepara tu <strong className="text-ink">B2 First</strong>,{" "}
                 <strong className="text-ink">C1 Advanced</strong> o{" "}
                 <strong className="text-ink">C2 Proficiency</strong> con
-                simulacros reales en formato computer-based. La IA corrige tus
-                Writings en <strong className="text-ink">30 segundos</strong>{" "}
-                con la rúbrica oficial Cambridge. Trial 7 días gratis, sin
-                tarjeta.
+                simulacros en formato computer-based. La IA hace una primera
+                corrección de tus Writings en{" "}
+                <strong className="text-ink">menos de un minuto</strong> con
+                los criterios de Cambridge. 7 días gratis, sin tarjeta.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link href="/empezar">
@@ -309,14 +309,14 @@ export default function HomePage() {
           <div className="max-w-site mx-auto px-6 py-20">
             <div className="max-w-3xl mb-12">
               <p className="text-xs uppercase tracking-wider text-muted mb-3 font-medium">
-                Simulacros oficiales por nivel
+                Simulacros de preparación por nivel
               </p>
               <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
                 Simulacros Cambridge de A2 a C2 — todos los niveles.
               </h2>
               <p className="mt-4 text-muted leading-relaxed">
-                Cada nivel con mocks completos, formato computer-based idéntico
-                al examen oficial y corrección IA del Writing (B1 en adelante).
+                Cada nivel con mocks completos en formato computer-based, con la
+                estructura del examen de Cambridge y corrección IA del Writing (B1 en adelante).
                 Elige tu nivel y empieza a practicar hoy.
               </p>
             </div>
@@ -370,14 +370,14 @@ export default function HomePage() {
                 </h2>
                 <p className="mt-4 text-muted leading-relaxed">
                   Cada vez más alumnos hacen el examen Cambridge por ordenador.
-                  Nuestros simulacros replican exactamente esa interfaz:
+                  Nuestros simulacros reproducen ese entorno:
                   temporizador, arrastrar respuestas, marcar preguntas para
                   revisar, editar en el teclado. Cuando llegues al examen real,
                   ya lo habrás usado 10 veces.
                 </p>
                 <ul className="mt-6 space-y-3">
                   {[
-                    "Interfaz idéntica al examen oficial computer-based",
+                    "Misma estructura y tipos de pregunta que el examen computer-based",
                     "Temporizador visible con auto-envío al terminar",
                     "Editor de Writing con contador de palabras",
                     "Marcado de preguntas para revisar al final",
@@ -488,20 +488,20 @@ export default function HomePage() {
                   Diferenciador
                 </p>
                 <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                  Corrección de Writing con IA — rúbrica oficial Cambridge.
+                  Corrección de Writing con IA — con los criterios de Cambridge.
                 </h2>
                 <p className="mt-4 text-muted leading-relaxed">
-                  El único servicio en español que aplica la rúbrica oficial
-                  Cambridge sobre los 4 criterios (Content, Communicative
-                  Achievement, Organisation, Language) y devuelve puntuación
-                  por criterio en 30 segundos.
+                  La IA evalúa tu Writing con los 4 criterios de Cambridge
+                  (Content, Communicative Achievement, Organisation, Language)
+                  y devuelve una puntuación orientativa por criterio, con
+                  feedback en español, en menos de un minuto.
                 </p>
                 <ul className="mt-6 space-y-3">
                   {[
                     "Puntuación 0-20 según Cambridge Scale",
                     "Feedback específico en español (no genérico)",
                     "Sugerencias de mejora accionables",
-                    "Correlación >85% con puntuaciones de examiners humanos",
+                    "Pensada para que el profesor la revise y la ajuste",
                   ].map((item) => (
                     <li
                       key={item}
@@ -662,8 +662,8 @@ export default function HomePage() {
                 </h3>
                 <p className="text-muted leading-relaxed mb-6">
                   Panel del profesor, gestión multi-grupo, informes de
-                  progreso, corrección IA validada por el profesor. Ahorra 10h
-                  a la semana por profesor corrigiendo Writings.
+                  progreso, corrección IA validada por el profesor. Menos tiempo en
+                  corrección repetitiva y más tiempo para enseñar.
                 </p>
                 <ul className="space-y-2 text-sm text-ink mb-6">
                   {[
@@ -809,6 +809,13 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <p className="bg-paper px-6 py-4 text-center text-xs text-muted">
+          Acertlio es una plataforma independiente de preparación. No está
+          afiliada ni autorizada por Cambridge University Press &amp;
+          Assessment. Los simulacros son contenido original con el formato de
+          los exámenes Cambridge.
+        </p>
       </main>
 
       <MarketingFooter />

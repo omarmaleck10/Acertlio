@@ -532,7 +532,7 @@ export default function Post() {
                   Haz tu primer mock B2 First para saber por dónde empezar
                 </p>
                 <p className="text-sm text-muted mt-2">
-                  Formato computer-based idéntico al examen oficial. Con
+                  Formato computer-based como el del examen. Con
                   corrección IA del Writing en 30 segundos.
                 </p>
               </div>
@@ -903,7 +903,7 @@ export default function Post() {
                 </h3>
                 <p className="mt-4 text-white/80 leading-relaxed">
                   7 días gratis. 3 mocks completos incluidos. Formato
-                  computer-based idéntico al examen oficial. Corrección IA del
+                  computer-based como el del examen. Corrección IA del
                   Writing con rúbrica Cambridge en 30 segundos.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">

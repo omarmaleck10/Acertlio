@@ -27,7 +27,7 @@ export const ACADEMY_PLANS = {
     seats: 20,
     features: [
       "Hasta 20 alumnos concurrentes",
-      "Simulacros oficiales A2 a C2",
+      "Simulacros de preparación A2 a C2",
       "Corrección automática de Reading y Use of English",
       "Panel de profesor con corrección de Writing",
       "Estadísticas por alumno y grupo",
