@@ -174,7 +174,7 @@ const faqs = [
   },
   {
     q: "¿Qué niveles Cambridge cubrís?",
-    a: "A2 Key, B1 Preliminary, B2 First, C1 Advanced y C2 Proficiency. 3 mocks por nivel de A2 a C1 y 1 en C2 (ampliándose). Listening llegará próximamente.",
+    a: "A2 Key, B1 Preliminary, B2 First, C1 Advanced y C2 Proficiency. 4 mocks por nivel de A2 a C1 y 2 en C2 (ampliándose). Listening llegará próximamente.",
   },
 ];
 
