@@ -1,181 +1,149 @@
-/**
- * /alumno/facturacion
- *
- * Panel de facturación del alumno individual.
- * Usa @supabase/ssr (no @supabase/auth-helpers-nextjs que está deprecated).
- */
-
-import { createServerClient } from "@supabase/ssr";
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import Link from "next/link";
+import { CheckCircle2, Sparkles, AlertTriangle, CreditCard } from "lucide-react";
+import { getCurrentUser } from "@/lib/supabase/user";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { INDIVIDUAL_PLAN } from "@/lib/stripe/plans";
+import { BillingPortalButton } from "@/components/academia/billing-portal-button";
 import ActivateButton from "@/components/billing/ActivateButton";
 
 export const dynamic = "force-dynamic";
 
-export default async function FacturacionAlumnoPage({
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+function formatDate(iso: string) {
+  return new Date(iso).toLocaleDateString("es-ES", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
+
+export default async function AlumnoFacturacionPage({
   searchParams,
 }: {
   searchParams: { activated?: string; cancelled?: string };
 }) {
-  const cookieStore = cookies();
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
-      cookies: {
-        get(name: string) {
-          return cookieStore.get(name)?.value;
-        },
-        set(name: string, value: string, options: any) {
-          try {
-            cookieStore.set({ name, value, ...options });
-          } catch {
-            /* Server Component: ignorado */
-          }
-        },
-        remove(name: string, options: any) {
-          try {
-            cookieStore.set({ name, value: "", ...options });
-          } catch {
-            /* Server Component: ignorado */
-          }
-        },
-      },
-    }
-  );
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) redirect("/login");
 
-  const { data: sub } = await supabase
+  const admin = createAdminClient();
+  const { data: sub } = await admin
     .from("subscriptions")
     .select(
-      "id, plan, plan_type, status, billing_interval, trial_ends_at, current_period_end, stripe_subscription_id, stripe_customer_id, target_level, cancel_at_period_end"
+      "id, status, billing_interval, trial_ends_at, current_period_end, stripe_subscription_id, target_level, cancel_at_period_end"
     )
-    .eq("student_id", user.id)
+    .eq("student_id", user.profile.id)
     .eq("plan_type", "individual")
+    .order("created_at", { ascending: false })
+    .limit(1)
     .maybeSingle();
 
   if (!sub) {
     return (
-      <main className="mx-auto max-w-3xl px-4 py-12">
-        <h1 className="text-2xl font-bold text-ink">Facturación</h1>
-        <p className="mt-4 text-muted">
-          No encontramos ninguna suscripción individual activa para tu cuenta.
+      <div className="px-8 py-8 max-w-3xl">
+        <h1 className="text-2xl font-semibold text-ink">Facturación</h1>
+        <p className="mt-3 text-sm text-muted">
+          Tu acceso lo gestiona tu academia, o no encontramos una suscripción
+          individual. Si crees que es un error, escríbenos a hola@acertlio.com.
         </p>
-      </main>
+      </div>
     );
   }
 
-  const trialEndMs = sub.trial_ends_at
-    ? new Date(sub.trial_ends_at).getTime()
-    : 0;
-  const daysLeft = Math.max(
-    0,
-    Math.ceil((trialEndMs - Date.now()) / (24 * 60 * 60 * 1000))
-  );
-  const inTrial = sub.status === "trialing" && daysLeft > 0;
-  const hasStripe = Boolean(sub.stripe_subscription_id);
+  const hasCard = Boolean(sub.stripe_subscription_id);
+  const trialEndMs = sub.trial_ends_at ? new Date(sub.trial_ends_at).getTime() : 0;
+  const daysLeft = Math.max(0, Math.ceil((trialEndMs - Date.now()) / DAY_MS));
+  const inTrial = sub.status === "trialing" && trialEndMs > Date.now();
+  const trialOverNoCard = !hasCard && !inTrial && sub.status !== "cancelled";
 
-  const monthlyPrice =
-    sub.billing_interval === "yearly" ? "149,50 € /año" : "14,95 € /mes";
+  const interval = sub.billing_interval === "yearly" ? "yearly" : "monthly";
+  const plan = INDIVIDUAL_PLAN[interval];
+  const priceLabel =
+    interval === "yearly"
+      ? `${plan.price.toFixed(2).replace(".", ",")} € /año`
+      : `${plan.price.toFixed(2).replace(".", ",")} € /mes`;
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-12">
-      <p className="text-xs font-bold uppercase tracking-wider text-saffron">
-        Facturación
-      </p>
-      <h1 className="mt-2 text-3xl font-bold text-ink">Plan y pagos</h1>
-      <p className="mt-2 text-muted">
-        Gestiona tu suscripción individual Cambridge Computer-Based.
+    <div className="px-8 py-8 max-w-3xl">
+      <p className="text-xs font-medium uppercase tracking-wider text-muted">Facturación</p>
+      <h1 className="mt-1 text-3xl font-semibold tracking-tight text-ink">Plan y pagos</h1>
+      <p className="mt-2 text-sm text-muted">
+        Gestiona tu suscripción individual de Acertlio.
       </p>
 
       {searchParams.activated && (
-        <div className="mt-6 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
-          ✅ ¡Hecho! Tu método de pago está añadido. Seguirás sin pagar hasta el
-          final del trial.
+        <div className="mt-6 flex items-start gap-2 rounded border border-ok/30 bg-ok/5 px-4 py-3 text-sm text-ink">
+          <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-ok" />
+          <span>
+            Tarjeta añadida. {inTrial ? "No se te cobrará nada hasta que termine tu prueba." : "Tu suscripción está activa."}
+          </span>
         </div>
       )}
       {searchParams.cancelled && (
-        <div className="mt-6 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-ink">
-          Operación cancelada. No se ha registrado ningún método de pago.
+        <div className="mt-6 rounded border border-rule bg-white px-4 py-3 text-sm text-muted">
+          No se ha añadido ninguna tarjeta.
         </div>
       )}
 
-      <section className="mt-8 rounded-xl border border-slate-200 bg-white p-6">
-        <div className="flex items-start justify-between">
+      <section className="mt-8 rounded border border-rule bg-white p-6">
+        <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-muted">
-              Plan actual
-            </p>
-            <h2 className="mt-1 text-2xl font-bold text-navy">
-              Individual · Nivel {sub.target_level || "?"}
+            <p className="text-xs font-medium uppercase tracking-wider text-muted">Plan actual</p>
+            <h2 className="mt-1 text-2xl font-semibold text-ink">
+              Individual{sub.target_level ? ` · ${sub.target_level}` : ""}
             </h2>
-            <p className="mt-1 text-sm text-ink">{monthlyPrice} + IVA</p>
+            <p className="mt-1 text-sm text-muted">{priceLabel}</p>
           </div>
           {inTrial && (
-            <span className="rounded-full border border-saffron bg-saffron/10 px-3 py-1 text-xs font-bold text-saffron">
-              ✨ En prueba
+            <span className="inline-flex items-center gap-1 rounded-full border border-navy/20 bg-navy-50 px-3 py-1 text-xs font-medium text-navy">
+              <Sparkles className="h-3.5 w-3.5" /> En prueba
             </span>
           )}
         </div>
 
         {inTrial && (
-          <div className="mt-6 rounded-lg bg-paper p-4">
-            <p className="text-sm font-bold text-ink">
-              Estás en periodo de prueba
+          <div className="mt-6 rounded border border-saffron/30 bg-saffron/5 p-4 text-sm text-ink">
+            <p className="font-medium">
+              Tu prueba gratuita termina el {formatDate(sub.trial_ends_at!)} ({daysLeft}{" "}
+              {daysLeft === 1 ? "día" : "días"}).
             </p>
-            <p className="mt-1 text-sm text-ink">
-              Tu prueba termina el{" "}
-              <strong>
-                {new Date(sub.trial_ends_at!).toLocaleDateString("es-ES", {
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                })}
-              </strong>
-              . Te quedan <strong>{daysLeft}</strong> día
-              {daysLeft === 1 ? "" : "s"}.
+            <p className="mt-1 text-muted">
+              {hasCard
+                ? "Ya tienes una tarjeta añadida. El primer cobro se hará cuando termine la prueba."
+                : "Si quieres seguir después, añade una tarjeta cuando quieras. No se cobra nada hasta que termine la prueba."}
             </p>
-            {!hasStripe && (
-              <p className="mt-2 text-sm text-ink">
-                Si decides seguir usando Acertlio después del trial,{" "}
-                <strong>añade una tarjeta cuando quieras</strong>. No se te
-                cobrará nada hasta el día{" "}
-                {new Date(trialEndMs).getDate()}.
-              </p>
-            )}
           </div>
         )}
 
-        <div className="mt-6">
-          {!hasStripe ? (
-            <ActivateButton />
+        {trialOverNoCard && (
+          <div className="mt-6 flex items-start gap-2 rounded border border-bad/30 bg-bad/5 p-4 text-sm text-ink">
+            <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-bad" />
+            <span>
+              Tu prueba gratuita ha terminado. Añade una tarjeta para seguir haciendo simulacros.
+            </span>
+          </div>
+        )}
+
+        <div className="mt-6 border-t border-rule pt-6">
+          {hasCard ? (
+            <BillingPortalButton />
           ) : (
-            <a
-              href="/api/billing/portal"
-              className="inline-flex items-center gap-2 rounded-lg bg-navy px-6 py-3 text-sm font-bold text-white hover:bg-navy/90"
-            >
-              Gestionar suscripción →
-            </a>
+            <ActivateButton />
           )}
           <p className="mt-3 text-xs text-muted">
-            {!hasStripe
-              ? "Al añadir tarjeta irás a Stripe, nuestro procesador de pagos. Acertlio no ve ni almacena los datos de tu tarjeta."
-              : "Desde el portal puedes actualizar tu método de pago, ver facturas, cambiar de plan o cancelar."}
+            {hasCard
+              ? "Desde el portal puedes cambiar la tarjeta, ver facturas o cancelar."
+              : "El pago lo procesa Stripe. Acertlio no ve ni guarda los datos de tu tarjeta."}
           </p>
         </div>
       </section>
 
-      <p className="mt-8 text-center text-xs text-muted">
-        ¿Tienes dudas? Escríbenos a{" "}
-        <a href="mailto:hola@acertlio.com" className="underline">
-          hola@acertlio.com
-        </a>
-      </p>
-    </main>
+      {!hasCard && (
+        <p className="mt-6 flex items-center gap-2 text-xs text-muted">
+          <CreditCard className="h-3.5 w-3.5" />
+          Sin permanencia: si no añades tarjeta, la prueba simplemente termina.
+        </p>
+      )}
+    </div>
   );
 }

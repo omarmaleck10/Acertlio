@@ -153,23 +153,38 @@ async function handleSubscriptionUpdated(
         .eq("id", metadata.academy_id);
     }
   } else if (planType === "individual" && metadata.student_id) {
-    await admin.from("subscriptions").upsert(
-      {
-        ...commonFields,
-        student_id: metadata.student_id,
-        academy_id: null,
-        target_level: metadata.target_level ?? null,
-      },
-      { onConflict: "stripe_subscription_id" }
-    );
+    const individualFields = {
+      ...commonFields,
+      plan: "individual",
+      student_id: metadata.student_id,
+      academy_id: null,
+      target_level: metadata.target_level || null,
+    };
 
-    // Actualizar level del perfil del alumno
-    if (metadata.target_level) {
-      await admin
-        .from("profiles")
-        .update({ level: metadata.target_level })
-        .eq("id", metadata.student_id);
+    // Alumno que se registró sin tarjeta y la añadió después
+    // (/api/billing/activate): actualizamos SU fila, no creamos otra.
+    let updatedExisting = false;
+    if (metadata.subscription_db_id) {
+      const { data: updated } = await admin
+        .from("subscriptions")
+        .update(individualFields)
+        .eq("id", metadata.subscription_db_id)
+        .eq("student_id", metadata.student_id)
+        .select("id");
+      updatedExisting = Boolean(updated && updated.length > 0);
     }
+
+    if (!updatedExisting) {
+      await admin
+        .from("subscriptions")
+        .upsert(individualFields, { onConflict: "stripe_subscription_id" });
+    }
+
+    // Guardar el customer de Stripe en el perfil (lo usa el portal de
+    // facturación) y el nivel elegido.
+    const profileUpdate: Record<string, string> = { stripe_customer_id: customerId };
+    if (metadata.target_level) profileUpdate.current_level = metadata.target_level;
+    await admin.from("profiles").update(profileUpdate).eq("id", metadata.student_id);
   }
 }
 

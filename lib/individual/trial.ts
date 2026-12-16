@@ -86,13 +86,16 @@ export async function getIndividualStatus(
   // Estado de la subscripción
   const { data: sub } = await admin
     .from("subscriptions")
-    .select("status")
+    .select("status, stripe_subscription_id")
     .eq("student_id", profile.id)
     .order("created_at", { ascending: false })
     .limit(1)
     .maybeSingle();
 
   const subStatus = sub?.status ?? null;
+  // Registrado sin tarjeta: la fila queda 'trialing' pero no hay
+  // suscripción de Stripe detrás. Al acabar el trial NO cuenta como activa.
+  const hasStripeSub = Boolean(sub?.stripe_subscription_id);
 
   // Determinar TrialStatus
   let status: TrialStatus;
@@ -107,7 +110,7 @@ export async function getIndividualStatus(
     } else {
       status = "trialing_ok";
     }
-  } else if (subStatus === "active" || subStatus === "trialing") {
+  } else if (hasStripeSub && (subStatus === "active" || subStatus === "trialing")) {
     // trialing en Stripe pero trial_ends_at ya pasó → efectivamente activo
     status = "active";
   } else {
@@ -148,7 +151,8 @@ export async function canStartMock(
   if (individualStatus.status === "no_subscription") {
     return {
       allowed: false,
-      reason: "No hay suscripción activa. Contacta con soporte.",
+      reason:
+        "Tu prueba gratuita ha terminado. Añade una tarjeta en Facturación para seguir.",
     };
   }
   if (individualStatus.status === "cancelled") {

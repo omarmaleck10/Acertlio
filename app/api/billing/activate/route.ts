@@ -1,143 +1,102 @@
 /**
  * POST /api/billing/activate
  *
- * Crea una Stripe Checkout Session para que el alumno individual añada su
- * tarjeta cuando quiera. El alumno YA tiene cuenta y suscripción en BD.
+ * El alumno individual (ya registrado, en trial sin tarjeta) añade su
+ * tarjeta. Crea una Stripe Checkout Session que conserva los días de
+ * trial que le queden: no se cobra nada hasta que termine.
  *
- * Usa @supabase/ssr (versión que el resto del proyecto usa, no la deprecated
- * @supabase/auth-helpers-nextjs).
+ * El webhook (app/api/stripe/webhook) recibe subscription_db_id en la
+ * metadata y actualiza la MISMA fila de subscriptions (no crea otra).
  */
 
 import { NextResponse } from "next/server";
-import { createServerClient } from "@supabase/ssr";
-import { cookies } from "next/headers";
-import Stripe from "stripe";
+import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { stripe } from "@/lib/stripe/client";
+import { INDIVIDUAL_PLAN, type BillingInterval } from "@/lib/stripe/plans";
+import { siteConfig } from "@/lib/site-config";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function POST(_req: Request) {
-  try {
-    const cookieStore = cookies();
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-      {
-        cookies: {
-          get(name: string) {
-            return cookieStore.get(name)?.value;
-          },
-          set(name: string, value: string, options: any) {
-            try {
-              cookieStore.set({ name, value, ...options });
-            } catch {
-              /* called from Server Component */
-            }
-          },
-          remove(name: string, options: any) {
-            try {
-              cookieStore.set({ name, value: "", ...options });
-            } catch {
-              /* called from Server Component */
-            }
-          },
-        },
-      }
-    );
+// Stripe exige que trial_end esté al menos 48 h en el futuro.
+const MIN_TRIAL_SECONDS = 48 * 60 * 60;
 
+export async function POST() {
+  try {
+    const supabase = createClient();
     const {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json(
-        { ok: false, error: "No autenticado" },
-        { status: 401 }
-      );
+      return NextResponse.json({ ok: false, error: "No autenticado" }, { status: 401 });
     }
 
-    // Lee la suscripción actual del alumno
-    const { data: sub, error: subErr } = await supabase
+    const admin = createAdminClient();
+    const { data: sub } = await admin
       .from("subscriptions")
-      .select(
-        "id, plan, billing_interval, trial_ends_at, stripe_subscription_id, stripe_customer_id, target_level"
-      )
+      .select("id, billing_interval, trial_ends_at, stripe_subscription_id, target_level")
       .eq("student_id", user.id)
       .eq("plan_type", "individual")
+      .order("created_at", { ascending: false })
+      .limit(1)
       .maybeSingle();
-    if (subErr || !sub) {
+
+    if (!sub) {
       return NextResponse.json(
-        { ok: false, error: "No tienes una suscripción individual activa" },
+        { ok: false, error: "No encontramos tu suscripción. Escríbenos a hola@acertlio.com." },
         { status: 404 }
       );
     }
     if (sub.stripe_subscription_id) {
       return NextResponse.json(
-        {
-          ok: false,
-          error:
-            "Tu suscripción ya está vinculada a Stripe. Usa el Portal del Cliente.",
-        },
+        { ok: false, error: "Tu tarjeta ya está añadida. Usa «Gestionar suscripción»." },
         { status: 400 }
       );
     }
 
-    const interval = (sub.billing_interval || "monthly") as "monthly" | "yearly";
-    const priceId =
-      interval === "yearly"
-        ? process.env.STRIPE_PRICE_PLAN_INDIVIDUAL_YEARLY
-        : process.env.STRIPE_PRICE_PLAN_INDIVIDUAL_MONTHLY;
+    const interval: BillingInterval = sub.billing_interval === "yearly" ? "yearly" : "monthly";
+    const priceId = INDIVIDUAL_PLAN[interval].priceId;
     if (!priceId) {
+      console.error(`[billing/activate] Falta el price ID individual (${interval}) en las variables de entorno`);
       return NextResponse.json(
-        { ok: false, error: "Precio no configurado" },
+        { ok: false, error: "El pago no está disponible ahora mismo. Escríbenos a hola@acertlio.com." },
         { status: 500 }
       );
     }
 
-    const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-      apiVersion: "2024-06-20",
-    });
-
-    // Calcular el trial restante: si queda tiempo, lo preservamos.
-    const now = Date.now();
-    const trialEndMs = sub.trial_ends_at
-      ? new Date(sub.trial_ends_at).getTime()
+    const nowSec = Math.floor(Date.now() / 1000);
+    const trialEndSec = sub.trial_ends_at
+      ? Math.floor(new Date(sub.trial_ends_at).getTime() / 1000)
       : 0;
-    const remainingSeconds = Math.max(0, Math.floor((trialEndMs - now) / 1000));
+    const keepTrial = trialEndSec - nowSec >= MIN_TRIAL_SECONDS;
 
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://acertlio.com";
+    const metadata = {
+      plan_type: "individual",
+      plan: "individual",
+      billing_interval: interval,
+      student_id: user.id,
+      subscription_db_id: sub.id,
+      target_level: sub.target_level ?? "",
+    };
 
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
-      customer_email: user.email || undefined,
-      line_items: [{ price: priceId, quantity: 1 }],
-      subscription_data:
-        remainingSeconds > 0
-          ? {
-              trial_end: Math.floor((now + remainingSeconds * 1000) / 1000),
-              metadata: {
-                student_id: user.id,
-                subscription_db_id: sub.id,
-                target_level: sub.target_level || "",
-              },
-            }
-          : {
-              metadata: {
-                student_id: user.id,
-                subscription_db_id: sub.id,
-                target_level: sub.target_level || "",
-              },
-            },
-      allow_promotion_codes: true,
-      success_url: `${baseUrl}/alumno/facturacion?activated=1`,
-      cancel_url: `${baseUrl}/alumno/facturacion?cancelled=1`,
+      customer_email: user.email ?? undefined,
       client_reference_id: user.id,
+      line_items: [{ price: priceId, quantity: 1 }],
+      subscription_data: keepTrial ? { trial_end: trialEndSec, metadata } : { metadata },
+      metadata,
+      allow_promotion_codes: true,
+      success_url: `${siteConfig.url}/alumno/facturacion?activated=1`,
+      cancel_url: `${siteConfig.url}/alumno/facturacion?cancelled=1`,
     });
 
     return NextResponse.json({ ok: true, url: session.url });
-  } catch (e: any) {
+  } catch (e) {
     console.error("[billing/activate]", e);
     return NextResponse.json(
-      { ok: false, error: e?.message || "Error inesperado" },
+      { ok: false, error: "No se pudo abrir el pago. Inténtalo de nuevo." },
       { status: 500 }
     );
   }

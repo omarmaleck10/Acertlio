@@ -12,6 +12,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { Eye, EyeOff } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
 
 type Level = "A2" | "B1" | "B2" | "C1" | "C2";
 type Interval = "monthly" | "yearly";
@@ -94,23 +96,21 @@ export default function EmpezarIndividualPage() {
         return;
       }
 
-      // Éxito: el user está creado + confirmado; iniciamos sesión y vamos al dashboard
-      // Nota: el signup se hizo con service role, así que ahora hay que loguearse en cliente.
-      const { createClient } = await import("@supabase/supabase-js");
-      const sb = createClient(
-        process.env.NEXT_PUBLIC_SUPABASE_URL!,
-        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-      );
+      // Cuenta creada y confirmada. Iniciamos sesión con el cliente del
+      // proyecto (@supabase/ssr), que guarda la sesión en cookies para que
+      // el middleware la reconozca.
+      const sb = createClient();
       const { error: signInErr } = await sb.auth.signInWithPassword({
         email: form.email.trim().toLowerCase(),
         password: form.password,
       });
       if (signInErr) {
-        // Aunque falle el login automático, la cuenta está creada
-        router.push("/login?created=1");
+        // La cuenta existe aunque falle el login automático
+        router.push("/login");
         return;
       }
-      router.push("/alumno?welcome=1");
+      // Navegación completa para que el servidor lea las cookies nuevas
+      window.location.href = "/alumno?welcome=1";
     } catch (e: any) {
       setError("Error inesperado: " + (e?.message || String(e)));
       setLoading(false);
@@ -183,7 +183,7 @@ export default function EmpezarIndividualPage() {
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-navy"
                     aria-label={showPwd ? "Ocultar contraseña" : "Mostrar contraseña"}
                   >
-                    {showPwd ? "🙈" : "👁️"}
+                    {showPwd ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
               </Field>
@@ -283,12 +283,18 @@ export default function EmpezarIndividualPage() {
               <p className="text-center text-xs text-muted">
                 Sin tarjeta · sin permanencia · podrás cancelar en cualquier momento desde tu panel.
               </p>
+              <p className="text-center text-sm text-muted">
+                ¿Ya tienes cuenta?{" "}
+                <Link href="/login" className="font-medium text-navy underline">
+                  Iniciar sesión
+                </Link>
+              </p>
             </form>
           </div>
 
           {/* Caja lateral */}
           <aside className="h-fit space-y-4 rounded-xl border border-slate-200 bg-white p-6">
-            <h2 className="text-sm font-bold text-navy">🎓 Qué incluye tu plan</h2>
+            <h2 className="text-sm font-bold text-navy">Qué incluye tu plan</h2>
             <ul className="space-y-2 text-sm text-ink">
               <li>✓ Simulacros ilimitados del nivel elegido</li>
               <li>✓ Interfaz Computer-Based alineada con el examen oficial</li>
