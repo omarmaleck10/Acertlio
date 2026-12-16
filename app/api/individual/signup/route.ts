@@ -16,6 +16,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { TRIAL_DAYS_INDIVIDUAL } from "@/lib/stripe/plans";
+import { sendEmail } from "@/lib/email/brevo";
+import { welcomeIndividualEmail } from "@/lib/email/templates/trial";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -120,6 +122,22 @@ export async function POST(req: Request) {
     console.error("[signup] subscription insert:", subErr.message);
     // No bloqueamos: el profile ya tiene trial_ends_at y el trial funciona.
   }
+
+  // ─── 4 · Email de bienvenida (si falla, el registro sigue) ─────
+  const welcome = welcomeIndividualEmail({
+    fullName: full_name,
+    level,
+    trialEndsAt: trialEnd.toISOString(),
+  });
+  const mail = await sendEmail({
+    to: email,
+    toName: full_name,
+    subject: welcome.subject,
+    htmlContent: welcome.htmlContent,
+    textContent: welcome.textContent,
+    replyTo: "hola@acertlio.com",
+  });
+  if (!mail.success) console.error("[signup] welcome email:", mail.error);
 
   return NextResponse.json({
     ok: true,

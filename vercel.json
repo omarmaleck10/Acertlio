@@ -3,6 +3,10 @@
     {
       "path": "/api/cron/ai-fallback",
       "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/cron/trial-emails",
+      "schedule": "37 8 * * *"
     }
   ]
 }
