@@ -5,7 +5,8 @@ export const AI_DAILY_LIMIT_PER_STUDENT = 10;
 
 /**
  * Comprueba si el alumno ha superado el límite diario de correcciones IA.
- * Cuenta ai_corrections con status='success' en las últimas 24h.
+ * Cuenta ai_corrections con status 'success' o 'pending' en las últimas 24h
+ * (las 'pending' cuentan para que no se puedan lanzar muchas a la vez).
  *
  * Retorna { allowed, used, limit, resetsAt }
  */
@@ -24,7 +25,7 @@ export async function checkAIRateLimit(studentId: string): Promise<{
     .from("ai_corrections")
     .select("id", { count: "exact", head: true })
     .eq("student_id", studentId)
-    .eq("status", "success")
+    .in("status", ["success", "pending"])
     .gte("created_at", twentyFourHoursAgo);
 
   const used = count ?? 0;

@@ -28,8 +28,10 @@ import {
 import type { WritingCorrectionInput } from "./prompt-writing-v1";
 import { checkAIRateLimit } from "./rate-limit";
 
-// Modelo Claude Sonnet 4.6 (potente y económico para correcciones)
-const AI_MODEL = "claude-sonnet-4-5-20250929";
+// Modelo de corrección. Se puede cambiar sin tocar código con la variable
+// ANTHROPIC_MODEL en Vercel (útil cuando Anthropic retira un modelo).
+// claude-sonnet-4-5-20250929 se retiró el 30-11-2026 y rompía la corrección.
+const AI_MODEL = process.env.ANTHROPIC_MODEL?.trim() || "claude-sonnet-5-5";
 
 // Rúbrica Cambridge: cada criterio 0-5, total 20 puntos
 const MAX_CRITERION_SCORE = 5;
@@ -143,7 +145,6 @@ export async function correctAndSaveWriting(
         attempt_id: attemptId,
         question_id: questionId,
         student_id: studentId,
-        academy_id: academyId,
         model: AI_MODEL,
         prompt_version: "writing-v1",
         triggered_by: triggeredBy,
@@ -162,6 +163,7 @@ export async function correctAndSaveWriting(
 
   // ─── 4. Llamar a Anthropic ──────────────────────────────────
   let anthropicResponse;
+  const startedAt = Date.now();
   try {
     anthropicResponse = await callAnthropic({
       model: AI_MODEL,
@@ -244,10 +246,10 @@ export async function correctAndSaveWriting(
     const { error: updateAiErr } = await admin
       .from("ai_corrections")
       .update({
-        status: "completed",
-        response_json: parsed,
+        status: "success",
         input_tokens: anthropicResponse.usage.input_tokens,
         output_tokens: anthropicResponse.usage.output_tokens,
+        latency_ms: Date.now() - startedAt,
         completed_at: new Date().toISOString(),
       })
       .eq("id", aiCorrectionId);

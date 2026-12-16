@@ -128,9 +128,19 @@ async function handleSubscriptionUpdated(
     plan_type: planType,
     plan,
     billing_interval: billingInterval,
-    current_period_start: new Date(sub.current_period_start * 1000).toISOString(),
-    current_period_end: new Date(sub.current_period_end * 1000).toISOString(),
-    trial_ends_at: sub.trial_end ? new Date(sub.trial_end * 1000).toISOString() : null,
+    // En versiones recientes de la API de Stripe estos campos se movieron
+    // a los items de la suscripción. Leemos ambos sitios y nunca rompemos.
+    current_period_start: unixToIso(
+      (sub as unknown as { current_period_start?: number }).current_period_start ??
+        (sub.items.data[0] as unknown as { current_period_start?: number } | undefined)
+          ?.current_period_start
+    ),
+    current_period_end: unixToIso(
+      (sub as unknown as { current_period_end?: number }).current_period_end ??
+        (sub.items.data[0] as unknown as { current_period_end?: number } | undefined)
+          ?.current_period_end
+    ),
+    trial_ends_at: unixToIso(sub.trial_end),
     cancel_at_period_end: sub.cancel_at_period_end,
     updated_at: new Date().toISOString(),
   };
@@ -240,4 +250,9 @@ function mapStripeStatus(stripeStatus: Stripe.Subscription.Status): string {
     default:
       return "trialing";
   }
+}
+
+function unixToIso(value: number | null | undefined): string | null {
+  if (typeof value !== "number" || !Number.isFinite(value)) return null;
+  return new Date(value * 1000).toISOString();
 }
