@@ -2,25 +2,49 @@
  * POST /api/billing/activate
  *
  * Crea una Stripe Checkout Session para que el alumno individual añada su
- * tarjeta cuando quiera (durante el trial o al terminar).
+ * tarjeta cuando quiera. El alumno YA tiene cuenta y suscripción en BD.
  *
- * Diferencia clave con el flujo antiguo: el usuario YA tiene cuenta y
- * suscripción en BD. Esto solo vincula la tarjeta y migra la suscripción
- * de 'trialing' manual a 'trialing' gestionada por Stripe (o a 'active'
- * si el trial ya terminó).
+ * Usa @supabase/ssr (versión que el resto del proyecto usa, no la deprecated
+ * @supabase/auth-helpers-nextjs).
  */
 
 import { NextResponse } from "next/server";
-import { createRouteHandlerClient } from "@supabase/auth-helpers-nextjs";
+import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import Stripe from "stripe";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function POST(req: Request) {
+export async function POST(_req: Request) {
   try {
-    const supabase = createRouteHandlerClient({ cookies });
+    const cookieStore = cookies();
+    const supabase = createServerClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      {
+        cookies: {
+          get(name: string) {
+            return cookieStore.get(name)?.value;
+          },
+          set(name: string, value: string, options: any) {
+            try {
+              cookieStore.set({ name, value, ...options });
+            } catch {
+              /* called from Server Component */
+            }
+          },
+          remove(name: string, options: any) {
+            try {
+              cookieStore.set({ name, value: "", ...options });
+            } catch {
+              /* called from Server Component */
+            }
+          },
+        },
+      }
+    );
+
     const {
       data: { user },
     } = await supabase.auth.getUser();
@@ -34,7 +58,9 @@ export async function POST(req: Request) {
     // Lee la suscripción actual del alumno
     const { data: sub, error: subErr } = await supabase
       .from("subscriptions")
-      .select("id, plan, billing_interval, trial_ends_at, stripe_subscription_id, stripe_customer_id, target_level")
+      .select(
+        "id, plan, billing_interval, trial_ends_at, stripe_subscription_id, stripe_customer_id, target_level"
+      )
       .eq("student_id", user.id)
       .eq("plan_type", "individual")
       .maybeSingle();
@@ -46,7 +72,11 @@ export async function POST(req: Request) {
     }
     if (sub.stripe_subscription_id) {
       return NextResponse.json(
-        { ok: false, error: "Tu suscripción ya está vinculada a Stripe. Usa el Portal del Cliente." },
+        {
+          ok: false,
+          error:
+            "Tu suscripción ya está vinculada a Stripe. Usa el Portal del Cliente.",
+        },
         { status: 400 }
       );
     }
@@ -80,23 +110,23 @@ export async function POST(req: Request) {
       mode: "subscription",
       customer_email: user.email || undefined,
       line_items: [{ price: priceId, quantity: 1 }],
-      subscription_data: remainingSeconds > 0
-        ? {
-            // Conserva lo que le queda de trial sin cobrarle hoy
-            trial_end: Math.floor((now + remainingSeconds * 1000) / 1000),
-            metadata: {
-              student_id: user.id,
-              subscription_db_id: sub.id,
-              target_level: sub.target_level || "",
+      subscription_data:
+        remainingSeconds > 0
+          ? {
+              trial_end: Math.floor((now + remainingSeconds * 1000) / 1000),
+              metadata: {
+                student_id: user.id,
+                subscription_db_id: sub.id,
+                target_level: sub.target_level || "",
+              },
+            }
+          : {
+              metadata: {
+                student_id: user.id,
+                subscription_db_id: sub.id,
+                target_level: sub.target_level || "",
+              },
             },
-          }
-        : {
-            metadata: {
-              student_id: user.id,
-              subscription_db_id: sub.id,
-              target_level: sub.target_level || "",
-            },
-          },
       allow_promotion_codes: true,
       success_url: `${baseUrl}/alumno/facturacion?activated=1`,
       cancel_url: `${baseUrl}/alumno/facturacion?cancelled=1`,

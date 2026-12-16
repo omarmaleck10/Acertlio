@@ -1,15 +1,11 @@
 /**
  * /alumno/facturacion
  *
- * Panel de facturación del alumno individual. Muestra el estado de su
- * suscripción, los días que le quedan de trial, y un botón para añadir
- * tarjeta cuando esté listo.
- *
- * Reemplaza (o complementa) la ruta anterior que mostraba un portal
- * Stripe directamente.
+ * Panel de facturación del alumno individual.
+ * Usa @supabase/ssr (no @supabase/auth-helpers-nextjs que está deprecated).
  */
 
-import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
+import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
@@ -22,7 +18,33 @@ export default async function FacturacionAlumnoPage({
 }: {
   searchParams: { activated?: string; cancelled?: string };
 }) {
-  const supabase = createServerComponentClient({ cookies });
+  const cookieStore = cookies();
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        get(name: string) {
+          return cookieStore.get(name)?.value;
+        },
+        set(name: string, value: string, options: any) {
+          try {
+            cookieStore.set({ name, value, ...options });
+          } catch {
+            /* Server Component: ignorado */
+          }
+        },
+        remove(name: string, options: any) {
+          try {
+            cookieStore.set({ name, value: "", ...options });
+          } catch {
+            /* Server Component: ignorado */
+          }
+        },
+      },
+    }
+  );
+
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -48,7 +70,9 @@ export default async function FacturacionAlumnoPage({
     );
   }
 
-  const trialEndMs = sub.trial_ends_at ? new Date(sub.trial_ends_at).getTime() : 0;
+  const trialEndMs = sub.trial_ends_at
+    ? new Date(sub.trial_ends_at).getTime()
+    : 0;
   const daysLeft = Math.max(
     0,
     Math.ceil((trialEndMs - Date.now()) / (24 * 60 * 60 * 1000))
@@ -56,7 +80,8 @@ export default async function FacturacionAlumnoPage({
   const inTrial = sub.status === "trialing" && daysLeft > 0;
   const hasStripe = Boolean(sub.stripe_subscription_id);
 
-  const monthlyPrice = sub.billing_interval === "yearly" ? "149,50 € /año" : "14,95 € /mes";
+  const monthlyPrice =
+    sub.billing_interval === "yearly" ? "149,50 € /año" : "14,95 € /mes";
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
@@ -112,13 +137,15 @@ export default async function FacturacionAlumnoPage({
                   year: "numeric",
                 })}
               </strong>
-              . Te quedan <strong>{daysLeft}</strong> día{daysLeft === 1 ? "" : "s"}.
+              . Te quedan <strong>{daysLeft}</strong> día
+              {daysLeft === 1 ? "" : "s"}.
             </p>
             {!hasStripe && (
               <p className="mt-2 text-sm text-ink">
                 Si decides seguir usando Acertlio después del trial,{" "}
                 <strong>añade una tarjeta cuando quieras</strong>. No se te
-                cobrará nada hasta el día {new Date(trialEndMs).getDate()}.
+                cobrará nada hasta el día{" "}
+                {new Date(trialEndMs).getDate()}.
               </p>
             )}
           </div>
