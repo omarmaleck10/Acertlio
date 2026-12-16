@@ -13,6 +13,7 @@
  */
 
 import { NextResponse } from "next/server";
+import { createHash } from "crypto";
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { TRIAL_DAYS_INDIVIDUAL } from "@/lib/stripe/plans";
@@ -22,6 +23,19 @@ import { welcomeIndividualEmail } from "@/lib/email/templates/trial";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+// Límite anti-abuso: registros por IP y hora
+const MAX_SIGNUPS_PER_IP_PER_HOUR = 3;
+
+function clientIp(req: Request) {
+  const fwd = req.headers.get("x-forwarded-for");
+  return (fwd?.split(",")[0] || req.headers.get("x-real-ip") || "unknown").trim();
+}
+
+function hashIp(ip: string) {
+  const salt = process.env.IP_HASH_SALT || "acertlio-signup";
+  return createHash("sha256").update(`${salt}:${ip}`).digest("hex");
+}
+
 const BodySchema = z.object({
   full_name: z.string().trim().min(2).max(120),
   email: z.string().trim().toLowerCase().email().max(200),
@@ -29,6 +43,8 @@ const BodySchema = z.object({
   level: z.enum(["A2", "B1", "B2", "C1", "C2"]),
   billing_interval: z.enum(["monthly", "yearly"]).default("monthly"),
   source: z.string().max(40).optional(),
+  // Campo trampa: invisible para personas, los bots lo rellenan
+  website: z.string().max(200).optional(),
 });
 
 export async function POST(req: Request) {
@@ -46,9 +62,38 @@ export async function POST(req: Request) {
       { status: 400 }
     );
   }
-  const { full_name, email, password, level, billing_interval, source } = parsed.data;
+  const { full_name, email, password, level, billing_interval, source, website } = parsed.data;
+
+  // Bot que ha rellenado el campo trampa: respuesta genérica, sin crear nada
+  if (website) {
+    return NextResponse.json(
+      { ok: false, error: "No se pudo crear la cuenta. Inténtalo de nuevo en un momento." },
+      { status: 400 }
+    );
+  }
 
   const admin = createAdminClient();
+
+  // ─── Límite por IP ─────────────────────────────────────────────
+  const ipHash = hashIp(clientIp(req));
+  const hourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+  const { count: recent } = await admin
+    .from("signup_attempts")
+    .select("id", { count: "exact", head: true })
+    .eq("ip_hash", ipHash)
+    .gte("created_at", hourAgo);
+  if ((recent ?? 0) >= MAX_SIGNUPS_PER_IP_PER_HOUR) {
+    return NextResponse.json(
+      { ok: false, error: "Demasiados registros desde esta conexión. Inténtalo dentro de una hora." },
+      { status: 429 }
+    );
+  }
+  await admin.from("signup_attempts").insert({ ip_hash: ipHash });
+  // Limpieza: no guardamos intentos de más de un día
+  await admin
+    .from("signup_attempts")
+    .delete()
+    .lt("created_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString());
 
   // ─── ¿Ya existe un perfil con ese email? ───────────────────────
   const { data: existing } = await admin

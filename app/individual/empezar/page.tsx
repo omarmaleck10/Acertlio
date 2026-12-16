@@ -48,6 +48,7 @@ export default function EmpezarIndividualPage() {
     accept_terms: false,
   });
   const [showPwd, setShowPwd] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -87,6 +88,7 @@ export default function EmpezarIndividualPage() {
           level: form.level,
           billing_interval: form.billing_interval,
           source: form.source || undefined,
+          website: honeypot || undefined,
         }),
       });
       const data = await res.json();
@@ -144,6 +146,20 @@ export default function EmpezarIndividualPage() {
             </p>
 
             <form onSubmit={onSubmit} className="mt-8 space-y-6">
+              {/* Campo trampa para bots: oculto para personas y lectores de pantalla */}
+              <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+                <label>
+                  Web
+                  <input
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </label>
+              </div>
               <Field label="1. ¿Cómo te llamas?">
                 <input
                   type="text"
