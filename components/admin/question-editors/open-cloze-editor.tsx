@@ -1,6 +1,6 @@
 "use client";
 
-import { useFormState } from "react-dom";
+import { useActionState } from "react";
 import {
   updateQuestionAction,
   type EditorResult,
@@ -32,7 +32,7 @@ export function OpenClozeEditor({
   stem,
   correctAnswer,
 }: Props) {
-  const [state, formAction] = useFormState(updateQuestionAction, initial);
+  const [state, formAction] = useActionState(updateQuestionAction, initial);
 
   return (
     <div className="rounded border border-rule bg-white overflow-hidden">

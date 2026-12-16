@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { CheckCircle2, XCircle, MinusCircle, Bookmark, Clock } from "lucide-react";
 import type { ResultQuestion } from "@/lib/exam/result-loader";
 import { AICorrectionBadge } from "./ai-correction-badge";

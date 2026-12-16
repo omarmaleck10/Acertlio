@@ -19,11 +19,12 @@ import {
 } from "@/lib/exams/formats";
 import type { CambridgeLevel, QuestionType } from "@/lib/supabase/types";
 
-export default async function AdminExamenDetailPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function AdminExamenDetailPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const user = await getCurrentUser();
   if (!user || user.profile.role !== "super_admin") redirect("/login");
 

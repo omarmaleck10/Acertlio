@@ -7,11 +7,12 @@ import { ExamSimulator } from "@/components/simulator/exam-simulator";
  * Página del simulador de examen en curso.
  * Server Component que carga todo el árbol de datos y lo pasa al Client Component.
  */
-export default async function AlumnoSimuladorPage({
-  params,
-}: {
-  params: { attemptId: string };
-}) {
+export default async function AlumnoSimuladorPage(
+  props: {
+    params: Promise<{ attemptId: string }>;
+  }
+) {
+  const params = await props.params;
   const user = await getCurrentUser();
   if (!user) redirect("/login");
 

@@ -5,7 +5,7 @@ import { ExamSimulator } from "@/components/simulador/exam-simulator";
 import { DebugErrorBoundary } from "@/components/debug-error-boundary";
 
 interface Params {
-  params: { mockId: string; paperCode: string };
+  params: Promise<{ mockId: string; paperCode: string }>;
 }
 
 // SSR sin cache
@@ -21,7 +21,8 @@ export const revalidate = 0;
  * Si el alumno no tiene un paper_attempt válido (en curso) para este paper,
  * lo redirige a la pantalla de tarjetas del mock.
  */
-export default async function ExamenPaperPage({ params }: Params) {
+export default async function ExamenPaperPage(props: Params) {
+  const params = await props.params;
   const user = await getCurrentUser();
   if (!user) return null;
 

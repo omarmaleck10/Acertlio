@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import {
   Save,
   Loader2,
@@ -85,7 +86,7 @@ export function WritingCorrectionForm({
   nextWritingId,
   attemptDetailUrl,
 }: Props) {
-  const [state, formAction] = useFormState(saveWritingCorrectionAction, initial);
+  const [state, formAction] = useActionState(saveWritingCorrectionAction, initial);
 
   const [content, setContent] = useState<number>(existing?.content_score ?? 3);
   const [communicative, setCommunicative] = useState<number>(

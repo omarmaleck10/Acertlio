@@ -1,6 +1,6 @@
 "use client";
 
-import { useFormState } from "react-dom";
+import { useActionState } from "react";
 import { useState } from "react";
 import {
   updateQuestionAction,
@@ -40,7 +40,7 @@ export function WritingTaskEditor({
   stem,
   context,
 }: Props) {
-  const [state, formAction] = useFormState(updateQuestionAction, initial);
+  const [state, formAction] = useActionState(updateQuestionAction, initial);
   const [taskType, setTaskType] = useState<string>(
     context.task_type ?? "email"
   );

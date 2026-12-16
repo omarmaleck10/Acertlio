@@ -13,11 +13,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function ActivityPlayerPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function ActivityPlayerPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   return (
     <div className="min-h-screen bg-paper">
       <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-10">

@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { AlertCircle, Loader2 } from "lucide-react";
 import { signInAction, type AuthActionResult } from "@/app/auth/actions";
 import { Button } from "@/components/ui/button";
@@ -16,7 +17,7 @@ const initialState: AuthActionResult = { error: null };
  *  - Redirect automático al dashboard si va bien (lo hace la action)
  */
 export function LoginForm() {
-  const [state, formAction] = useFormState(signInAction, initialState);
+  const [state, formAction] = useActionState(signInAction, initialState);
 
   return (
     <form action={formAction} className="space-y-4" noValidate>

@@ -18,11 +18,12 @@ import type { CambridgeLevel } from "@/lib/supabase/types";
  * Muestra puntuación cruda, Cambridge Scale, grade estimado y desglose por parte.
  * Si hay Writing pendiente, lo marca como tal.
  */
-export default async function ExamenEnviadoPage({
-  params,
-}: {
-  params: { attemptId: string };
-}) {
+export default async function ExamenEnviadoPage(
+  props: {
+    params: Promise<{ attemptId: string }>;
+  }
+) {
+  const params = await props.params;
   const user = await getCurrentUser();
   if (!user) redirect("/login");
 

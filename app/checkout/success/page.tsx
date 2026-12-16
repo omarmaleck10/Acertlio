@@ -8,11 +8,12 @@ import { MarketingFooter } from "@/components/marketing/footer";
  * El webhook actualiza la suscripción de forma asíncrona, así que aquí
  * solo confirmamos y guiamos al usuario a su dashboard.
  */
-export default function CheckoutSuccessPage({
-  searchParams,
-}: {
-  searchParams: { session_id?: string };
-}) {
+export default async function CheckoutSuccessPage(
+  props: {
+    searchParams: Promise<{ session_id?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   return (
     <>
       <MarketingHeader />

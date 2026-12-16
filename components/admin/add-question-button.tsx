@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { Plus, Loader2, AlertCircle } from "lucide-react";
 import {
   createQuestionAction,
@@ -23,7 +24,7 @@ export function AddQuestionButton({
   currentCount,
   expectedCount,
 }: Props) {
-  const [state, formAction] = useFormState(createQuestionAction, initial);
+  const [state, formAction] = useActionState(createQuestionAction, initial);
   const isComplete = expectedCount && currentCount >= expectedCount;
 
   return (

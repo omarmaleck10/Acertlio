@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useFormState } from "react-dom";
+import { useActionState } from "react";
 import { AlertCircle, Loader2, ArrowRight, Lock, Eye, EyeOff } from "lucide-react";
 import {
   startIndividualRegistrationAction,
@@ -42,7 +42,7 @@ export function IndividualRegistrationForm({
   yearlyPrice,
   yearlyMonthlyEquivalent,
 }: Props) {
-  const [state, formAction] = useFormState(
+  const [state, formAction] = useActionState(
     startIndividualRegistrationAction,
     initialState
   );

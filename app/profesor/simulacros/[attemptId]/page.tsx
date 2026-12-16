@@ -19,11 +19,12 @@ import type { CambridgeLevel } from "@/lib/supabase/types";
  * Detalle de un intento visto por el profesor.
  * Muestra puntuación + desglose + accesos rápidos a revisión y corrección.
  */
-export default async function ProfesorIntentoDetallePage({
-  params,
-}: {
-  params: { attemptId: string };
-}) {
+export default async function ProfesorIntentoDetallePage(
+  props: {
+    params: Promise<{ attemptId: string }>;
+  }
+) {
+  const params = await props.params;
   const user = await getCurrentUser();
   if (!user) redirect("/login");
   if (

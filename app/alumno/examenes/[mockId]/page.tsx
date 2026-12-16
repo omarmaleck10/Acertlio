@@ -8,14 +8,15 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { DebugErrorBoundary } from "@/components/debug-error-boundary";
 
 interface Params {
-  params: { mockId: string };
+  params: Promise<{ mockId: string }>;
 }
 
 // SSR sin cache — datos siempre frescos
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export default async function MockPapersPage({ params }: Params) {
+export default async function MockPapersPage(props: Params) {
+  const params = await props.params;
   const user = await getCurrentUser();
   if (!user) return null;
 

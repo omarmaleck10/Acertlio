@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import {
   updateAcademyAction,
@@ -22,7 +23,7 @@ interface Props {
 }
 
 export function AcademyConfigForm({ academy }: Props) {
-  const [state, formAction] = useFormState(updateAcademyAction, initial);
+  const [state, formAction] = useActionState(updateAcademyAction, initial);
 
   return (
     <form action={formAction} className="space-y-5" noValidate>

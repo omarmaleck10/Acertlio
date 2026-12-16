@@ -16,11 +16,12 @@ import { WritingTaskEditor } from "@/components/admin/question-editors/writing-t
 import { PartContextEditor } from "@/components/admin/part-context-editor";
 import { AddQuestionButton } from "@/components/admin/add-question-button";
 
-export default async function AdminExamenPartePage({
-  params,
-}: {
-  params: { id: string; partId: string };
-}) {
+export default async function AdminExamenPartePage(
+  props: {
+    params: Promise<{ id: string; partId: string }>;
+  }
+) {
+  const params = await props.params;
   const user = await getCurrentUser();
   if (!user || user.profile.role !== "super_admin") redirect("/login");
 

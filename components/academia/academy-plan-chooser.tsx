@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { Check, Loader2, AlertCircle } from "lucide-react";
 import { checkoutAcademyPlanAction, type CheckoutResult } from "@/app/checkout/actions";
 import { ACADEMY_PLANS, monthlyEquivalent, yearlyDiscount } from "@/lib/stripe/plans";
@@ -14,7 +15,7 @@ const initial: CheckoutResult = { error: null };
  */
 export function AcademyPlanChooser() {
   const [interval, setInterval] = useState<"monthly" | "yearly">("monthly");
-  const [state, formAction] = useFormState(checkoutAcademyPlanAction, initial);
+  const [state, formAction] = useActionState(checkoutAcademyPlanAction, initial);
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
 
   return (

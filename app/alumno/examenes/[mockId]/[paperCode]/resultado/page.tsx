@@ -7,13 +7,14 @@ import { ResultHeader } from "@/components/resultado/result-header";
 import { ResultView } from "@/components/resultado/result-view";
 
 interface Params {
-  params: { mockId: string; paperCode: string };
+  params: Promise<{ mockId: string; paperCode: string }>;
 }
 
 /**
  * Pantalla "Ver mi resultado" del paper completado.
  */
-export default async function PaperResultPage({ params }: Params) {
+export default async function PaperResultPage(props: Params) {
+  const params = await props.params;
   const user = await getCurrentUser();
   if (!user) return null;
 

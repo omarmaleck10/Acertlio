@@ -13,11 +13,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function ActivarPage({
-  params,
-}: {
-  params: { token: string };
-}) {
+export default async function ActivarPage(
+  props: {
+    params: Promise<{ token: string }>;
+  }
+) {
+  const params = await props.params;
   // Si ya hay sesión, redirigimos al dashboard
   const user = await getCurrentUser();
   if (user) {

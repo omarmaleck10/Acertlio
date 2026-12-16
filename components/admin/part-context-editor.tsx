@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useFormState } from "react-dom";
+import { useActionState } from "react";
 import {
   updatePartContextAction,
   type EditorResult,
@@ -45,7 +45,7 @@ export function PartContextEditor({
   clozeBaseText,
   matchingOptions,
 }: Props) {
-  const [state, formAction] = useFormState(updatePartContextAction, initial);
+  const [state, formAction] = useActionState(updatePartContextAction, initial);
   const [options, setOptions] = useState<MatchingOption[]>(
     matchingOptions.length > 0
       ? matchingOptions

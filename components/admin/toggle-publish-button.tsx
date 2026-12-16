@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { AlertCircle, CheckCircle2, Loader2, Eye, EyeOff } from "lucide-react";
 import {
   toggleExamPublishAction,
@@ -15,7 +16,7 @@ interface Props {
 }
 
 export function TogglePublishButton({ examId, isPublished }: Props) {
-  const [state, formAction] = useFormState(toggleExamPublishAction, initial);
+  const [state, formAction] = useActionState(toggleExamPublishAction, initial);
 
   return (
     <div className="space-y-2">

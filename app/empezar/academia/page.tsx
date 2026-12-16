@@ -16,11 +16,12 @@ type Plan = "starter" | "pro" | "business";
 
 const VALID_PLANS: Plan[] = ["starter", "pro", "business"];
 
-export default async function EmpezarAcademiaPage({
-  searchParams,
-}: {
-  searchParams: { plan?: string };
-}) {
+export default async function EmpezarAcademiaPage(
+  props: {
+    searchParams: Promise<{ plan?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   // Si ya hay sesión, mándalo a su dashboard
   const user = await getCurrentUser();
   if (user) {

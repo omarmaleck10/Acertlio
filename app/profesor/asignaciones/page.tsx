@@ -5,10 +5,11 @@ import { loadTeacherAssignments } from "@/lib/assignments/status";
 import { AssignmentCard } from "@/components/profesor/assignment-card";
 
 interface Props {
-  searchParams: { created?: string };
+  searchParams: Promise<{ created?: string }>;
 }
 
-export default async function AsignacionesPage({ searchParams }: Props) {
+export default async function AsignacionesPage(props: Props) {
+  const searchParams = await props.searchParams;
   const user = await getCurrentUser();
   if (!user) return null;
 

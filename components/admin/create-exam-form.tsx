@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { AlertCircle, Loader2 } from "lucide-react";
 import { createExamAction, type ExamActionResult } from "@/app/admin/examenes/actions";
 import { Button } from "@/components/ui/button";
@@ -13,7 +14,7 @@ const initial: ExamActionResult = { error: null, success: null };
 const LEVELS: CambridgeLevel[] = ["A2", "B1", "B2", "C1", "C2"];
 
 export function CreateExamForm() {
-  const [state, formAction] = useFormState(createExamAction, initial);
+  const [state, formAction] = useActionState(createExamAction, initial);
   const [level, setLevel] = useState<CambridgeLevel>("B2");
   const [generate, setGenerate] = useState(true);
 

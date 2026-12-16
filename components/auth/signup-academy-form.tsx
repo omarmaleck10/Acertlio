@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { AlertCircle, Loader2 } from "lucide-react";
 import {
   signUpAcademyAction,
@@ -22,7 +23,7 @@ interface Props {
 }
 
 export function SignUpAcademyForm({ plan }: Props) {
-  const [state, formAction] = useFormState(signUpAcademyAction, initial);
+  const [state, formAction] = useActionState(signUpAcademyAction, initial);
   const info = PLAN_INFO[plan];
 
   return (

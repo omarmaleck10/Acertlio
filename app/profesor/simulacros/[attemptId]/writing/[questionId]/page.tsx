@@ -12,11 +12,12 @@ import { WritingCorrectionForm } from "@/components/profesor/writing-correction-
  *  - Rúbrica Cambridge (4 criterios × 0-5) + feedback a la derecha
  *  - Navegación entre writings del intento
  */
-export default async function CorregirWritingPage({
-  params,
-}: {
-  params: { attemptId: string; questionId: string };
-}) {
+export default async function CorregirWritingPage(
+  props: {
+    params: Promise<{ attemptId: string; questionId: string }>;
+  }
+) {
+  const params = await props.params;
   const user = await getCurrentUser();
   if (!user) redirect("/login");
   if (

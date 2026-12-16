@@ -13,10 +13,11 @@ import { ComparisonCard } from "@/components/profesor/stats/comparison-card";
 import { StudentAttemptsHistory } from "@/components/profesor/stats/attempts-history";
 
 interface Props {
-  params: { studentId: string };
+  params: Promise<{ studentId: string }>;
 }
 
-export default async function ProfesorAlumnoDetallePage({ params }: Props) {
+export default async function ProfesorAlumnoDetallePage(props: Props) {
+  const params = await props.params;
   const user = await getCurrentUser();
   if (!user) redirect("/login");
 

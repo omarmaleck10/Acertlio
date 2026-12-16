@@ -17,11 +17,12 @@ import type { QuestionType } from "@/lib/supabase/types";
  * El alumno ve sus respuestas junto a las correctas (excepto Writings, que
  * quedan como texto libre para su lectura).
  */
-export default async function RevisarExamenPage({
-  params,
-}: {
-  params: { attemptId: string };
-}) {
+export default async function RevisarExamenPage(
+  props: {
+    params: Promise<{ attemptId: string }>;
+  }
+) {
+  const params = await props.params;
   const user = await getCurrentUser();
   if (!user) redirect("/login");
 

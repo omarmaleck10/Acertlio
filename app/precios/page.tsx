@@ -23,11 +23,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function PreciosPage({
-  searchParams,
-}: {
-  searchParams: { cancelled?: string; tab?: string };
-}) {
+export default async function PreciosPage(
+  props: {
+    searchParams: Promise<{ cancelled?: string; tab?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const startTab = searchParams.tab === "individual" ? "individual" : "academies";
   const wasCancelled = searchParams.cancelled === "1";
 

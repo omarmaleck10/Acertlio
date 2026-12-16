@@ -152,7 +152,7 @@ export default async function AlumnoResumenPage() {
     }
 
     // Toast bienvenida Premium (solo 1 vez, si acaba de pasar a active)
-    const cookieStore = cookies();
+    const cookieStore = await cookies();
     const premiumSeen = cookieStore.get("premium_toast_seen")?.value === "1";
     const showPremiumToast = status.status === "active" && !premiumSeen;
 

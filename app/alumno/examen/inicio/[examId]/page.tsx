@@ -10,11 +10,12 @@ import { StartExamButton } from "@/components/simulator/start-exam-button";
  * Pantalla previa al examen.
  * Muestra información + reglas + botón "Empezar ahora" que crea el attempt.
  */
-export default async function ExamenInicioPage({
-  params,
-}: {
-  params: { examId: string };
-}) {
+export default async function ExamenInicioPage(
+  props: {
+    params: Promise<{ examId: string }>;
+  }
+) {
+  const params = await props.params;
   const user = await getCurrentUser();
   if (!user) redirect("/login");
 

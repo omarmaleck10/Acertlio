@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { AlertCircle, CheckCircle2, Loader2, Mail } from "lucide-react";
 import {
   inviteTeacherAction,
@@ -18,7 +19,7 @@ interface Props {
 
 export function InviteForm({ kind }: Props) {
   const action = kind === "teacher" ? inviteTeacherAction : inviteStudentAction;
-  const [state, formAction] = useFormState(action, initial);
+  const [state, formAction] = useActionState(action, initial);
 
   return (
     <form action={formAction} className="space-y-4" noValidate>

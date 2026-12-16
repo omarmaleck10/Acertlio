@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { useState } from "react";
 import { AlertCircle, CheckCircle2, Loader2, Save, Trash2 } from "lucide-react";
 import {
@@ -40,7 +41,7 @@ export function MultipleChoiceEditor({
   optionCount,
   isCloze = false,
 }: Props) {
-  const [state, formAction] = useFormState(updateQuestionAction, initial);
+  const [state, formAction] = useActionState(updateQuestionAction, initial);
   const letters = optionCount === 3 ? ["A", "B", "C"] : ["A", "B", "C", "D"];
 
   // Preparar valores iniciales de opciones
@@ -174,7 +175,7 @@ export function SuccessAlert({ message }: { message: string }) {
 
 // ─── Botón borrar pregunta con confirmación ─────────────────────────
 export function DeleteQuestionButton({ questionId }: { questionId: string }) {
-  const [state, formAction] = useFormState(deleteQuestionAction, initial);
+  const [state, formAction] = useActionState(deleteQuestionAction, initial);
   const [confirming, setConfirming] = useState(false);
 
   if (state.success) return null;

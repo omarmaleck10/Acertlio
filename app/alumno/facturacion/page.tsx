@@ -18,11 +18,12 @@ function formatDate(iso: string) {
   });
 }
 
-export default async function AlumnoFacturacionPage({
-  searchParams,
-}: {
-  searchParams: { activated?: string; cancelled?: string };
-}) {
+export default async function AlumnoFacturacionPage(
+  props: {
+    searchParams: Promise<{ activated?: string; cancelled?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const user = await getCurrentUser();
   if (!user) redirect("/login");
 

@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { useState } from "react";
 import { AlertCircle, CheckCircle2, Loader2, X } from "lucide-react";
 import {
@@ -16,7 +17,7 @@ interface Props {
 }
 
 export function ReleaseLicenseButton({ licenseId, studentName }: Props) {
-  const [state, formAction] = useFormState(releaseLicenseAction, initial);
+  const [state, formAction] = useActionState(releaseLicenseAction, initial);
   const [confirming, setConfirming] = useState(false);
 
   if (state.success) {

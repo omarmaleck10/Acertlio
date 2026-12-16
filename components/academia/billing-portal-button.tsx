@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { ExternalLink, Loader2, AlertCircle } from "lucide-react";
 import {
   openBillingPortalAction,
@@ -13,7 +14,7 @@ const initial: CheckoutResult = { error: null };
  * Botón que abre el Stripe Customer Portal para gestionar suscripción.
  */
 export function BillingPortalButton() {
-  const [state, formAction] = useFormState(openBillingPortalAction, initial);
+  const [state, formAction] = useActionState(openBillingPortalAction, initial);
 
   return (
     <>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { Loader2, Play, AlertCircle } from "lucide-react";
 import { startAttemptAction } from "@/app/alumno/examen/actions";
 
@@ -11,7 +12,7 @@ interface Props {
 }
 
 export function StartExamButton({ examId }: Props) {
-  const [state, formAction] = useFormState(startAttemptAction, initial);
+  const [state, formAction] = useActionState(startAttemptAction, initial);
 
   return (
     <>

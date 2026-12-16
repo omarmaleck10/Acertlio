@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { AlertCircle, Loader2 } from "lucide-react";
 import {
   activateAccountAction,
@@ -25,7 +26,7 @@ const ROLE_LABEL: Record<Props["role"], string> = {
 };
 
 export function ActivateAccountForm({ token, email, role, academyName }: Props) {
-  const [state, formAction] = useFormState(activateAccountAction, initial);
+  const [state, formAction] = useActionState(activateAccountAction, initial);
 
   return (
     <form action={formAction} className="space-y-5" noValidate>

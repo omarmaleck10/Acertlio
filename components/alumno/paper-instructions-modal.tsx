@@ -1,5 +1,6 @@
 "use client";
 
+import type { JSX } from "react";
 import { useState, useEffect } from "react";
 import { X, Loader2 } from "lucide-react";
 import type { PaperWithStatus } from "@/lib/papers/status";

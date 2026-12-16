@@ -15,13 +15,14 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function ResultadosPage({
-  params,
-  searchParams,
-}: {
-  params: { id: string };
-  searchParams: { attempt?: string };
-}) {
+export default async function ResultadosPage(
+  props: {
+    params: Promise<{ id: string }>;
+    searchParams: Promise<{ attempt?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const attemptId = searchParams.attempt;
   if (!attemptId) notFound();
 

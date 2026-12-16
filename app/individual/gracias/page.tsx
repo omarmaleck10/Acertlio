@@ -5,7 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { activateIndividualRegistrationAction } from "./actions";
 
 interface Props {
-  searchParams: { session_id?: string };
+  searchParams: Promise<{ session_id?: string }>;
 }
 
 export const metadata = {
@@ -30,7 +30,8 @@ export const metadata = {
  * antes de que el usuario llegara aquí, simplemente muestra la pantalla
  * sin volver a crear nada.
  */
-export default async function IndividualGraciasPage({ searchParams }: Props) {
+export default async function IndividualGraciasPage(props: Props) {
+  const searchParams = await props.searchParams;
   const sessionId = searchParams.session_id;
 
   if (!sessionId) {

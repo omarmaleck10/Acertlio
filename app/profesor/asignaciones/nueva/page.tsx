@@ -11,11 +11,12 @@ import type { StudentOption } from "@/components/profesor/student-multi-select";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export default async function NuevaAsignacionPage({
-  searchParams,
-}: {
-  searchParams: { groupId?: string };
-}) {
+export default async function NuevaAsignacionPage(
+  props: {
+    searchParams: Promise<{ groupId?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const user = await getCurrentUser();
   if (!user) return null;
 

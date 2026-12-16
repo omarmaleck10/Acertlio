@@ -4,11 +4,12 @@ import { ArrowLeft, Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { AssignStudentsList } from "@/components/academia/assign-students-list";
 
-export default async function ProfesorDetailPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function ProfesorDetailPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const supabase = createClient();
 
   // Datos del profesor

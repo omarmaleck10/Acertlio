@@ -9,7 +9,7 @@ import { GroupMembersManager } from "@/components/academia/group-members-manager
 import type { StudentOption } from "@/components/profesor/student-multi-select";
 
 interface Props {
-  params: { groupId: string };
+  params: Promise<{ groupId: string }>;
 }
 
 function formatDate(iso: string): string {
@@ -24,7 +24,8 @@ function formatDate(iso: string): string {
   }
 }
 
-export default async function AcademiaGrupoDetallePage({ params }: Props) {
+export default async function AcademiaGrupoDetallePage(props: Props) {
+  const params = await props.params;
   const user = await getCurrentUser();
   if (!user) redirect("/login");
 

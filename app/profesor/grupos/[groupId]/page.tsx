@@ -19,7 +19,7 @@ import { AttentionSection } from "@/components/profesor/stats/attention-section"
 import { TopSection } from "@/components/profesor/stats/top-section";
 
 interface Props {
-  params: { groupId: string };
+  params: Promise<{ groupId: string }>;
 }
 
 function formatDate(iso: string): string {
@@ -34,7 +34,8 @@ function formatDate(iso: string): string {
   }
 }
 
-export default async function ProfesorGrupoDetallePage({ params }: Props) {
+export default async function ProfesorGrupoDetallePage(props: Props) {
+  const params = await props.params;
   const user = await getCurrentUser();
   if (!user) redirect("/login");
 
