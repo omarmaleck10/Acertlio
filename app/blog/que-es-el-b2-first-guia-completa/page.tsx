@@ -16,8 +16,7 @@ import {
 // SEO — post pilar cluster "Info Niveles"
 // ═════════════════════════════════════════════════════
 export const metadata: Metadata = {
-  title:
-    "Qué es el B2 First: estructura, usos y cómo prepararlo (guía 2026) | Acertlio",
+  title: { absolute: "Qué es el B2 First: estructura, usos y cómo prepararlo (guía 2026) | Acertlio" },
   description:
     "El B2 First (antes FCE) es el examen Cambridge más solicitado en España. Explicamos qué es, qué acredita, cómo se estructura, cuánto cuesta y para qué sirve.",
   alternates: { canonical: "/blog/que-es-el-b2-first-guia-completa" },

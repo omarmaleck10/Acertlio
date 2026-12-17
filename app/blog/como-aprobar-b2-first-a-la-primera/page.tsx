@@ -16,8 +16,7 @@ import {
 // SEO — post pilar cluster "Cómo Aprobar"
 // ═════════════════════════════════════════════════════
 export const metadata: Metadata = {
-  title:
-    "Cómo aprobar el B2 First a la primera: guía completa 2026 | Acertlio",
+  title: { absolute: "Cómo aprobar el B2 First a la primera: guía completa 2026 | Acertlio" },
   description:
     "Estructura del B2 First, plan de estudio realista de 3 a 6 meses, estrategias por parte (Reading, Use of English, Writing, Listening, Speaking) y los errores más comunes que hacen que se suspenda. Guía escrita por profesores en 2026.",
   alternates: { canonical: "/blog/como-aprobar-b2-first-a-la-primera" },

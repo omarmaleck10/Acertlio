@@ -21,8 +21,7 @@ import {
 // SEO metadata — brief del Excel
 // ═════════════════════════════════════════════════════
 export const metadata: Metadata = {
-  title:
-    "Examen Cambridge por ordenador (Computer-Based): guía y simulacros | Acertlio",
+  title: { absolute: "Examen Cambridge por ordenador (Computer-Based): guía y simulacros | Acertlio" },
   description:
     "Todo sobre el examen Cambridge por ordenador: qué es, diferencias con el formato papel, ventajas del computer-based y cómo prepararte con simulacros con el mismo formato oficial. B1, B2, C1 y C2.",
   alternates: { canonical: "/examen-cambridge-computer-based" },

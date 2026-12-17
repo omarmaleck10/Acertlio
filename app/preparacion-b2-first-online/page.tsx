@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/shared/json-ld";
 const config = LEVEL_LANDINGS.b2;
 
 export const metadata: Metadata = {
-  title: config.metaTitle,
+  title: { absolute: config.metaTitle },
   description: config.metaDescription,
   alternates: { canonical: `/${config.slug}` },
   openGraph: {

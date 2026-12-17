@@ -19,6 +19,7 @@ export interface BlogPostMeta {
   category:
     | "Cómo Aprobar"
     | "Info Niveles"
+    | "Writing"
     | "Writing IA"
     | "Computer-Based"
     | "Academias";
@@ -28,6 +29,47 @@ export interface BlogPostMeta {
 }
 
 export const BLOG_POSTS: BlogPostMeta[] = [
+  {
+    slug: "como-aprobar-c1-advanced-a-la-primera",
+    title: "Cómo aprobar el C1 Advanced a la primera: guía completa 2026",
+    excerpt:
+      "Estructura del examen, plan de estudio realista de 3 meses, estrategias por parte y los 5 errores que hacen suspender el C1 Advanced a la primera.",
+    keyword: "aprobar c1 advanced",
+    category: "Cómo Aprobar",
+    publishedAt: "2026-12-17",
+    readingMinutes: 17,
+    featured: true,
+  },
+  {
+    slug: "writing-c1-advanced-5-ejemplos-corregidos",
+    title: "Writing C1 Advanced: 5 ejemplos corregidos con nota y feedback (2026)",
+    excerpt:
+      "Cinco Writings de C1 Advanced con nota por criterio, errores concretos y qué habría necesitado cada uno para subir de grade.",
+    keyword: "writing c1 advanced ejemplos",
+    category: "Writing",
+    publishedAt: "2026-12-17",
+    readingMinutes: 15,
+  },
+  {
+    slug: "writing-b2-first-5-ejemplos-corregidos",
+    title: "Writing B2 First: 5 ejemplos de ensayos corregidos con nota (2026)",
+    excerpt:
+      "Un essay y cuatro textos de Part 2 (email, article, report y review) corregidos por los 4 criterios de Cambridge, con feedback y cómo subir de grade.",
+    keyword: "writing b2 ejemplos",
+    category: "Writing",
+    publishedAt: "2026-12-17",
+    readingMinutes: 14,
+  },
+  {
+    slug: "errores-comunes-writing-b2-first",
+    title: "Errores comunes en el Writing del B2 First (y cómo evitarlos)",
+    excerpt:
+      "Los 10 errores que más bajan la nota del Writing del B2 First: ejemplos, por qué los penaliza la rúbrica y cómo corregirlos antes del examen.",
+    keyword: "errores writing b2 first",
+    category: "Writing",
+    publishedAt: "2026-12-17",
+    readingMinutes: 13,
+  },
   {
     slug: "que-es-el-b2-first-guia-completa",
     title: "Qué es el B2 First: estructura, usos y cómo prepararlo (guía 2026)",

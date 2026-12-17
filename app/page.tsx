@@ -24,8 +24,7 @@ import { siteConfig } from "@/lib/site-config";
 // SEO metadata — brief SEO del Excel (Hoja 4)
 // ═════════════════════════════════════════════════════
 export const metadata: Metadata = {
-  title:
-    "Simulacros Cambridge online con corrección IA del Writing | Acertlio",
+  title: { absolute: "Simulacros Cambridge online con corrección IA del Writing | Acertlio" },
   description:
     "Prepara tu B2 First, C1 Advanced o C2 Proficiency con simulacros de preparación Computer-Based y corrección IA del Writing en menos de un minuto con los criterios de Cambridge. Para alumnos y academias. Trial 7 días gratis.",
   alternates: { canonical: "/" },

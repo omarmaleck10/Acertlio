@@ -18,8 +18,7 @@ import {
 // SEO metadata — extraído del Excel de estrategia SEO
 // ═════════════════════════════════════════════════════
 export const metadata: Metadata = {
-  title:
-    "Simulacros Cambridge para academias con corrección IA | Acertlio",
+  title: { absolute: "Simulacros Cambridge para academias con corrección IA | Acertlio" },
   description:
     "La plataforma de simulacros Cambridge Computer-Based para academias de idiomas. Menos tiempo de corrección de Writings gracias a la IA. Panel del profesor, gestión multi-grupo, informes de progreso. Solicita una demo gratis.",
   alternates: { canonical: "/academias" },

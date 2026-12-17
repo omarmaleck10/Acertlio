@@ -20,8 +20,7 @@ import {
 // SEO metadata — brief SEO del Excel
 // ═════════════════════════════════════════════════════
 export const metadata: Metadata = {
-  title:
-    "Corrección de Writing Cambridge con IA en 30 segundos | Acertlio",
+  title: { absolute: "Corrección de Writing Cambridge con IA en 30 segundos | Acertlio" },
   description:
     "Corrige tus Writings B2 First, C1 Advanced y C2 Proficiency con IA en 30 segundos. Puntuación según rúbrica oficial Cambridge (Content, Communicative, Organisation, Language). Feedback específico en español. Prueba gratis.",
   alternates: { canonical: "/correccion-writing-ia" },
