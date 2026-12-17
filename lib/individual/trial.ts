@@ -20,6 +20,20 @@ export interface IndividualStatus {
   mocks_remaining: number | null;
   cap: number;
   cambridge_level: string | null;
+  /** Cuenta de prueba interna: acceso ilimitado a todos los niveles. */
+  is_test_account: boolean;
+}
+
+
+/** ¿Es una cuenta de prueba interna (marcada por el superadmin)? */
+export async function isTestAccount(profileId: string): Promise<boolean> {
+  const admin = createAdminClient();
+  const { data } = await admin
+    .from("profiles")
+    .select("is_test_account")
+    .eq("id", profileId)
+    .maybeSingle();
+  return Boolean(data?.is_test_account);
 }
 
 
@@ -63,10 +77,26 @@ export async function getIndividualStatus(
       mocks_remaining: null,
       cap: TRIAL_MOCKS_CAP,
       cambridge_level: profile.current_level,
+      is_test_account: false,
     };
   }
 
   const admin = createAdminClient();
+
+  // Cuentas de prueba: acceso total, sin trial ni límite de mocks.
+  if (await isTestAccount(profile.id)) {
+    return {
+      status: "active",
+      is_individual: true,
+      trial_ends_at: null,
+      days_left_in_trial: null,
+      mocks_used: await countDistinctMocksStarted(profile.id),
+      mocks_remaining: null,
+      cap: TRIAL_MOCKS_CAP,
+      cambridge_level: profile.current_level,
+      is_test_account: true,
+    };
+  }
 
   // Mocks usados
   const mocksUsed = await countDistinctMocksStarted(profile.id);
@@ -131,6 +161,7 @@ export async function getIndividualStatus(
     mocks_remaining: mocksRemaining,
     cap: TRIAL_MOCKS_CAP,
     cambridge_level: profile.current_level,
+    is_test_account: false,
   };
 }
 

@@ -66,12 +66,15 @@ export default async function AlumnoResumenPage() {
 
     // Cargar mocks del nivel del alumno
     let mocks: IndividualMockCardData[] = [];
-    if (level) {
-      const { data: exams } = await admin
+    if (level || status.is_test_account) {
+      // Las cuentas de prueba ven todos los niveles.
+      let examsQuery = admin
         .from("exams")
         .select("id, title, level, mock_number, is_published")
-        .eq("is_published", true)
-        .eq("level", level)
+        .eq("is_published", true);
+      if (!status.is_test_account) examsQuery = examsQuery.eq("level", level as string);
+      const { data: exams } = await examsQuery
+        .order("level", { ascending: true })
         .order("mock_number", { ascending: true });
 
       if (exams && exams.length > 0) {
@@ -154,7 +157,8 @@ export default async function AlumnoResumenPage() {
     // Toast bienvenida Premium (solo 1 vez, si acaba de pasar a active)
     const cookieStore = await cookies();
     const premiumSeen = cookieStore.get("premium_toast_seen")?.value === "1";
-    const showPremiumToast = status.status === "active" && !premiumSeen;
+    const showPremiumToast =
+      status.status === "active" && !status.is_test_account && !premiumSeen;
 
     const canStartNew = status.status !== "trialing_capped";
 

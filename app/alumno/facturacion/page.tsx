@@ -28,6 +28,24 @@ export default async function AlumnoFacturacionPage(
   if (!user) redirect("/login");
 
   const admin = createAdminClient();
+
+  if ((user.profile as unknown as Record<string, unknown>).is_test_account) {
+    return (
+      <div className="px-8 py-8 max-w-3xl">
+        <h1 className="text-2xl font-semibold text-ink">Facturación</h1>
+        <div className="mt-6 rounded-lg border border-rule bg-white p-6">
+          <p className="flex items-center gap-2 font-semibold text-navy">
+            <Sparkles className="h-4 w-4" /> Cuenta de prueba
+          </p>
+          <p className="mt-2 text-sm text-muted">
+            Esta cuenta tiene acceso ilimitado a todos los simulacros y niveles.
+            No hay prueba que caduque ni nada que pagar.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   const { data: sub } = await admin
     .from("subscriptions")
     .select(

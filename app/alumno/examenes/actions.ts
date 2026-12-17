@@ -87,6 +87,7 @@ export async function startOrResumePaperAction(
       .maybeSingle();
 
     if (
+      !status.is_test_account &&
       examLevel?.level &&
       status.cambridge_level &&
       examLevel.level !== status.cambridge_level

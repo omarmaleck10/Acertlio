@@ -53,6 +53,7 @@ export async function GET(request: NextRequest) {
       .eq("is_individual", true)
       .eq("role", "student")
       .eq("is_active", true)
+      .eq("is_test_account", false)
       .not("trial_ends_at", "is", null);
 
   const [{ data: ending }, { data: ended }] = await Promise.all([

@@ -1,12 +1,16 @@
-import { Users } from "lucide-react";
+import { FlaskConical, Users } from "lucide-react";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { CreateTestAccountForm } from "@/components/admin/create-test-account-form";
+import { setTestAccountAction } from "./actions";
+
+export const dynamic = "force-dynamic";
 
 export default async function AdminUsuariosPage() {
   const admin = createAdminClient();
 
   const { data: profiles } = await admin
     .from("profiles")
-    .select("id, full_name, email, role, current_level, is_active, created_at, academies(name)")
+    .select("id, full_name, email, role, current_level, is_active, is_individual, is_test_account, created_at, academies(name)")
     .order("created_at", { ascending: false })
     .limit(200); // paginación real en futuras iteraciones
 
@@ -22,6 +26,19 @@ export default async function AdminUsuariosPage() {
         </p>
       </header>
 
+      <section className="mb-8 rounded border border-rule bg-white p-6">
+        <h2 className="flex items-center gap-2 font-semibold text-lg text-ink">
+          <FlaskConical className="h-5 w-5 text-saffron" />
+          Cuentas de prueba
+        </h2>
+        <p className="text-sm text-muted mt-1 mb-5">
+          Alumnos con acceso ilimitado a todos los mocks y niveles: sin prueba de 7 días,
+          sin límite de 3 mocks, sin facturación y sin emails de aviso. Útiles para demos,
+          profesores o testers. Puedes crear tantas como quieras.
+        </p>
+        <CreateTestAccountForm />
+      </section>
+
       <section className="rounded border border-rule bg-white overflow-hidden">
         {profiles && profiles.length > 0 ? (
           <table className="w-full text-sm">
@@ -32,6 +49,7 @@ export default async function AdminUsuariosPage() {
                 <th className="text-left px-4 py-3 font-medium">Academia</th>
                 <th className="text-left px-4 py-3 font-medium">Nivel</th>
                 <th className="text-left px-4 py-3 font-medium">Estado</th>
+                <th className="text-left px-4 py-3 font-medium">Prueba</th>
                 <th className="text-right px-4 py-3 font-medium">Alta</th>
               </tr>
             </thead>
@@ -65,6 +83,25 @@ export default async function AdminUsuariosPage() {
                       >
                         {p.is_active ? "activo" : "archivado"}
                       </span>
+                    </td>
+                    <td className="px-4 py-3">
+                      {p.role === "student" && p.is_individual ? (
+                        <form action={setTestAccountAction.bind(null, p.id, !p.is_test_account)}>
+                          <button
+                            type="submit"
+                            className={
+                              p.is_test_account
+                                ? "text-xs font-medium px-2 py-1 rounded bg-saffron/15 text-saffron hover:bg-saffron/25"
+                                : "text-xs font-medium px-2 py-1 rounded border border-rule text-muted hover:text-navy hover:border-navy"
+                            }
+                            title={p.is_test_account ? "Quitar acceso ilimitado" : "Dar acceso ilimitado"}
+                          >
+                            {p.is_test_account ? "ilimitada · quitar" : "hacer ilimitada"}
+                          </button>
+                        </form>
+                      ) : (
+                        <span className="text-xs text-muted">—</span>
+                      )}
                     </td>
                     <td className="px-4 py-3 text-right text-xs text-muted">
                       {new Date(p.created_at).toLocaleDateString("es-ES")}
