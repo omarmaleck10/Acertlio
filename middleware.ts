@@ -26,6 +26,7 @@ const PUBLIC_PATHS = [
   "/legal/aviso",
   "/legal/privacidad",
   "/legal/cookies",
+  "/legal/terminos",
   "/login",
   // ─── Blog y sus posts ───
   "/blog",

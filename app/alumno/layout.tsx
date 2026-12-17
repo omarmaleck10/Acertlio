@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { DashboardSidebar, SidebarItem } from "@/components/dashboard/sidebar";
 import { getCurrentUser } from "@/lib/supabase/user";
-import { LayoutDashboard, BookOpenCheck, History, BarChart3, CreditCard } from "lucide-react";
+import { LayoutDashboard, BookOpenCheck, History, BarChart3, CreditCard, Dumbbell } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Panel alumno",
@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 const baseItems: SidebarItem[] = [
   { label: "Resumen", href: "/alumno", icon: <LayoutDashboard /> },
   { label: "Simulacros", href: "/alumno/simulacros", icon: <BookOpenCheck /> },
+  { label: "Práctica", href: "/alumno/practica", icon: <Dumbbell /> },
   { label: "Historial", href: "/alumno/historial", icon: <History /> },
   { label: "Progreso", href: "/alumno/progreso", icon: <BarChart3 /> },
 ];
