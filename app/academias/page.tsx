@@ -121,7 +121,7 @@ const comparison = [
   {
     task: "Preparar un mock completo",
     before: "2–3 horas buscando material fresco",
-    after: "Ya está: 13+ mocks A2, B1, B2, C1, C2 listos",
+    after: "Ya está: 18 mocks A2–C2 y 250 ejercicios de práctica listos",
   },
   {
     task: "Ver progreso de un alumno",
@@ -271,7 +271,7 @@ export default function AcademiasPage() {
                 </span>
                 <span className="flex items-center gap-2">
                   <Check className="h-4 w-4 text-ok" />
-                  13+ mocks listos
+                  18 mocks + 250 ejercicios
                 </span>
               </div>
             </div>

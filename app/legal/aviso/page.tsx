@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Aviso Legal · Acertlio",
+  title: "Aviso Legal",
   description: "Aviso Legal de Acertlio conforme a la LSSI-CE.",
   alternates: { canonical: "https://acertlio.com/legal/aviso" },
 };

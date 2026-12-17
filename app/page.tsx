@@ -8,6 +8,7 @@ import {
   Users,
   BarChart3,
   Shield,
+  Dumbbell,
   CheckCircle2,
   Check,
   ArrowRight,
@@ -159,7 +160,7 @@ const features = [
   {
     icon: Monitor,
     title: "El mismo formato que el examen por ordenador",
-    body: "Interfaz computer-based con la misma estructura, tipos de pregunta y tiempos que el examen de Cambridge. Cuando tus alumnos lleguen al día D, la pantalla no será una sorpresa.",
+    body: "Interfaz computer-based con la misma estructura y tipos de pregunta que el examen de Cambridge. Cronómetro con los tiempos oficiales y Reading y Use of English corregidos al instante.",
   },
   {
     icon: Sparkles,
@@ -167,9 +168,9 @@ const features = [
     body: "Rúbrica oficial Cambridge (Content, Communicative, Organisation, Language). Feedback específico en español. Sin esperar 24-48h.",
   },
   {
-    icon: Clock,
-    title: "Cronómetro exacto por parte",
-    body: "Tiempos oficiales del examen por sección. Avisos en el último cuarto. Reading y Use of English auto-corregidos al instante.",
+    icon: Dumbbell,
+    title: "250 ejercicios de práctica interactivos",
+    body: "50 por nivel, de A2 a C2, para cada parte del examen: completar textos, unir parejas, ordenar frases, cazar errores, reescribir con palabra clave… Corrección al instante y explicación en español.",
   },
   {
     icon: BarChart3,
@@ -206,7 +207,7 @@ const faqs = [
   },
   {
     q: "¿Puedo usarlo si soy un alumno individual sin academia?",
-    a: "Sí. El plan Individual son 14,95€/mes e incluye acceso a todos los mocks y correcciones IA ilimitadas del Writing. Trial 7 días gratis sin tarjeta.",
+    a: "Sí. El plan Individual son 14,95€/mes e incluye acceso a todos los mocks, correcciones IA ilimitadas del Writing y los 250 ejercicios de práctica interactivos. Trial 7 días gratis sin tarjeta (con 20 ejercicios de práctica incluidos).",
   },
   {
     q: "¿Y si tengo una academia?",
@@ -287,7 +288,7 @@ export default function HomePage() {
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Check className="h-4 w-4 text-ok" />
-                  13+ mocks listos
+                  18 mocks + 250 ejercicios
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Check className="h-4 w-4 text-ok" />
@@ -630,14 +631,15 @@ export default function HomePage() {
                   Preparo Cambridge por mi cuenta.
                 </h3>
                 <p className="text-muted leading-relaxed mb-6">
-                  Acceso a todos los mocks disponibles + correcciones IA
-                  ilimitadas del Writing. Ideal si no quieres depender de una
+                  Acceso a todos los mocks disponibles, correcciones IA
+                  ilimitadas del Writing y ejercicios de práctica sin límite. Ideal si no quieres depender de una
                   academia o si complementas tu preparación en una.
                 </p>
                 <ul className="space-y-2 text-sm text-ink mb-6">
                   {[
                     "Todos los mocks A2-C2",
                     "Correcciones IA ilimitadas",
+                    "250 ejercicios de práctica interactivos",
                     "Historial de progreso",
                     "14,95€/mes",
                   ].map((i) => (

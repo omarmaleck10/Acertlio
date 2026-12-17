@@ -28,6 +28,7 @@ export const ACADEMY_PLANS = {
     features: [
       "Hasta 20 alumnos concurrentes",
       "Simulacros de preparación A2 a C2",
+      "250 ejercicios de práctica interactivos, sin límite",
       "Corrección automática de Reading y Use of English",
       "Panel de profesor con corrección de Writing",
       "Estadísticas por alumno y grupo",
@@ -118,6 +119,7 @@ export const INDIVIDUAL_PLAN = {
     "Ranking global entre alumnos individuales",
     "Estadísticas propias detalladas",
     "Repite los mocks tantas veces como necesites",
+    "250 ejercicios de práctica interactivos, sin límite",
     "Sin permanencia — cancela cuando quieras",
   ],
 } as const;

@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Política de Cookies · Acertlio",
+  title: "Política de Cookies",
   description: "Política de Cookies de Acertlio.",
   alternates: { canonical: "https://acertlio.com/legal/cookies" },
 };

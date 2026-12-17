@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Términos y Condiciones · Acertlio",
+  title: "Términos y Condiciones",
   description: "Términos y Condiciones de uso de Acertlio.",
   alternates: { canonical: "https://acertlio.com/legal/terminos" },
 };

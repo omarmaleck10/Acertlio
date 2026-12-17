@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Política de Privacidad · Acertlio",
+  title: "Política de Privacidad",
   description:
     "Cómo Acertlio trata los datos personales conforme al RGPD y la LOPD-GDD. Responsable: Omar Maleck.",
   alternates: { canonical: "https://acertlio.com/legal/privacidad" },

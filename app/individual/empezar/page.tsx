@@ -316,10 +316,11 @@ export default function EmpezarIndividualPage() {
               <li>✓ Interfaz Computer-Based alineada con el examen oficial</li>
               <li>✓ Autocorrección instantánea de Reading</li>
               <li>✓ Primera corrección IA del Writing (menos de 1 minuto)</li>
+              <li>✓ 250 ejercicios de práctica interactivos por partes del examen</li>
               <li>✓ Cancela cuando quieras, sin permanencia</li>
             </ul>
             <div className="rounded-lg bg-paper px-4 py-3 text-xs text-ink">
-              <strong>7 días de prueba gratis</strong> con hasta 3 simulacros.
+              <strong>7 días de prueba gratis</strong> con hasta 3 simulacros y 20 ejercicios de práctica.
               <br />
               No pedimos tarjeta hasta que decidas seguir.
             </div>
