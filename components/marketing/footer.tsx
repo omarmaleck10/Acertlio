@@ -31,8 +31,8 @@ const cols = [
 
 export function MarketingFooter() {
   return (
-    <footer className="border-t border-rule bg-paper">
-      <div className="max-w-site mx-auto px-6 py-12">
+    <footer className="bg-white">
+      <div className="max-w-site mx-auto px-6 pb-12 pt-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div className="col-span-2 md:col-span-1">
             <Logo />
@@ -43,7 +43,7 @@ export function MarketingFooter() {
           </div>
           {cols.map((col) => (
             <div key={col.title}>
-              <h4 className="text-xs uppercase tracking-wider text-muted mb-3">
+              <h4 className="text-sm text-muted mb-4">
                 {col.title}
               </h4>
               <ul className="space-y-2">
@@ -51,7 +51,7 @@ export function MarketingFooter() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="text-sm text-ink hover:text-navy transition-colors"
+                      className="text-sm text-ink hover:text-mint-ink transition-colors"
                     >
                       {item.label}
                     </Link>
@@ -61,7 +61,7 @@ export function MarketingFooter() {
             </div>
           ))}
         </div>
-        <div className="mt-10 pt-6 border-t border-rule flex flex-col sm:flex-row justify-between gap-2 text-xs text-muted">
+        <div className="mt-14 flex flex-col sm:flex-row justify-between gap-2 text-xs text-muted">
           <p>© {new Date().getFullYear()} Marave Web Studio. Todos los derechos reservados.</p>
           <p>Plataforma independiente, sin afiliación con Cambridge University Press &amp; Assessment. Hecho en España.</p>
         </div>

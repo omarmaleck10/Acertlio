@@ -1,21 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import {
-  Sparkles,
-  Monitor,
-  Clock,
-  BookOpen,
-  Users,
-  BarChart3,
-  Shield,
-  Dumbbell,
-  CheckCircle2,
-  Check,
-  ArrowRight,
-} from "lucide-react";
+import { Check, ArrowRight, Monitor, Clock } from "lucide-react";
 import { MarketingHeader } from "@/components/marketing/header";
 import { MarketingFooter } from "@/components/marketing/footer";
-import { ExamPreview } from "@/components/marketing/exam-preview";
+import { PipelineHero } from "@/components/marketing/pipeline-hero";
+import { LevelExplorer } from "@/components/marketing/level-explorer";
+import { ContourRings, PaperWaves } from "@/components/marketing/relief";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/shared/json-ld";
 import { siteConfig, OG_IMAGES } from "@/lib/site-config";
@@ -107,89 +97,6 @@ const softwareJsonLd = {
 };
 
 // ═════════════════════════════════════════════════════
-// Los 5 niveles Cambridge cubiertos
-// ═════════════════════════════════════════════════════
-const levels = [
-  {
-    code: "A2",
-    name: "Key (KET)",
-    tag: "Elemental",
-    mocks: "4 mocks",
-    href: "/preparacion-a2-key-online",
-    description: "Nivel elemental A2. Ideal para primeras certificaciones.",
-  },
-  {
-    code: "B1",
-    name: "Preliminary (PET)",
-    tag: "Intermedio",
-    mocks: "4 mocks",
-    href: "/preparacion-b1-preliminary-online",
-    description: "Nivel intermedio B1. Base sólida para estudios y trabajo.",
-  },
-  {
-    code: "B2",
-    name: "First (FCE)",
-    tag: "Upper-int.",
-    mocks: "4 mocks",
-    href: "/preparacion-b2-first-online",
-    description: "El certificado más demandado en España. Universidad, trabajo, oposiciones.",
-    featured: true,
-  },
-  {
-    code: "C1",
-    name: "Advanced (CAE)",
-    tag: "Avanzado",
-    mocks: "4 mocks",
-    href: "/preparacion-c1-advanced-online",
-    description: "Nivel avanzado C1. Requerido para muchos másteres y trabajos.",
-  },
-  {
-    code: "C2",
-    name: "Proficiency (CPE)",
-    tag: "Dominio",
-    mocks: "2 mocks",
-    href: "/preparacion-c2-proficiency-online",
-    description: "Nivel de dominio C2. Equivalente a nativo cualificado.",
-  },
-];
-
-// ═════════════════════════════════════════════════════
-// Features clave del producto
-// ═════════════════════════════════════════════════════
-const features = [
-  {
-    icon: Monitor,
-    title: "El mismo formato que el examen por ordenador",
-    body: "Interfaz computer-based con la misma estructura y tipos de pregunta que el examen de Cambridge. Cronómetro con los tiempos oficiales y Reading y Use of English corregidos al instante.",
-  },
-  {
-    icon: Sparkles,
-    title: "Corrección IA del Writing en 30 segundos",
-    body: "Los 4 criterios de evaluación de Cambridge (Content, Communicative, Organisation, Language). Feedback específico en español. Sin esperar 24-48h.",
-  },
-  {
-    icon: Dumbbell,
-    title: "250 ejercicios de práctica interactivos",
-    body: "50 por nivel, de A2 a C2, para cada parte del examen: completar textos, unir parejas, ordenar frases, cazar errores, reescribir con palabra clave… Corrección al instante y explicación en español.",
-  },
-  {
-    icon: BarChart3,
-    title: "Informes de progreso reales",
-    body: "Ranking, evolución por nivel, errores más comunes, alumnos en riesgo. Datos para tomar decisiones, no intuiciones.",
-  },
-  {
-    icon: Users,
-    title: "Panel del profesor multi-grupo",
-    body: "Cada profesor ve sus alumnos. Cada grupo tiene su plan. El director ve toda la academia. Sin líos de permisos.",
-  },
-  {
-    icon: Shield,
-    title: "GDPR y datos en Europa",
-    body: "Servidores en Frankfurt. Cifrado en reposo y en tránsito. Datos de menores protegidos según LOPD-GDD.",
-  },
-];
-
-// ═════════════════════════════════════════════════════
 // FAQ — schema.org
 // ═════════════════════════════════════════════════════
 const faqs = [
@@ -237,6 +144,20 @@ const faqJsonLd = {
   })),
 };
 
+
+// Etiqueta de sección en estilo editorial: número + nombre, en minúscula de frase
+function SectionLabel({ n, children, dark }: { n: string; children: React.ReactNode; dark?: boolean }) {
+  return (
+    <p className={`text-sm ${dark ? "text-white/60" : "text-muted"}`}>
+      <span className={`font-display font-semibold ${dark ? "text-white" : "text-ink"}`}>{n}</span>
+      <span className={`mx-2 ${dark ? "text-white/25" : "text-rule"}`}>/</span>
+      {children}
+    </p>
+  );
+}
+
+const H2 = "font-display text-4xl md:text-5xl font-semibold tracking-[-0.03em] leading-[1.05] text-ink";
+
 export default function HomePage() {
   return (
     <>
@@ -247,572 +168,309 @@ export default function HomePage() {
       <MarketingHeader />
 
       <main>
-        {/* ═══════════════════════════════════
-            HERO — H1 con keywords principales
-            ═══════════════════════════════════ */}
-        <section className="border-b border-rule overflow-hidden">
-          <div className="max-w-site mx-auto px-6 pt-16 pb-12 lg:pt-24 lg:pb-20 grid lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-5">
-              <p className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-saffron mb-5 font-medium">
-                <span className="h-px w-6 bg-saffron" />
-                Cambridge Computer-Based · A2 a C2
-              </p>
-              <h1 className="font-semibold text-4xl md:text-5xl lg:text-6xl text-ink tracking-tight leading-[1.05]">
-                Simulacros tipo Cambridge por ordenador, con{" "}
-                <span className="text-navy">corrección IA del Writing.</span>
-              </h1>
-              <p className="mt-6 text-lg text-muted max-w-prose leading-relaxed">
-                Prepara tu examen Cambridge, del{" "}
-                <strong className="text-ink">A2 Key</strong> al{" "}
-                <strong className="text-ink">C2 Proficiency</strong>, con
-                simulacros en formato computer-based. La IA hace una primera
-                corrección de tus Writings en{" "}
-                <strong className="text-ink">menos de un minuto</strong> con
-                los criterios de Cambridge. 7 días gratis, sin tarjeta.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link href="/empezar">
-                  <Button size="lg">Empezar gratis 7 días</Button>
-                </Link>
-                <Link href="/academias">
-                  <Button variant="secondary" size="lg">
-                    Soy academia
-                  </Button>
-                </Link>
-              </div>
+        {/* ── Portada ─────────────────────────────────────────── */}
+        <section className="overflow-hidden">
+          <div className="max-w-site mx-auto px-6 pb-20 pt-12 lg:pb-28 lg:pt-20">
+            <p className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-3 py-1 text-sm text-muted">
+              <span className="h-1.5 w-1.5 rounded-full bg-mint" />
+              Simulacros tipo Cambridge · A2 a C2
+            </p>
+            <h1 className="mt-6 max-w-[15ch] font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] text-ink sm:text-6xl lg:max-w-[23ch] lg:text-[4.6rem]">
+              Simulacros tipo Cambridge por ordenador, con corrección IA del Writing.
+            </h1>
 
-              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-                <span className="flex items-center gap-1.5">
-                  <Check className="h-4 w-4 text-ok" />
-                  Sin tarjeta
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Check className="h-4 w-4 text-ok" />
-                  18 mocks + 250 ejercicios
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Check className="h-4 w-4 text-ok" />
-                  GDPR
-                </span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7" id="producto">
-              <ExamPreview />
-            </div>
-          </div>
-        </section>
-
-        {/* ═══════════════════════════════════
-            NIVELES — 5 niveles con links a landings
-            ═══════════════════════════════════ */}
-        <section className="border-b border-rule bg-paper">
-          <div className="max-w-site mx-auto px-6 py-20">
-            <div className="max-w-3xl mb-12">
-              <p className="text-xs uppercase tracking-wider text-muted mb-3 font-medium">
-                Simulacros de preparación por nivel
-              </p>
-              <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                Simulacros Cambridge de A2 a C2 — todos los niveles.
-              </h2>
-              <p className="mt-4 text-muted leading-relaxed">
-                Cada nivel con mocks completos en formato computer-based, con la
-                estructura del examen de Cambridge y corrección IA del Writing (B1 en adelante).
-                Elige tu nivel y empieza a practicar hoy.
-              </p>
-            </div>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
-              {levels.map((l) => (
-                <Link
-                  key={l.code}
-                  href={l.href}
-                  className={`group rounded-lg border p-6 bg-white hover:border-navy transition-colors ${
-                    l.featured ? "border-navy" : "border-rule"
-                  }`}
-                >
-                  <div className="flex items-baseline justify-between mb-3">
-                    <span className="font-mono text-2xl font-bold text-navy">
-                      {l.code}
-                    </span>
-                    <span className="text-xs text-muted">{l.mocks}</span>
-                  </div>
-                  <p className="text-xs uppercase tracking-wider text-saffron font-medium mb-1">
-                    {l.tag}
-                  </p>
-                  <h3 className="font-semibold text-ink text-sm mb-2">
-                    {l.name}
-                  </h3>
-                  <p className="text-xs text-muted leading-relaxed mb-4">
-                    {l.description}
-                  </p>
-                  <span className="inline-flex items-center gap-1 text-xs text-navy font-medium group-hover:gap-2 transition-all">
-                    Ver simulacros
-                    <ArrowRight className="h-3 w-3" />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ═══════════════════════════════════
-            COMPUTER-BASED — diferenciador cluster 2
-            ═══════════════════════════════════ */}
-        <section className="border-b border-rule">
-          <div className="max-w-site mx-auto px-6 py-20">
-            <div className="grid lg:grid-cols-12 gap-12 items-center">
-              <div className="lg:col-span-5">
-                <p className="text-xs uppercase tracking-wider text-saffron mb-3 font-medium">
-                  Formato del examen
+            <div className="mt-10 grid grid-cols-1 items-start gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-14">
+              <div className="min-w-0 lg:col-span-4 lg:pt-2">
+                <p className="text-lg leading-relaxed text-muted">
+                  Del A2 Key al C2 Proficiency, en el formato del examen por
+                  ordenador. Reading y Use of English se corrigen al instante y
+                  el Writing, con IA, en menos de un minuto.
                 </p>
-                <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                  Cambridge Computer-Based — cero sorpresas el día D.
-                </h2>
-                <p className="mt-4 text-muted leading-relaxed">
-                  Cada vez más alumnos hacen el examen Cambridge por ordenador.
-                  Nuestros simulacros reproducen ese entorno:
-                  temporizador, arrastrar respuestas, marcar preguntas para
-                  revisar, editar en el teclado. Cuando llegues al examen real,
-                  ya lo habrás usado 10 veces.
-                </p>
-                <ul className="mt-6 space-y-3">
-                  {[
-                    "Misma estructura y tipos de pregunta que el examen computer-based",
-                    "Temporizador visible con auto-envío al terminar",
-                    "Editor de Writing con contador de palabras",
-                    "Marcado de preguntas para revisar al final",
-                  ].map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 text-sm text-ink"
-                    >
-                      <CheckCircle2 className="h-5 w-5 text-ok flex-shrink-0 mt-0.5" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-8">
-                  <Link href="/examen-cambridge-computer-based">
-                    <Button size="md" variant="secondary">
-                      Cómo es el examen por ordenador
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <Link href="/empezar">
+                    <Button size="lg">Empezar gratis 7 días</Button>
+                  </Link>
+                  <Link href="/academias">
+                    <Button variant="secondary" size="lg">
+                      Soy academia
                     </Button>
                   </Link>
                 </div>
+                <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+                  {["Sin tarjeta", "18 simulacros", "250 ejercicios"].map((t) => (
+                    <li key={t} className="flex items-center gap-1.5">
+                      <Check className="h-4 w-4 text-ok" />
+                      {t}
+                    </li>
+                  ))}
+                </ul>
               </div>
+              <div className="min-w-0 lg:col-span-8" id="producto">
+                <PipelineHero />
+              </div>
+            </div>
+          </div>
+        </section>
 
-              {/* Mockup pantalla Reading computer-based */}
-              <div className="lg:col-span-7">
-                <div className="rounded-lg border border-rule bg-white shadow-sm overflow-hidden">
-                  {/* Barra superior estilo examen */}
-                  <div className="bg-navy text-white px-5 py-3 flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-3">
-                      <Monitor className="h-4 w-4" />
-                      <span className="font-medium">
-                        B2 First · Reading Part 5
-                      </span>
+        {/* ── 01 Qué incluye: tarjetas 1:2 ────────────────────── */}
+        <section className="pb-24 lg:pb-32">
+          <div className="max-w-site mx-auto px-6">
+            <div className="grid grid-cols-1 gap-6 border-t border-rule pt-10 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <SectionLabel n="01">Qué incluye</SectionLabel>
+              </div>
+              <h2 className={`${H2} lg:col-span-7`}>
+                Todo lo que necesitas para llegar al examen sin sorpresas.
+              </h2>
+            </div>
+
+            <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-3">
+              {/* 1/3 · Práctica */}
+              <article className="relative flex min-h-[420px] flex-col overflow-hidden rounded-[24px] bg-paper p-8">
+                <p className="text-sm text-muted">Práctica</p>
+                <p className="mt-3 font-display text-6xl font-semibold tracking-[-0.04em] text-ink tabular-nums">250</p>
+                <p className="mt-1 font-display text-lg font-semibold text-ink">ejercicios interactivos</p>
+                <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
+                  50 por nivel y por partes del examen: completar huecos, unir,
+                  ordenar, cazar errores, transformar frases. Con explicación en
+                  español.
+                </p>
+                <PaperWaves seed={5} layers={8} accent={4} className="pointer-events-none absolute inset-x-0 bottom-0 h-36 w-full" />
+              </article>
+
+              {/* 2/3 · Corrección IA */}
+              <article className="relative grid overflow-hidden rounded-[24px] bg-paper lg:col-span-2 lg:grid-cols-2">
+                <div className="p-8 lg:pr-4">
+                  <p className="text-sm text-muted">Corrección IA del Writing</p>
+                  <h3 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-[-0.02em] text-ink">
+                    Nota y feedback en menos de un minuto.
+                  </h3>
+                  <p className="mt-4 text-sm leading-relaxed text-muted">
+                    La IA evalúa tu texto con los 4 criterios de Cambridge y te
+                    explica en español qué mejorar. En una academia, el profesor
+                    la revisa y la ajusta.
+                  </p>
+                  <Link href="/correccion-writing-ia" className="mt-6 inline-flex items-center gap-1.5 font-display text-sm font-semibold text-navy transition-all hover:gap-2.5">
+                    Cómo funciona <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+                <div className="relative min-h-[320px]">
+                  <ContourRings seed={4} rings={12} accent={4} cx={70} cy={30} spread={85} className="absolute inset-0 h-full w-full" />
+                  <div className="absolute inset-x-6 top-1/2 -translate-y-1/2 rounded-2xl bg-white p-5 shadow-[0_20px_50px_-24px_rgba(7,31,68,0.35)]">
+                    <div className="flex items-center justify-between">
+                      <p className="text-xs text-muted">Writing Part 1 · Essay</p>
+                      <span className="rounded-full bg-paper px-2 py-0.5 text-[10px] text-muted">Ejemplo</span>
                     </div>
-                    <div className="flex items-center gap-4">
-                      <span className="flex items-center gap-1.5 tabular-nums">
-                        <Clock className="h-3.5 w-3.5" />
-                        01:12:45
-                      </span>
-                      <span className="text-white/60">
-                        Pregunta 25 de 42
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Contenido: pregunta ejemplo */}
-                  <div className="p-6">
-                    <p className="text-xs text-muted uppercase tracking-wider mb-3 font-medium">
-                      Pregunta 25
+                    <p className="mt-2 font-display text-4xl font-semibold tracking-tight text-ink tabular-nums">
+                      15<span className="text-lg text-muted"> / 20</span>
                     </p>
-                    <p className="text-sm text-ink leading-relaxed mb-5">
-                      What does the writer suggest about young musicians in
-                      the second paragraph?
-                    </p>
-
-                    <div className="space-y-2">
+                    <div className="mt-4 space-y-2">
                       {[
-                        { l: "A", t: "They are more likely to succeed if they start early.", sel: false },
-                        { l: "B", t: "They need to focus on developing their own unique style.", sel: true },
-                        { l: "C", t: "They should follow the advice of established artists.", sel: false },
-                        { l: "D", t: "They benefit most from formal music education.", sel: false },
-                      ].map((opt) => (
-                        <div
-                          key={opt.l}
-                          className={`rounded border p-3 flex items-start gap-3 text-sm ${
-                            opt.sel
-                              ? "border-navy bg-navy/5"
-                              : "border-rule bg-white"
-                          }`}
-                        >
-                          <span
-                            className={`flex-shrink-0 h-6 w-6 rounded-full flex items-center justify-center font-semibold text-xs ${
-                              opt.sel
-                                ? "bg-navy text-white"
-                                : "bg-paper text-muted"
-                            }`}
-                          >
-                            {opt.l}
+                        { l: "Content", v: 4 },
+                        { l: "Communicative Achievement", v: 4 },
+                        { l: "Organisation", v: 4 },
+                        { l: "Language", v: 3 },
+                      ].map((c) => (
+                        <div key={c.l} className="flex items-center gap-3">
+                          <span className="w-40 truncate text-[11px] text-muted">{c.l}</span>
+                          <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-paper">
+                            <span className="block h-full rounded-full bg-navy" style={{ width: `${c.v * 20}%` }} />
                           </span>
-                          <span className={opt.sel ? "text-ink" : "text-muted"}>
-                            {opt.t}
-                          </span>
+                          <span className="w-4 text-right text-[11px] text-ink tabular-nums">{c.v}</span>
                         </div>
                       ))}
                     </div>
-                  </div>
-
-                  {/* Barra inferior */}
-                  <div className="border-t border-rule bg-paper px-5 py-3 flex items-center justify-between text-xs">
-                    <button className="text-muted hover:text-ink">
-                      ← Anterior
-                    </button>
-                    <button className="text-navy font-medium">Siguiente →</button>
+                    <p className="mt-4 border-t border-rule pt-3 text-[11px] leading-relaxed text-muted">
+                      Buena estructura y conectores variados. Revisa: &ldquo;less cars&rdquo; → &ldquo;fewer cars&rdquo;.
+                    </p>
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
-        </section>
+              </article>
 
-        {/* ═══════════════════════════════════
-            CORRECCIÓN IA — diferenciador clave
-            ═══════════════════════════════════ */}
-        <section className="border-b border-rule">
-          <div className="max-w-site mx-auto px-6 py-20">
-            <div className="grid lg:grid-cols-12 gap-12 items-center">
-              <div className="lg:col-span-6">
-                <p className="text-xs uppercase tracking-wider text-saffron mb-3 font-medium">
-                  Diferenciador
-                </p>
-                <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                  Corrección de Writing con IA — con los criterios de Cambridge.
-                </h2>
-                <p className="mt-4 text-muted leading-relaxed">
-                  La IA evalúa tu Writing con los 4 criterios de Cambridge
-                  (Content, Communicative Achievement, Organisation, Language)
-                  y devuelve una puntuación orientativa por criterio, con
-                  feedback en español, en menos de un minuto.
-                </p>
-                <ul className="mt-6 space-y-3">
-                  {[
-                    "Puntuación 0-20 según Cambridge Scale",
-                    "Feedback específico en español (no genérico)",
-                    "Sugerencias de mejora accionables",
-                    "Pensada para que el profesor la revise y la ajuste",
-                  ].map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 text-sm text-ink"
-                    >
-                      <CheckCircle2 className="h-5 w-5 text-ok flex-shrink-0 mt-0.5" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-8">
-                  <Link href="/correccion-writing-ia">
-                    <Button size="md">Cómo funciona la corrección IA</Button>
+              {/* 2/3 · Formato por ordenador */}
+              <article className="relative grid overflow-hidden rounded-[24px] bg-paper lg:col-span-2 lg:grid-cols-2">
+                <div className="relative order-2 min-h-[320px] lg:order-1">
+                  <PaperWaves seed={9} layers={10} accent={6} className="absolute inset-0 h-full w-full" />
+                  <div className="absolute inset-x-6 top-1/2 -translate-y-1/2 overflow-hidden rounded-2xl bg-white shadow-[0_20px_50px_-24px_rgba(7,31,68,0.35)]">
+                    <div className="flex items-center justify-between bg-navy px-4 py-2.5 text-[11px] text-white">
+                      <span className="flex items-center gap-2">
+                        <Monitor className="h-3.5 w-3.5" /> B2 First · Reading Part 5
+                      </span>
+                      <span className="flex items-center gap-1.5 tabular-nums text-white/80">
+                        <Clock className="h-3 w-3" /> 01:12:45
+                      </span>
+                    </div>
+                    <div className="p-4">
+                      <p className="text-xs leading-relaxed text-ink">
+                        What does the writer suggest about young musicians in the second paragraph?
+                      </p>
+                      <div className="mt-3 space-y-1.5">
+                        {[
+                          { l: "A", t: "They are more likely to succeed if they start early." },
+                          { l: "B", t: "They need to develop their own unique style.", sel: true },
+                          { l: "C", t: "They should follow established artists." },
+                        ].map((o) => (
+                          <div key={o.l} className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[11px] ${o.sel ? "border-navy bg-navy-50 text-ink" : "border-rule text-muted"}`}>
+                            <span className={`grid h-4 w-4 flex-shrink-0 place-items-center rounded-full text-[9px] font-semibold ${o.sel ? "bg-navy text-white" : "bg-paper"}`}>{o.l}</span>
+                            <span className="truncate">{o.t}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="order-1 p-8 lg:order-2 lg:pl-4">
+                  <p className="text-sm text-muted">Examen por ordenador</p>
+                  <h3 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-[-0.02em] text-ink">
+                    Practica en el mismo formato que el día del examen.
+                  </h3>
+                  <p className="mt-4 text-sm leading-relaxed text-muted">
+                    Temporizador, preguntas marcadas para revisar, arrastrar
+                    respuestas y editor de Writing con contador de palabras. Las
+                    partes y los tipos de pregunta de cada examen.
+                  </p>
+                  <Link href="/examen-cambridge-computer-based" className="mt-6 inline-flex items-center gap-1.5 font-display text-sm font-semibold text-navy transition-all hover:gap-2.5">
+                    Cómo es el examen por ordenador <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
-              </div>
+              </article>
 
-              {/* Mockup del output visual (igual que en /correccion-writing-ia) */}
-              <div className="lg:col-span-6">
-                <div className="rounded-lg border border-rule bg-white p-6 shadow-sm">
-                  <div className="flex items-center gap-2 mb-4">
-                    <CheckCircle2 className="h-5 w-5 text-ok" />
-                    <p className="text-xs uppercase tracking-wider text-ok font-semibold">
-                      Writing corregido
-                    </p>
-                  </div>
-                  <p className="text-xs text-muted mb-1">Nota del Writing</p>
-                  <div className="flex items-baseline gap-2 mb-4">
-                    <span className="text-4xl font-bold text-navy tabular-nums">
-                      15
-                    </span>
-                    <span className="text-lg text-navy">/ 20</span>
-                    <span className="text-sm text-muted ml-2">
-                      (75% · Grade B)
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-4 gap-2 mb-4">
-                    {[
-                      { l: "Content", v: 4 },
-                      { l: "Comm.", v: 4 },
-                      { l: "Org.", v: 4 },
-                      { l: "Lang.", v: 3 },
-                    ].map((c) => (
-                      <div
-                        key={c.l}
-                        className="text-center rounded border border-rule bg-paper p-2"
-                      >
-                        <p className="text-xs text-muted mb-1">{c.l}</p>
-                        <p className="text-lg font-semibold text-ink tabular-nums">
-                          {c.v}
-                        </p>
-                        <p className="text-xs text-muted">/ 5</p>
-                      </div>
+              {/* 1/3 · Academias */}
+              <article className="relative flex min-h-[420px] flex-col overflow-hidden rounded-[24px] bg-navy p-8 text-white">
+                <ContourRings tone="dark" seed={31} rings={12} accent={5} cx={85} cy={95} spread={80} className="pointer-events-none absolute inset-0 h-full w-full opacity-90" />
+                <div className="relative">
+                  <p className="text-sm text-white/60">Para academias</p>
+                  <h3 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-[-0.02em]">
+                    Panel del profesor, grupos e informes.
+                  </h3>
+                  <ul className="mt-5 space-y-2 text-sm text-white/80">
+                    {["Cada profesor ve sus grupos", "Informes por alumno y por grupo", "Datos alojados en la UE (Frankfurt)"].map((t) => (
+                      <li key={t} className="flex items-start gap-2">
+                        <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-mint" />
+                        {t}
+                      </li>
                     ))}
-                  </div>
+                  </ul>
+                </div>
+                <Link href="/academias" className="relative mt-auto inline-flex items-center gap-1.5 pt-8 font-display text-sm font-semibold text-white transition-all hover:gap-2.5">
+                  Ver planes para academias <ArrowRight className="h-4 w-4" />
+                </Link>
+              </article>
+            </div>
+          </div>
+        </section>
 
-                  <p className="text-xs text-muted mb-2 font-medium">
-                    Feedback:
-                  </p>
-                  <p className="text-xs text-ink leading-relaxed">
-                    Buen essay con estructura clara. Uso adecuado de
-                    conectores. Vocabulario relevante al tema. Corregir:
-                    &ldquo;less cars&rdquo; → &ldquo;fewer cars&rdquo;.
-                  </p>
+        {/* ── 02 Contenido por nivel: 46:54 ───────────────────── */}
+        <section className="pb-24 lg:pb-32">
+          <div className="max-w-site mx-auto px-6">
+            <LevelExplorer />
+          </div>
+        </section>
+
+        {/* ── 03 Para quién ───────────────────────────────────── */}
+        <section className="pb-24 lg:pb-32">
+          <div className="max-w-site mx-auto px-6">
+            <div className="grid grid-cols-1 gap-6 border-t border-rule pt-10 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <SectionLabel n="03">Planes</SectionLabel>
+              </div>
+              <h2 className={`${H2} lg:col-span-7`}>Dos caminos, el mismo producto.</h2>
+            </div>
+
+            <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-[24px] bg-rule md:grid-cols-2">
+              <div className="flex flex-col bg-white p-8 lg:p-10">
+                <p className="text-sm text-muted">Alumno</p>
+                <h3 className="mt-3 font-display text-2xl font-semibold tracking-[-0.02em] text-ink">Preparo Cambridge por mi cuenta.</h3>
+                <p className="mt-6 font-display text-4xl font-semibold tracking-[-0.04em] text-ink tabular-nums sm:text-5xl">
+                  9,95&nbsp;€<span className="ml-1 text-base font-normal tracking-normal text-muted">/mes + IVA</span>
+                </p>
+                <ul className="mt-6 space-y-2 text-sm text-ink">
+                  {["Todos los simulacros de tu nivel", "Correcciones IA del Writing ilimitadas", "250 ejercicios de práctica", "Sin permanencia"].map((i) => (
+                    <li key={i} className="flex items-center gap-2"><Check className="h-4 w-4 text-ok" />{i}</li>
+                  ))}
+                </ul>
+                <div className="mt-auto pt-8">
+                  <Link href="/empezar"><Button size="md">Empezar gratis 7 días</Button></Link>
+                </div>
+              </div>
+              <div className="flex flex-col bg-white p-8 lg:p-10">
+                <p className="text-sm text-muted">Academia</p>
+                <h3 className="mt-3 font-display text-2xl font-semibold tracking-[-0.02em] text-ink">Tengo una academia de idiomas.</h3>
+                <p className="mt-6 font-display text-4xl font-semibold tracking-[-0.04em] text-ink tabular-nums sm:text-5xl">
+                  <span className="mr-2 text-base font-normal tracking-normal text-muted">desde</span>49,95&nbsp;€<span className="ml-1 text-base font-normal tracking-normal text-muted">/mes + IVA</span>
+                </p>
+                <ul className="mt-6 space-y-2 text-sm text-ink">
+                  {["20, 50 o 100 plazas de alumno", "Panel del profesor y grupos", "Informes por alumno y por grupo", "14 días de prueba gratis"].map((i) => (
+                    <li key={i} className="flex items-center gap-2"><Check className="h-4 w-4 text-ok" />{i}</li>
+                  ))}
+                </ul>
+                <div className="mt-auto flex flex-wrap gap-3 pt-8">
+                  <Link href="/academias"><Button size="md" variant="secondary">Ver planes para academias</Button></Link>
                 </div>
               </div>
             </div>
+            <p className="mt-5 text-sm text-muted">
+              Pago mensual o anual con 2 meses gratis.{" "}
+              <Link href="/precios" className="font-medium text-navy underline underline-offset-4">Comparar todos los planes</Link>
+            </p>
           </div>
         </section>
 
-        {/* ═══════════════════════════════════
-            FEATURES — 6 tarjetas
-            ═══════════════════════════════════ */}
-        <section className="border-b border-rule bg-paper">
-          <div className="max-w-site mx-auto px-6 py-20">
-            <div className="max-w-3xl mb-12">
-              <p className="text-xs uppercase tracking-wider text-muted mb-3 font-medium">
-                Lo que importa el día del examen
-              </p>
-              <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                Construido para acercarse al examen real al máximo.
-              </h2>
-            </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-rule border border-rule rounded overflow-hidden">
-              {features.map((f) => {
-                const Icon = f.icon;
-                return (
-                  <div key={f.title} className="bg-white p-6">
-                    <Icon
-                      className="h-5 w-5 text-navy mb-4"
-                      strokeWidth={1.5}
-                    />
-                    <h3 className="font-semibold text-ink">{f.title}</h3>
-                    <p className="text-sm text-muted mt-2 leading-relaxed">
-                      {f.body}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* ═══════════════════════════════════
-            2 CAMINOS — Individual vs Academia
-            ═══════════════════════════════════ */}
-        <section className="border-b border-rule">
-          <div className="max-w-site mx-auto px-6 py-20">
-            <div className="max-w-3xl mb-12">
-              <p className="text-xs uppercase tracking-wider text-muted mb-3 font-medium">
-                Para quién es
-              </p>
-              <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                Dos caminos, un mismo producto.
-              </h2>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-6">
-              {/* Individual */}
-              <div className="rounded-lg border border-rule bg-white p-8">
-                <p className="text-xs uppercase tracking-wider text-saffron font-medium mb-2">
-                  Individual
-                </p>
-                <h3 className="font-semibold text-2xl text-ink mb-3">
-                  Preparo Cambridge por mi cuenta.
-                </h3>
-                <p className="text-muted leading-relaxed mb-6">
-                  Acceso a todos los mocks disponibles, correcciones IA
-                  ilimitadas del Writing y ejercicios de práctica sin límite. Ideal si no quieres depender de una
-                  academia o si complementas tu preparación en una.
-                </p>
-                <ul className="space-y-2 text-sm text-ink mb-6">
-                  {[
-                    "Todos los mocks A2-C2",
-                    "Correcciones IA ilimitadas",
-                    "250 ejercicios de práctica interactivos",
-                    "Historial de progreso",
-                    "9,95€/mes",
-                  ].map((i) => (
-                    <li key={i} className="flex items-center gap-2">
-                      <Check className="h-4 w-4 text-ok" />
-                      {i}
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/empezar">
-                  <Button size="md">Empezar gratis 7 días</Button>
-                </Link>
-              </div>
-
-              {/* Academia */}
-              <div className="rounded-lg border border-rule bg-white p-8">
-                <p className="text-xs uppercase tracking-wider text-saffron font-medium mb-2">
-                  Academia
-                </p>
-                <h3 className="font-semibold text-2xl text-ink mb-3">
-                  Tengo una academia de idiomas.
-                </h3>
-                <p className="text-muted leading-relaxed mb-6">
-                  Panel del profesor, gestión multi-grupo, informes de
-                  progreso, corrección IA validada por el profesor. Menos tiempo en
-                  corrección repetitiva y más tiempo para enseñar.
-                </p>
-                <ul className="space-y-2 text-sm text-ink mb-6">
-                  {[
-                    "Panel del profesor",
-                    "Gestión multi-grupo y multi-profesor",
-                    "Informes por alumno y grupo",
-                    "Desde 49,95€/mes (20 plazas)",
-                  ].map((i) => (
-                    <li key={i} className="flex items-center gap-2">
-                      <Check className="h-4 w-4 text-ok" />
-                      {i}
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/academias">
-                  <Button size="md" variant="secondary">Ver planes para academias</Button>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ═══════════════════════════════════
-            PRECIOS resumen
-            ═══════════════════════════════════ */}
-        <section className="border-b border-rule bg-paper">
-          <div className="max-w-site mx-auto px-6 py-20">
-            <div className="grid lg:grid-cols-12 gap-12 items-end">
+        {/* ── 04 Preguntas ────────────────────────────────────── */}
+        <section className="pb-24 lg:pb-32">
+          <div className="max-w-site mx-auto px-6">
+            <div className="grid grid-cols-1 gap-10 border-t border-rule pt-10 lg:grid-cols-12">
               <div className="lg:col-span-5">
-                <p className="text-xs uppercase tracking-wider text-muted mb-3 font-medium">
-                  Precios transparentes
-                </p>
-                <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                  Desde <span className="text-navy">9,95€/mes</span> para ti.
-                </h2>
-                <p className="mt-5 text-muted leading-relaxed">
-                  Individual, o planes para academias por plaza (Starter, Pro,
-                  Business, Enterprise). Sin permanencia, pago mensual o anual
-                  con 2 meses gratis.
-                </p>
-                <Link href="/precios" className="mt-6 inline-flex">
-                  <Button size="md">Comparar todos los planes</Button>
-                </Link>
+                <div className="lg:sticky lg:top-24">
+                  <SectionLabel n="04">Preguntas frecuentes</SectionLabel>
+                  <h2 className={`${H2} mt-6 max-w-sm`}>Antes de empezar.</h2>
+                  <p className="mt-5 max-w-sm text-muted">
+                    ¿Algo más?{" "}
+                    <Link href="/contacto" className="font-medium text-navy underline underline-offset-4">Escríbenos</Link>{" "}
+                    y te respondemos en un día laborable.
+                  </p>
+                </div>
               </div>
-              <div className="lg:col-span-7 grid sm:grid-cols-2 gap-3">
-                {[
-                  { name: "Individual", price: "9,95", tag: "Para ti" },
-                  { name: "Starter", price: "49,95", tag: "20 plazas" },
-                  {
-                    name: "Pro",
-                    price: "89,95",
-                    tag: "50 plazas",
-                    featured: true,
-                  },
-                  { name: "Business", price: "149,95", tag: "100 plazas" },
-                ].map((p) => (
-                  <div
-                    key={p.name}
-                    className={`rounded-lg border p-5 ${
-                      p.featured
-                        ? "border-navy bg-white"
-                        : "border-rule bg-white"
-                    }`}
-                  >
-                    {p.featured && (
-                      <p className="text-xs uppercase tracking-wider text-saffron font-semibold mb-1">
-                        Más elegido
-                      </p>
-                    )}
-                    <p className="text-sm text-muted">{p.name}</p>
-                    <p className="mt-2 font-semibold text-3xl text-ink tracking-tight tabular-nums">
-                      {p.price}{" "}
-                      <span className="text-base text-muted font-normal">
-                        €/mes
-                      </span>
-                    </p>
-                    <p className="text-xs text-muted mt-1">{p.tag}</p>
-                  </div>
+              <div className="divide-y divide-rule lg:col-span-7">
+                {faqs.map((f, i) => (
+                  <details key={i} className="group py-5 first:pt-0">
+                    <summary className="flex cursor-pointer list-none items-start justify-between gap-6">
+                      <h3 className="font-display text-lg font-semibold leading-snug text-ink">{f.q}</h3>
+                      <span className="mt-1 grid h-7 w-7 flex-shrink-0 place-items-center rounded-full border border-rule text-muted transition-transform group-open:rotate-45">+</span>
+                    </summary>
+                    <p className="mt-3 max-w-2xl leading-relaxed text-muted">{f.a}</p>
+                  </details>
                 ))}
               </div>
             </div>
           </div>
         </section>
 
-        {/* ═══════════════════════════════════
-            FAQ (schema.org)
-            ═══════════════════════════════════ */}
-        <section className="border-b border-rule">
-          <div className="max-w-site mx-auto px-6 py-20">
-            <div className="max-w-3xl mb-10">
-              <p className="text-xs uppercase tracking-wider text-muted mb-3 font-medium">
-                Preguntas frecuentes
-              </p>
-              <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                Todo lo que necesitas saber antes de empezar.
+        {/* ── Cierre: división asimétrica en relieve marino ───── */}
+        <section className="relative overflow-hidden bg-navy text-white">
+          <div className="max-w-site mx-auto grid min-h-[460px] lg:grid-cols-12">
+            <div className="relative z-10 flex flex-col justify-center px-6 py-20 lg:col-span-7 lg:pr-12">
+              <SectionLabel n="05" dark>Empieza hoy</SectionLabel>
+              <h2 className="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-[-0.03em] md:text-6xl">
+                Haz tu primer simulacro esta semana.
               </h2>
+              <p className="mt-5 max-w-lg text-lg text-white/70">
+                7 días gratis, sin tarjeta y sin permanencia.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/empezar"><Button size="lg">Empezar gratis 7 días</Button></Link>
+                <Link href="/contacto?asunto=demo">
+                  <Button size="lg" variant="ghost" className="text-white hover:bg-white/10">Pedir demo para academia</Button>
+                </Link>
+              </div>
             </div>
-
-            <div className="max-w-3xl divide-y divide-rule border-y border-rule">
-              {faqs.map((f, i) => (
-                <details key={i} className="group py-5">
-                  <summary className="flex items-center justify-between cursor-pointer list-none">
-                    <h3 className="font-medium text-ink text-base pr-4">
-                      {f.q}
-                    </h3>
-                    <span className="text-muted text-2xl group-open:rotate-45 transition-transform flex-shrink-0">
-                      +
-                    </span>
-                  </summary>
-                  <p className="mt-3 text-sm text-muted leading-relaxed pr-8">
-                    {f.a}
-                  </p>
-                </details>
-              ))}
-            </div>
+          </div>
+          <div className="absolute inset-y-0 right-0 hidden w-[42%] lg:block">
+            <ContourRings tone="dark" seed={41} rings={16} accent={7} cx={55} cy={50} spread={80} className="h-full w-full" />
           </div>
         </section>
 
-        {/* ═══════════════════════════════════
-            CTA FINAL
-            ═══════════════════════════════════ */}
-        <section className="bg-navy text-white">
-          <div className="max-w-site mx-auto px-6 py-16 grid md:grid-cols-12 gap-8 items-center">
-            <div className="md:col-span-8">
-              <h2 className="font-semibold text-3xl md:text-4xl tracking-tight leading-tight">
-                Empieza a preparar Cambridge hoy mismo.
-              </h2>
-              <p className="mt-4 text-white/80 leading-relaxed max-w-2xl">
-                7 días gratis. Sin tarjeta. Sin permanencia. Cancela cuando
-                quieras.
-              </p>
-            </div>
-            <div className="md:col-span-4 md:text-right">
-              <Link href="/empezar">
-                <Button
-                  variant="secondary"
-                  size="lg"
-                  className="bg-white text-ink"
-                >
-                  Empezar gratis 7 días
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        <p className="bg-paper px-6 py-4 text-center text-xs text-muted">
+        <p className="px-6 pt-10 text-center text-xs text-muted">
           Acertlio es una plataforma independiente de preparación. No está
           afiliada ni autorizada por Cambridge University Press &amp;
           Assessment. Los simulacros son contenido original con el formato de

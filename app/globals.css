@@ -224,3 +224,18 @@
 body[data-in-exam="true"] aside[data-app-sidebar] {
   display: none !important;
 }
+
+/* Portada: línea del flujo animado */
+@keyframes pipeline-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+.pipeline-flow {
+  animation: pipeline-flow 0.6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pipeline-flow {
+    animation: none;
+  }
+}
