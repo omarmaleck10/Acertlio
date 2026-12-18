@@ -1,3 +1,4 @@
+import { Logo } from "@/components/shared/logo";
 import {
   Clock,
   Wifi,
@@ -27,9 +28,7 @@ export function ExamPreview({ className }: { className?: string }) {
       {/* HEADER */}
       <div className="h-9 px-3 flex items-center justify-between bg-white border-b border-gray-200">
         <div className="flex items-center gap-3">
-          <span className="font-semibold text-[12px] text-ink">
-            Acertl<span className="relative inline-block">ı<span className="absolute" style={{ top: "-0.45em", left: "50%", width: "0.18em", height: "0.32em", backgroundColor: "#C5894A", transform: "translateX(-30%) rotate(20deg)", borderRadius: "0.04em" }} /></span>o
-          </span>
+          <Logo className="h-3.5" />
           <span className="text-[10px] text-gray-700 font-medium">Candidate ID</span>
           <span className="text-[10px] text-gray-400 font-mono">AC-2026-0341</span>
         </div>

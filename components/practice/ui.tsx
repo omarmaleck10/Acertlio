@@ -4,7 +4,7 @@ import { CheckCircle2, XCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const primaryClass =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-navy px-6 text-base font-semibold text-white transition hover:bg-navy-600 disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-mint px-7 font-display text-base font-semibold text-navy transition hover:bg-mint-600 disabled:cursor-not-allowed disabled:opacity-40";
 
 export function PrimaryButton({
   children,

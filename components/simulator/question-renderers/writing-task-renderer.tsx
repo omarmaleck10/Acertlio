@@ -50,7 +50,7 @@ export function WritingTaskRenderer({
       : status === "over"
       ? "text-bad"
       : status === "under"
-      ? "text-saffron"
+      ? "text-warn"
       : "text-muted";
 
   return (
@@ -129,7 +129,7 @@ export function WritingTaskRenderer({
             <span className="text-bad">Has superado el máximo</span>
           )}
           {status === "under" && (
-            <span className="text-saffron">Aún por debajo del mínimo</span>
+            <span className="text-warn">Aún por debajo del mínimo</span>
           )}
           {status === "ok" && (
             <span className="text-ok">Dentro del rango</span>

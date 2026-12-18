@@ -1,3 +1,4 @@
+import { OG_IMAGES } from "@/lib/site-config";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { MarketingHeader } from "@/components/marketing/header";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     "Planes para academias de inglés (Starter, Pro, Business, Enterprise) y para alumnos que se preparan por su cuenta. Prueba gratis: 7 días para alumnos y 14 para academias, sin permanencia.",
   alternates: { canonical: "/precios" },
   openGraph: {
+    images: OG_IMAGES,
     title: "Precios de Acertlio",
     description:
       "Planes para academias y alumnos. Prueba gratis 7 días (alumnos) o 14 días (academias).",

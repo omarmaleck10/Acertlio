@@ -1,3 +1,4 @@
+import { OG_IMAGES } from "@/lib/site-config";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { MarketingHeader } from "@/components/marketing/header";
@@ -13,9 +14,10 @@ import {
 export const metadata: Metadata = {
   title: "Prepara Cambridge por tu cuenta — Acertlio",
   description:
-    "Acertlio Individual: simulacros Cambridge Computer-Based reales para alumnos. Interfaz idéntica al examen oficial, autocorrección instantánea y 7 días de prueba gratis.",
+    "Acertlio Individual: simulacros tipo Cambridge por ordenador para alumnos, de A2 a C2. Mismo formato Computer-Based, autocorrección instantánea y 7 días de prueba gratis.",
   alternates: { canonical: "/alumnos" },
   openGraph: {
+    images: OG_IMAGES,
     title: "Prepara Cambridge por tu cuenta — Acertlio",
     description:
       "Simulacros Cambridge Computer-Based con interfaz oficial y autocorrección instantánea. 7 días gratis.",
@@ -56,7 +58,7 @@ const flow = [
   {
     n: "03",
     t: "Simula el examen",
-    b: "Timer real, autoguardado, pausa cuando quieras. Como si fuera el examen oficial.",
+    b: "Cronómetro con los tiempos del examen, autoguardado y pausa cuando quieras.",
   },
   {
     n: "04",

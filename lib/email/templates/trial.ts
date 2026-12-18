@@ -10,7 +10,7 @@ import { siteConfig } from "@/lib/site-config";
 
 const P = 'style="margin: 0 0 16px 0;"';
 const H1 =
-  'style="font-size: 24px; font-weight: 600; color: #0A0E1A; margin: 0 0 16px 0; line-height: 1.3;"';
+  'style="font-size: 24px; font-weight: 600; color: #071F44; margin: 0 0 16px 0; line-height: 1.3;"';
 
 function firstName(fullName: string) {
   return fullName.trim().split(/\s+/)[0] || fullName;

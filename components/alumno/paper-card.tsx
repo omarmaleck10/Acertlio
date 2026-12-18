@@ -162,7 +162,7 @@ export function PaperCard({
             </p>
             <button
               onClick={() => onClickContinue(paper.code)}
-              className="mt-4 inline-flex items-center gap-2 rounded bg-saffron px-4 py-2 text-sm font-medium text-white hover:bg-saffron/90 transition-colors"
+              className="mt-4 inline-flex items-center gap-2 rounded bg-saffron px-4 py-2 text-sm font-medium text-navy hover:bg-saffron/90 transition-colors"
             >
               <Play className="h-3.5 w-3.5" />
               Continuar

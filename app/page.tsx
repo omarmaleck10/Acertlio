@@ -18,13 +18,13 @@ import { MarketingFooter } from "@/components/marketing/footer";
 import { ExamPreview } from "@/components/marketing/exam-preview";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/shared/json-ld";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, OG_IMAGES } from "@/lib/site-config";
 
 // ═════════════════════════════════════════════════════
 // SEO metadata — brief SEO del Excel (Hoja 4)
 // ═════════════════════════════════════════════════════
 export const metadata: Metadata = {
-  title: { absolute: "Simulacros Cambridge online con corrección IA del Writing | Acertlio" },
+  title: { absolute: "Simulacros tipo Cambridge online con corrección IA del Writing | Acertlio" },
   description:
     "Prepara tu B2 First, C1 Advanced o C2 Proficiency con simulacros de preparación Computer-Based y corrección IA del Writing en menos de un minuto con los criterios de Cambridge. Para alumnos y academias. Trial 7 días gratis.",
   alternates: { canonical: "/" },
@@ -40,6 +40,7 @@ export const metadata: Metadata = {
     "simulacro cae online",
   ],
   openGraph: {
+    images: OG_IMAGES,
     title:
       "Simulacros Cambridge Computer-Based con corrección IA — Acertlio",
     description:
@@ -164,7 +165,7 @@ const features = [
   {
     icon: Sparkles,
     title: "Corrección IA del Writing en 30 segundos",
-    body: "Rúbrica oficial Cambridge (Content, Communicative, Organisation, Language). Feedback específico en español. Sin esperar 24-48h.",
+    body: "Los 4 criterios de evaluación de Cambridge (Content, Communicative, Organisation, Language). Feedback específico en español. Sin esperar 24-48h.",
   },
   {
     icon: Dumbbell,
@@ -202,7 +203,7 @@ const faqs = [
   },
   {
     q: "¿Cómo funciona la corrección IA del Writing?",
-    a: "En cuanto envías el Writing, la IA lo analiza siguiendo la rúbrica oficial Cambridge sobre 4 criterios (Content, Communicative Achievement, Organisation, Language). En menos de un minuto te da una puntuación orientativa de 0-20 y feedback específico en español con sugerencias de mejora.",
+    a: "En cuanto envías el Writing, la IA lo analiza siguiendo los 4 criterios de evaluación de Cambridge (Content, Communicative Achievement, Organisation, Language). En menos de un minuto te da una puntuación orientativa de 0-20 y feedback específico en español con sugerencias de mejora.",
   },
   {
     q: "¿Puedo usarlo si soy un alumno individual sin academia?",
@@ -210,7 +211,7 @@ const faqs = [
   },
   {
     q: "¿Y si tengo una academia?",
-    a: "Los planes para academias empiezan en 49,95€/mes (50 plazas). Incluyen panel del profesor, gestión multi-grupo, informes de progreso y corrección IA validada por el profesor. Consulta la página /academias para más detalles.",
+    a: "Los planes para academias empiezan en 49,95€/mes (20 plazas). Incluyen panel del profesor, gestión multi-grupo, informes de progreso y corrección IA validada por el profesor. Consulta la página /academias para más detalles.",
   },
   {
     q: "¿Cuánto tarda en corregir un Writing la IA?",
@@ -257,7 +258,7 @@ export default function HomePage() {
                 Cambridge Computer-Based · A2 a C2
               </p>
               <h1 className="font-semibold text-4xl md:text-5xl lg:text-6xl text-ink tracking-tight leading-[1.05]">
-                Simulacros Cambridge online por ordenador, con{" "}
+                Simulacros tipo Cambridge por ordenador, con{" "}
                 <span className="text-navy">corrección IA del Writing.</span>
               </h1>
               <p className="mt-6 text-lg text-muted max-w-prose leading-relaxed">
@@ -671,7 +672,7 @@ export default function HomePage() {
                     "Panel del profesor",
                     "Gestión multi-grupo y multi-profesor",
                     "Informes por alumno y grupo",
-                    "Desde 49,95€/mes (50 plazas)",
+                    "Desde 49,95€/mes (20 plazas)",
                   ].map((i) => (
                     <li key={i} className="flex items-center gap-2">
                       <Check className="h-4 w-4 text-ok" />
@@ -680,7 +681,7 @@ export default function HomePage() {
                   ))}
                 </ul>
                 <Link href="/academias">
-                  <Button size="md">Ver planes para academias</Button>
+                  <Button size="md" variant="secondary">Ver planes para academias</Button>
                 </Link>
               </div>
             </div>

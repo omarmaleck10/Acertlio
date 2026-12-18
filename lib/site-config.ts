@@ -32,3 +32,14 @@ export const siteConfig = {
 } as const;
 
 export type SiteConfig = typeof siteConfig;
+
+/** Imagen para compartir (WhatsApp, LinkedIn…). Las páginas que definen su
+ *  propio openGraph deben incluirla: Next no hereda openGraph.images. */
+export const OG_IMAGES = [
+  {
+    url: "/og-image.png",
+    width: 1200,
+    height: 630,
+    alt: "acertlio — simulacros tipo Cambridge por ordenador de A2 a C2, con corrección de Writing con IA",
+  },
+];

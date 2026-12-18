@@ -1,5 +1,6 @@
 "use client";
 
+import { Logo } from "@/components/shared/logo";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import {
   Send,
@@ -350,9 +351,7 @@ export function ExamSimulator({ loaded, isIndividual }: Props) {
         className={`${theme.panelBg} border-b-2 border-navy px-6 py-3 flex items-center justify-between shrink-0`}
       >
         <div className="flex items-center gap-6">
-          <span className="font-semibold text-navy text-lg tracking-tight">
-            Acertl<span className="border-b-2 border-saffron pb-0.5">i</span>o
-          </span>
+          <Logo className="h-6" variant={colorTheme === "dark" ? "light" : "default"} />
           <div className="hidden md:flex flex-col leading-tight">
             <span className="text-xs text-muted uppercase tracking-wider">
               Candidate
@@ -376,7 +375,7 @@ export function ExamSimulator({ loaded, isIndividual }: Props) {
                   isTimeCritical
                     ? "bg-bad text-white animate-pulse"
                     : isTimeWarning
-                    ? "bg-saffron text-white"
+                    ? "bg-warn text-navy"
                     : "bg-navy text-white"
                 }`}
               >
@@ -429,7 +428,7 @@ export function ExamSimulator({ loaded, isIndividual }: Props) {
               botón del rail inferior. */}
           <button
             onClick={() => setShowSubmitConfirm(true)}
-            className="ml-1 px-3 py-2 rounded bg-saffron text-white text-sm font-medium hover:bg-saffron/90 inline-flex items-center gap-1.5"
+            className="ml-1 px-3 py-2 rounded bg-saffron text-navy text-sm font-medium hover:bg-saffron/90 inline-flex items-center gap-1.5"
             title="Terminar el examen y enviar todas las respuestas"
           >
             <Send className="h-4 w-4" />
@@ -440,8 +439,8 @@ export function ExamSimulator({ loaded, isIndividual }: Props) {
 
       {/* Aviso de tiempo */}
       {isTimeWarning && !isTimeCritical && (
-        <div className="bg-saffron/10 border-b border-saffron/30 px-6 py-2 text-sm flex items-center gap-2 shrink-0">
-          <AlertTriangle className="h-4 w-4 text-saffron shrink-0" />
+        <div className="bg-warn/10 border-b border-warn/30 px-6 py-2 text-sm flex items-center gap-2 shrink-0">
+          <AlertTriangle className="h-4 w-4 text-warn shrink-0" />
           <span>
             Quedan menos de 5 minutos. El examen se enviará automáticamente cuando llegue a 0.
           </span>
@@ -580,7 +579,7 @@ export function ExamSimulator({ loaded, isIndividual }: Props) {
             ) : (
               <button
                 onClick={() => setShowSubmitConfirm(true)}
-                className="px-4 py-2 rounded bg-saffron text-white text-sm font-medium hover:bg-saffron/90 inline-flex items-center gap-2"
+                className="px-4 py-2 rounded bg-saffron text-navy text-sm font-medium hover:bg-saffron/90 inline-flex items-center gap-2"
               >
                 <Send className="h-4 w-4" />
                 Enviar examen
@@ -652,7 +651,7 @@ export function ExamSimulator({ loaded, isIndividual }: Props) {
           {/* Botón enviar en el rail */}
           <button
             onClick={() => setShowSubmitConfirm(true)}
-            className="shrink-0 h-8 px-3 rounded bg-saffron text-white text-xs font-medium hover:bg-saffron/90 inline-flex items-center gap-1.5"
+            className="shrink-0 h-8 px-3 rounded bg-saffron text-navy text-xs font-medium hover:bg-saffron/90 inline-flex items-center gap-1.5"
           >
             <Send className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Enviar</span>
@@ -685,7 +684,7 @@ export function ExamSimulator({ loaded, isIndividual }: Props) {
                 <>
                   {" "}
                   Quedan{" "}
-                  <strong className="text-saffron">
+                  <strong className="text-warn">
                     {stats.total - stats.answered} sin responder
                   </strong>.
                 </>
@@ -703,7 +702,7 @@ export function ExamSimulator({ loaded, isIndividual }: Props) {
               <button
                 onClick={() => handleSubmit(false)}
                 disabled={submitting}
-                className="px-4 py-2 rounded bg-saffron text-white text-sm font-medium hover:bg-saffron/90 disabled:opacity-50 inline-flex items-center gap-2"
+                className="px-4 py-2 rounded bg-saffron text-navy text-sm font-medium hover:bg-saffron/90 disabled:opacity-50 inline-flex items-center gap-2"
               >
                 {submitting ? (
                   <>
@@ -740,8 +739,8 @@ export function ExamSimulator({ loaded, isIndividual }: Props) {
               Estamos revisando tu Writing
             </h2>
             <p className="text-sm text-muted mb-4 leading-relaxed">
-              Nuestra IA está analizando tu texto según las 4 rúbricas oficiales
-              de Cambridge. Esto suele tardar entre <strong>15 y 30 segundos</strong>.
+              Nuestra IA está analizando tu texto según los 4 criterios de
+              evaluación de Cambridge. Esto suele tardar entre <strong>15 y 30 segundos</strong>.
             </p>
             <p className="text-xs text-muted italic">
               No cierres esta ventana.

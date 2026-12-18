@@ -71,7 +71,7 @@ export function AICorrectionBadge() {
                 </p>
                 <ul className="list-disc pl-5 space-y-1 text-muted">
                   <li>
-                    Aplica las <strong>4 rúbricas oficiales Cambridge</strong>{" "}
+                    Aplica los <strong>4 criterios de evaluación de Cambridge</strong>{" "}
                     (Content, Communicative Achievement, Organisation, Language),
                     puntuando cada una de 0 a 5.
                   </li>

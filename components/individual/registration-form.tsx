@@ -307,7 +307,7 @@ export function IndividualRegistrationForm({
       )}
       {state.error && state.fieldErrors && (
         <div className="rounded border border-saffron/40 bg-saffron/10 p-3 flex items-start gap-2">
-          <AlertCircle className="h-4 w-4 text-saffron flex-shrink-0 mt-0.5" />
+          <AlertCircle className="h-4 w-4 text-warn flex-shrink-0 mt-0.5" />
           <p className="text-sm text-ink">{state.error}</p>
         </div>
       )}

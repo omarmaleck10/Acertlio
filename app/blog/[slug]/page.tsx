@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { MarkdownBody } from "@/components/blog/markdown";
 import { listMdSlugs, readMdPost, type Block, type Inline } from "@/lib/blog-md";
 import { BLOG_POSTS } from "@/lib/blog-posts";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, OG_IMAGES } from "@/lib/site-config";
 import { Clock, ArrowRight, Home as HomeIcon, ChevronRight, CheckCircle2 } from "lucide-react";
 
 // Posts en Markdown (content/blog/*.md). Los posts con carpeta propia en
@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: url },
     keywords: fm.tags,
     openGraph: {
+      images: OG_IMAGES,
       title: fm.title,
       description: fm.description,
       url,

@@ -118,7 +118,7 @@ export default async function ExamenInicioPage(
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <AlertTriangle className="h-4 w-4 text-saffron shrink-0 mt-0.5" />
+              <AlertTriangle className="h-4 w-4 text-warn shrink-0 mt-0.5" />
               <span>
                 Si cierras el navegador, podrás continuar donde lo dejaste desde
                 tu dashboard, pero el reloj sigue corriendo.

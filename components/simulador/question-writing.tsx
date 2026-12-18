@@ -478,7 +478,7 @@ export function QuestionWriting({
         />
         <p className="text-xs text-muted mt-2 italic">
           La IA (para alumnos individuales) o tu profesor corregirá esta tarea
-          con la rúbrica oficial Cambridge (Content, Communicative Achievement,
+          con los 4 criterios de evaluación de Cambridge (Content, Communicative Achievement,
           Organisation, Language).
         </p>
       </div>

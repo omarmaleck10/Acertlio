@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, OG_IMAGES } from "@/lib/site-config";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
+import { inter, poppins } from "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -35,20 +36,13 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: `${siteConfig.name} — Simulacros Cambridge Computer-Based para academias`,
     description: siteConfig.description,
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: `${siteConfig.name} — Simulacros Cambridge Computer-Based`,
-      },
-    ],
+    images: OG_IMAGES,
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} — Simulacros Cambridge Computer-Based`,
     description: siteConfig.shortDescription,
-    images: ["/opengraph-image"],
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,
@@ -65,9 +59,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
       { url: "/favicon.svg", type: "image/svg+xml" },
     ],
-    apple: "/favicon.svg",
+    apple: "/apple-touch-icon.png",
   },
   category: "education",
   // ─── Verificación Google Search Console ───
@@ -80,7 +75,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B1F4F",
+  themeColor: "#071F44",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -93,15 +88,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es-ES">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="es-ES" className={`${inter.variable} ${poppins.variable}`}>
       <body className="font-sans bg-white text-ink antialiased">
         {children}
         <GoogleAnalytics />

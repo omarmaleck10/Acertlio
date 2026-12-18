@@ -72,7 +72,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     benefits: [
       "Formato Computer-Based con la estructura del examen de Cambridge",
       "Corrección instantánea de Reading con nota Cambridge English Scale",
-      "Rúbrica oficial en el Writing para saber cómo evalúa Cambridge",
+      "Writing corregido con los 4 criterios de evaluación de Cambridge",
       "Simulacros repetibles: practica cada mock las veces que necesites",
       "Estadísticas personalizadas de tu progreso por parte",
       "Sin descargas ni instalaciones: entra desde cualquier ordenador",
@@ -149,7 +149,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     benefits: [
       "Formato Computer-Based con la estructura del examen de Cambridge",
       "Corrección instantánea con nota Cambridge English Scale",
-      "Rúbrica oficial de Cambridge para el Writing",
+      "Writing corregido con los 4 criterios de evaluación de Cambridge",
       "Feedback pedagógico: sabe dónde estás fallando y qué mejorar",
       "Repite los mocks tantas veces como quieras",
       "Simulacros construidos por profesionales con años de experiencia Cambridge",
@@ -217,7 +217,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     benefits: [
       "Formato Computer-Based con la estructura del examen",
       "Corrección automática con Cambridge English Scale",
-      "Rúbrica oficial en el Writing (4 criterios × 5 puntos)",
+      "Writing corregido con los 4 criterios de Cambridge (4 × 5 puntos)",
       "Feedback pedagógico personalizado en Reading y Use of English",
       "Simulacros con dificultad calibrada al examen real",
       "Repite mocks las veces que necesites hasta dominar cada tipo de pregunta",
@@ -287,7 +287,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     benefits: [
       "Formato Computer-Based con la estructura del examen",
       "Corrección automática con Cambridge English Scale (160-210)",
-      "Rúbrica oficial Cambridge para el Writing",
+      "Writing corregido con los 4 criterios de evaluación de Cambridge",
       "Feedback pedagógico: sabe qué grammar/vocabulary trabajar",
       "Simulacros calibrados al nivel real del examen C1",
       "Repite los mocks tantas veces como necesites",
@@ -356,7 +356,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     benefits: [
       "Formato Computer-Based con la estructura del examen",
       "Corrección automática con Cambridge English Scale (180-230)",
-      "Rúbrica oficial Cambridge del Writing",
+      "Writing corregido con los 4 criterios de evaluación de Cambridge",
       "Feedback pedagógico específico para nivel proficiency",
       "Contenido calibrado al nivel más alto del examen real",
       "Repite mocks tantas veces como necesites",

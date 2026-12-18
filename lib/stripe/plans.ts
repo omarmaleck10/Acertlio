@@ -175,3 +175,11 @@ export function findPlanByPriceId(priceId: string): {
     return { planType: "individual", planKey: "individual", interval: "yearly" };
   return null;
 }
+
+/** Formato de precio en español: 49,95 · 14,95 · 250 */
+export function formatPrice(value: number): string {
+  return value.toLocaleString("es-ES", {
+    minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
+    maximumFractionDigits: 2,
+  });
+}

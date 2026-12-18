@@ -669,7 +669,7 @@ export function ExamSimulator({ data }: Props) {
                 <button
                   onClick={handleFinish}
                   disabled={submitting}
-                  className="px-4 py-2 rounded bg-saffron text-white text-sm font-medium hover:bg-saffron/90 disabled:opacity-50 inline-flex items-center gap-2"
+                  className="px-4 py-2 rounded bg-saffron text-navy text-sm font-medium hover:bg-saffron/90 disabled:opacity-50 inline-flex items-center gap-2"
                 >
                   {submitting ? "Enviando…" : "Sí, enviar"}
                 </button>

@@ -136,7 +136,7 @@ export function WritingCorrectionForm({
           )}
         </div>
         <div className="flex items-baseline gap-3">
-          <span className="text-3xl font-bold font-mono tabular-nums text-ink">
+          <span className="text-3xl font-bold font-display tabular-nums text-ink">
             {total}
             <span className="text-lg text-muted">/20</span>
           </span>

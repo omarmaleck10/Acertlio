@@ -104,8 +104,8 @@ export function EvolutionChart({ points }: Props) {
       <div className="rounded-lg border border-rule bg-white p-6">
         {/* Leyenda */}
         <div className="flex items-center gap-4 mb-4 text-xs">
-          <LegendItem color="#0B1F4F" label="Global" />
-          <LegendItem color="#C5894A" label="Reading" dashed />
+          <LegendItem color="#071F44" label="Global" />
+          <LegendItem color="#1EC77A" label="Reading" dashed />
           <LegendItem color="#2E7D57" label="Writing" dashed />
         </div>
 
@@ -126,7 +126,7 @@ export function EvolutionChart({ points }: Props) {
                   y1={c.yScale(y)}
                   x2={c.width - c.padding.right}
                   y2={c.yScale(y)}
-                  stroke="#E7E5E0"
+                  stroke="#E3EAF2"
                   strokeWidth="1"
                 />
                 <text
@@ -158,7 +158,7 @@ export function EvolutionChart({ points }: Props) {
               <path
                 d={c.readingPath}
                 fill="none"
-                stroke="#C5894A"
+                stroke="#1EC77A"
                 strokeWidth="1.5"
                 strokeDasharray="4 3"
                 opacity="0.7"
@@ -181,7 +181,7 @@ export function EvolutionChart({ points }: Props) {
             <path
               d={c.overallPath}
               fill="none"
-              stroke="#0B1F4F"
+              stroke="#071F44"
               strokeWidth="2"
               strokeLinejoin="round"
               strokeLinecap="round"
@@ -195,7 +195,7 @@ export function EvolutionChart({ points }: Props) {
                   cy={c.yScale(p.overall_pct)}
                   r="4"
                   fill="#ffffff"
-                  stroke="#0B1F4F"
+                  stroke="#071F44"
                   strokeWidth="2"
                 />
                 <title>

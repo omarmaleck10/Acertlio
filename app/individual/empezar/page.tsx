@@ -313,7 +313,7 @@ export default function EmpezarIndividualPage() {
             <h2 className="text-sm font-bold text-navy">Qué incluye tu plan</h2>
             <ul className="space-y-2 text-sm text-ink">
               <li>✓ Simulacros ilimitados del nivel elegido</li>
-              <li>✓ Interfaz Computer-Based alineada con el examen oficial</li>
+              <li>✓ Interfaz Computer-Based con el mismo formato que el examen</li>
               <li>✓ Autocorrección instantánea de Reading</li>
               <li>✓ Primera corrección IA del Writing (menos de 1 minuto)</li>
               <li>✓ 250 ejercicios de práctica interactivos por partes del examen</li>
@@ -381,7 +381,7 @@ function IntervalBtn({
       }`}
     >
       {badge && (
-        <span className="absolute right-2 top-2 rounded bg-saffron px-2 py-0.5 text-[10px] font-bold text-white">
+        <span className="absolute right-2 top-2 rounded bg-saffron px-2 py-0.5 text-[10px] font-bold text-navy">
           {badge}
         </span>
       )}

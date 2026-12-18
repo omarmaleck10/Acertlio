@@ -1,3 +1,4 @@
+import { OG_IMAGES } from "@/lib/site-config";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { MarketingHeader } from "@/components/marketing/header";
@@ -36,6 +37,7 @@ export const metadata: Metadata = {
     "c1 advanced computer based practice",
   ],
   openGraph: {
+    images: OG_IMAGES,
     title:
       "Examen Cambridge por ordenador — guía completa y simulacros | Acertlio",
     description:
@@ -615,7 +617,7 @@ export default function ComputerBasedPage() {
                 {
                   n: "03",
                   t: "Recibe corrección + feedback",
-                  b: "Reading y Listening automáticos. Writing con IA en 30 segundos.",
+                  b: "Reading y Use of English corregidos al instante. Writing con IA en 30 segundos.",
                 },
               ].map((s) => (
                 <div

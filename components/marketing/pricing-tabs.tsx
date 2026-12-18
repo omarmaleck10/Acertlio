@@ -6,6 +6,7 @@ import { Check, Sparkles, Clock, User, GraduationCap } from "lucide-react";
 import {
   yearlyDiscount as computeYearlyDiscount,
   monthlyEquivalent as computeMonthlyEquivalent,
+  formatPrice,
 } from "@/lib/stripe/plans";
 
 interface Plan {
@@ -166,7 +167,7 @@ export function PricingTabs({
       {tab === "individual" && (
         <div className="max-w-2xl mx-auto">
           <div className="rounded-lg border-2 border-navy bg-white p-8 relative">
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-saffron text-white text-xs font-semibold uppercase tracking-wider">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-saffron text-navy text-xs font-semibold uppercase tracking-wider">
               7 días gratis
             </div>
 
@@ -178,10 +179,12 @@ export function PricingTabs({
             </p>
 
             <div className="mt-6 flex items-baseline gap-2">
-              <span className="text-5xl font-bold text-ink font-mono tabular-nums">
-                {interval === "monthly"
-                  ? individualPlan.monthly.price
-                  : monthlyEquivalent(individualPlan.yearly.price)}
+              <span className="text-5xl font-bold text-ink font-display tabular-nums">
+                {formatPrice(
+                  interval === "monthly"
+                    ? individualPlan.monthly.price
+                    : monthlyEquivalent(individualPlan.yearly.price),
+                )}
                 <span className="text-lg text-muted"> €</span>
               </span>
               <span className="text-sm text-muted">
@@ -262,15 +265,15 @@ function PlanCard({
 
       <div className="mt-5">
         <div className="flex items-baseline gap-1">
-          <span className="text-4xl font-bold text-ink font-mono tabular-nums">
-            {shownPrice}
+          <span className="text-4xl font-bold text-ink font-display tabular-nums">
+            {formatPrice(shownPrice)}
             <span className="text-base text-muted"> €</span>
           </span>
           <span className="text-sm text-muted ml-1">/mes</span>
         </div>
         {interval === "yearly" && (
           <p className="text-xs text-muted mt-0.5">
-            {totalPrice} €/año · ahorras {discount}%
+            {formatPrice(totalPrice)} €/año · ahorras {discount}%
           </p>
         )}
         {interval === "monthly" && (

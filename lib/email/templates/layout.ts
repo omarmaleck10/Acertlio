@@ -1,3 +1,4 @@
+import { EMAIL_LOGO_HTML } from "@/lib/email/brand";
 /**
  * Layout HTML base para todos los emails de Acertlío.
  *
@@ -19,12 +20,12 @@ interface LayoutParams {
   footerNote?: string;
 }
 
-const NAVY = "#0B1F4F";
-const SAFFRON = "#C5894A";
-const INK = "#0A0E1A";
-const MUTED = "#6B7280";
-const PAPER = "#FAFAF7";
-const RULE = "#E7E5E0";
+const NAVY = "#071F44";
+const MINT = "#1EC77A";
+const INK = "#071F44";
+const MUTED = "#5B6B82";
+const PAPER = "#F6F9FC";
+const RULE = "#E3EAF2";
 
 export function emailLayout({
   title,
@@ -42,7 +43,7 @@ export function emailLayout({
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>${escapeHtml(title)}</title>
 </head>
-<body style="margin:0; padding:0; background-color:${PAPER}; font-family: 'Poppins', Arial, Helvetica, sans-serif; color:${INK}; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;">
+<body style="margin:0; padding:0; background-color:${PAPER}; font-family: Inter, -apple-system, 'Segoe UI', Arial, Helvetica, sans-serif; color:${INK}; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;">
 
   <!-- Preview text (aparece en la vista previa del inbox pero no en el cuerpo) -->
   <div style="display:none; max-height:0; overflow:hidden; font-size:1px; line-height:1px; color:${PAPER}; opacity:0;">
@@ -59,9 +60,7 @@ export function emailLayout({
           <!-- Header: logo -->
           <tr>
             <td style="padding: 32px 32px 24px 32px; border-bottom: 1px solid ${RULE};">
-              <span style="font-size: 22px; font-weight: 600; color: ${NAVY}; letter-spacing: -0.01em;">
-                Acertl<span style="border-bottom: 3px solid ${SAFFRON}; padding-bottom: 1px;">i</span>o
-              </span>
+              ${EMAIL_LOGO_HTML}
             </td>
           </tr>
 
@@ -75,8 +74,8 @@ export function emailLayout({
                   ? `
               <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 32px 0;">
                 <tr>
-                  <td align="center" style="background-color:${NAVY}; border-radius:6px;">
-                    <a href="${escapeHtml(ctaUrl)}" style="display:inline-block; padding:14px 28px; color:#FFFFFF; font-size:15px; font-weight:600; text-decoration:none; border-radius:6px;">
+                  <td align="center" style="background-color:${MINT}; border-radius:999px;">
+                    <a href="${escapeHtml(ctaUrl)}" style="display:inline-block; padding:14px 28px; color:${NAVY}; font-size:15px; font-weight:600; text-decoration:none; border-radius:999px;">
                       ${escapeHtml(ctaLabel)}
                     </a>
                   </td>

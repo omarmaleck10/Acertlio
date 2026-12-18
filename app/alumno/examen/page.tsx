@@ -183,7 +183,7 @@ export default function ExamenSimulatorPage() {
     <div
       ref={rootRef}
       className="h-screen flex flex-col bg-gray-50 overflow-hidden"
-      style={{ fontFamily: '"Poppins", system-ui, sans-serif' }}
+      style={{ fontFamily: "var(--font-body), system-ui, sans-serif" }}
     >
       {/* ───── HEADER ───── */}
       <header className="h-16 bg-white border-b border-gray-200 px-6 flex items-center justify-between shrink-0">
@@ -313,7 +313,7 @@ export default function ExamenSimulatorPage() {
                       selected
                         ? "bg-navy text-white"
                         : placed
-                        ? "bg-saffron text-white"
+                        ? "bg-saffron text-navy"
                         : "bg-gray-100 text-gray-700"
                     )}
                   >
@@ -340,7 +340,7 @@ export default function ExamenSimulatorPage() {
             className={cn(
               "h-11 w-11 rounded-md flex items-center justify-center transition-colors",
               bookmarked.has(active)
-                ? "bg-saffron text-white"
+                ? "bg-saffron text-navy"
                 : "bg-white border border-gray-300 text-gray-500 hover:text-gray-900 hover:border-gray-400"
             )}
             aria-label="Marcar pregunta"

@@ -1,3 +1,4 @@
+import { OG_IMAGES } from "@/lib/site-config";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { MarketingHeader } from "@/components/marketing/header";
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
     "plan estudio b2 first",
   ],
   openGraph: {
+    images: OG_IMAGES,
     title:
       "Cómo aprobar el B2 First a la primera: guía completa 2026",
     description:
@@ -406,7 +408,7 @@ export default function Post() {
 
               <div className="my-6 grid sm:grid-cols-3 gap-3">
                 <div className="rounded border-2 border-ok bg-ok/5 p-4">
-                  <p className="font-mono text-3xl font-bold text-ok tabular-nums">
+                  <p className="font-display text-3xl font-bold text-ok tabular-nums">
                     180-190
                   </p>
                   <p className="text-sm font-semibold text-ink mt-2">
@@ -417,7 +419,7 @@ export default function Post() {
                   </p>
                 </div>
                 <div className="rounded border-2 border-navy bg-navy/5 p-4">
-                  <p className="font-mono text-3xl font-bold text-navy tabular-nums">
+                  <p className="font-display text-3xl font-bold text-navy tabular-nums">
                     173-179
                   </p>
                   <p className="text-sm font-semibold text-ink mt-2">
@@ -426,7 +428,7 @@ export default function Post() {
                   <p className="text-xs text-muted mt-1">B2 con nota alta</p>
                 </div>
                 <div className="rounded border-2 border-saffron bg-saffron/5 p-4">
-                  <p className="font-mono text-3xl font-bold text-saffron tabular-nums">
+                  <p className="font-display text-3xl font-bold text-saffron tabular-nums">
                     160-172
                   </p>
                   <p className="text-sm font-semibold text-ink mt-2">

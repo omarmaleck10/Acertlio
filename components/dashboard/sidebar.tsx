@@ -24,7 +24,7 @@ export function DashboardSidebar({ role, userName, items }: DashboardSidebarProp
     <aside data-app-sidebar className="w-60 shrink-0 border-r border-rule bg-white flex flex-col h-screen sticky top-0">
       <div className="px-5 h-16 flex items-center border-b border-rule">
         <Link href="/" aria-label="Inicio">
-          <Logo className="text-xl" />
+          <Logo className="h-6" />
         </Link>
       </div>
 

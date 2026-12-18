@@ -79,7 +79,7 @@ export default async function LoginPage() {
           <p className="font-mono text-xs uppercase tracking-wider text-saffron mb-4">
             Cambridge Computer-Based
           </p>
-          <p className="font-semibold text-3xl leading-tight tracking-tight">
+          <p className="font-display font-semibold text-3xl leading-tight tracking-tight">
             «Cuando el alumno se sienta delante del examen real, ya lo ha hecho diez veces.»
           </p>
         </div>

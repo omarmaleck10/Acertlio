@@ -83,7 +83,7 @@ export function AcademyPlanChooser() {
 
               <h3 className="text-lg font-semibold text-ink">{plan.name}</h3>
               <div className="mt-3 flex items-baseline gap-1">
-                <span className="text-3xl font-bold text-ink font-mono tabular-nums">
+                <span className="text-3xl font-bold text-ink font-display tabular-nums">
                   {monthly}
                 </span>
                 <span className="text-sm text-muted"> €/mes</span>

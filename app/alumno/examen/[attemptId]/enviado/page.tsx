@@ -186,7 +186,7 @@ export default async function ExamenEnviadoPage(
                 <p className="text-xs uppercase tracking-wider text-muted mb-1">
                   Puntuación
                 </p>
-                <p className="text-4xl font-bold text-ink font-mono tabular-nums">
+                <p className="text-4xl font-bold text-ink font-display tabular-nums">
                   {totalRawScore}
                   <span className="text-lg text-muted">/{maxRawScore}</span>
                 </p>
@@ -198,7 +198,7 @@ export default async function ExamenEnviadoPage(
                 <p className="text-xs uppercase tracking-wider text-muted mb-1">
                   Cambridge Scale
                 </p>
-                <p className="text-4xl font-bold text-navy font-mono tabular-nums">
+                <p className="text-4xl font-bold text-navy font-display tabular-nums">
                   {cambridgeScore}
                 </p>
                 {scale && (

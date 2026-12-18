@@ -10,7 +10,7 @@ export function welcomeAcademyEmail(params: {
   totalSeats: number;
 }) {
   const content = `
-    <h1 style="font-size: 24px; font-weight: 600; color: #0A0E1A; margin: 0 0 16px 0; line-height: 1.3;">
+    <h1 style="font-size: 24px; font-weight: 600; color: #071F44; margin: 0 0 16px 0; line-height: 1.3;">
       Bienvenidos a Acertlio, ${escapeHtml(params.academyName)}.
     </h1>
 
@@ -18,7 +18,7 @@ export function welcomeAcademyEmail(params: {
 
     <p style="margin: 0 0 16px 0;">
       Vuestra cuenta de Acertlio ya está activa. Habéis contratado el plan
-      <strong style="color:#0B1F4F;">${escapeHtml(params.planName)}</strong> con
+      <strong style="color:#071F44;">${escapeHtml(params.planName)}</strong> con
       <strong>${params.totalSeats} plazas concurrentes</strong>, listas para asignar a vuestros alumnos.
     </p>
 
@@ -59,7 +59,7 @@ export function inviteTeacherEmail(params: {
   activationUrl: string;
 }) {
   const content = `
-    <h1 style="font-size: 24px; font-weight: 600; color: #0A0E1A; margin: 0 0 16px 0; line-height: 1.3;">
+    <h1 style="font-size: 24px; font-weight: 600; color: #071F44; margin: 0 0 16px 0; line-height: 1.3;">
       ${escapeHtml(params.inviterName)} te invita a Acertlio.
     </h1>
 
@@ -78,7 +78,7 @@ export function inviteTeacherEmail(params: {
     <ul style="margin: 0 0 24px 0; padding-left: 20px;">
       <li style="margin-bottom: 8px;">Ver los alumnos que la academia te asigne.</li>
       <li style="margin-bottom: 8px;">Asignar simulacros a alumnos individuales o a grupos enteros.</li>
-      <li style="margin-bottom: 8px;">Corregir los Writings con la rúbrica Cambridge oficial.</li>
+      <li style="margin-bottom: 8px;">Corregir los Writings con los 4 criterios de evaluación de Cambridge.</li>
       <li style="margin-bottom: 8px;">Ver estadísticas de rendimiento de tus grupos.</li>
     </ul>
 
@@ -113,7 +113,7 @@ export function inviteStudentEmail(params: {
   level?: string;
 }) {
   const content = `
-    <h1 style="font-size: 24px; font-weight: 600; color: #0A0E1A; margin: 0 0 16px 0; line-height: 1.3;">
+    <h1 style="font-size: 24px; font-weight: 600; color: #071F44; margin: 0 0 16px 0; line-height: 1.3;">
       Tu academia te ha dado de alta en Acertlio.
     </h1>
 

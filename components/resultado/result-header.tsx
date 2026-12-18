@@ -174,8 +174,8 @@ function WritingResultCard({ data }: { data: ResultData }) {
               Pendiente de corrección
             </p>
             <p className="text-sm text-muted mt-1 leading-relaxed max-w-lg">
-              Tu profesor corregirá tus tareas de Writing con la rúbrica
-              oficial Cambridge. Recibirás la nota cuando esté lista.
+              Tu profesor corregirá tus tareas de Writing con los criterios
+              de evaluación de Cambridge. Recibirás la nota cuando esté lista.
             </p>
             <p className="text-xs text-muted mt-3">
               {data.writing_pending} de{" "}

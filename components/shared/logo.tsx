@@ -6,42 +6,22 @@ interface LogoProps {
 }
 
 /**
- * Wordmark Acertlio.
- * Detalle distintivo: acento gráfico saffron sobre la "í" (refuerza la pronunciación
- * "Acertlío" y diferencia el logo del de otras marcas con sufijo similar).
+ * Wordmark acertlio (manual de marca v1.1): minúsculas, azul marino #071F44
+ * y el punto de la i en menta #1EC77A. Es el logo aprobado vectorizado, no
+ * texto. En fondos oscuros usa variant="light" (blanco con punto menta).
+ * Tamaño mínimo en pantalla: 90 px de ancho (h-6 ≈ 102 px).
  */
 export function Logo({ className, variant = "default" }: LogoProps) {
-  const fg = variant === "light" ? "#FFFFFF" : "#0B1F4F";
-  const accent = "#C5894A";
+  const src = variant === "light" ? "/brand/logo-acertlio-blanco.svg" : "/brand/logo-acertlio.svg";
   return (
-    <span
-      className={cn(
-        "inline-flex items-baseline font-semibold text-2xl tracking-tight",
-        className
-      )}
-      style={{ color: fg }}
-      aria-label="Acertlio"
-    >
-      <span>Acertl</span>
-      <span className="relative inline-block">
-        {/* la i sin punto para que el acento saffron sea claramente distinto */}
-        <span style={{ display: "inline-block" }}>ı</span>
-        {/* acento agudo gráfico en saffron */}
-        <span
-          aria-hidden="true"
-          className="absolute"
-          style={{
-            top: "-0.42em",
-            left: "50%",
-            width: "0.18em",
-            height: "0.32em",
-            backgroundColor: accent,
-            transform: "translateX(-30%) rotate(20deg)",
-            borderRadius: "0.04em",
-          }}
-        />
-      </span>
-      <span>o</span>
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt="acertlio"
+      width={119}
+      height={28}
+      className={cn("h-7 w-auto select-none", className)}
+      draggable={false}
+    />
   );
 }

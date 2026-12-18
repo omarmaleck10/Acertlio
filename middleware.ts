@@ -148,8 +148,9 @@ export const config = {
      * Excluir de este middleware:
      * - api/* (los endpoints tienen su propia autenticación)
      * - _next/static, _next/image
-     * - favicon.svg, opengraph-image, sitemap.xml, robots.txt
+     * - ficheros estáticos de marca e iconos (/brand/*, favicon, iconos, manifest)
+     * - opengraph/twitter image, sitemap.xml, robots.txt
      */
-    "/((?!api|_next/static|_next/image|favicon.svg|opengraph-image|sitemap.xml|robots.txt).*)",
+    "/((?!api|_next/static|_next/image|brand/|favicon\\.|apple-touch-icon|icon-|manifest\\.webmanifest|og-image\\.png|sitemap\\.xml|robots\\.txt).*)",
   ],
 };

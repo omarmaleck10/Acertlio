@@ -9,18 +9,24 @@
   }
 
   body {
-    font-feature-settings: "ss01", "cv11";
+    font-feature-settings: "cv11";
+  }
+
+  /* Poppins para titulares; Inter para todo lo demás (manual v1.1) */
+  h1, h2, h3, h4 {
+    font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
+    letter-spacing: -0.01em;
   }
 
   /* Selección de texto */
   ::selection {
-    background-color: #0B1F4F;
+    background-color: #071F44;
     color: white;
   }
 
   /* Focus visible global */
   :focus-visible {
-    outline: 2px solid #0B1F4F;
+    outline: 2px solid #071F44;
     outline-offset: 2px;
   }
 
@@ -34,6 +40,38 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+/* Las antiguas etiquetas "font-mono" son Inter con cifras tabulares */
+.font-mono {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum", "cv11";
+}
+
+/* ============================================================
+   Acento menta legible (manual v1.1)
+   El menta #1EC77A sobre blanco no llega al contraste AA para texto,
+   así que como color de texto se usa el menta oscuro sobre fondos
+   claros y el menta de marca sobre azul marino.
+   ============================================================ */
+.text-saffron,
+.text-ok {
+  color: #0B7F4C;
+}
+.bg-navy .text-saffron,
+.bg-navy .text-ok,
+.bg-ink .text-saffron,
+.bg-ink .text-ok,
+.bg-navy.text-saffron,
+.dark-surface .text-saffron {
+  color: #1EC77A;
+}
+.text-bad {
+  color: #C93C3C;
+}
+/* Ámbar: solo avisos y «a mejorar» */
+.text-warn {
+  color: #9A5F00;
 }
 
 /* Numerales tabulares por defecto en datos */

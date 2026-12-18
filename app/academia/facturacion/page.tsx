@@ -157,7 +157,7 @@ function ActiveSubscription({
 
         {cancelAtPeriodEnd && currentPeriodEnd && (
           <div className="rounded border border-saffron/30 bg-saffron/5 px-4 py-3 mb-4 flex items-start gap-2">
-            <Clock className="h-4 w-4 text-saffron shrink-0 mt-0.5" />
+            <Clock className="h-4 w-4 text-warn shrink-0 mt-0.5" />
             <div className="text-sm">
               <p className="text-ink font-medium">Cancelación programada</p>
               <p className="text-muted mt-0.5">

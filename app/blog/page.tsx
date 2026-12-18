@@ -1,3 +1,4 @@
+import { OG_IMAGES } from "@/lib/site-config";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { MarketingHeader } from "@/components/marketing/header";
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     "guía preparación cambridge",
   ],
   openGraph: {
+    images: OG_IMAGES,
     title: "Blog Acertlio — Guías Cambridge",
     description:
       "Guías para aprobar Cambridge escritas por profesores. B2 First, C1 Advanced, C2 Proficiency y Writing.",

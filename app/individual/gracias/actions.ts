@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { stripe } from "@/lib/stripe/client";
 import { sendEmail } from "@/lib/email/brevo";
 import { siteConfig } from "@/lib/site-config";
+import { EMAIL_LOGO_HTML } from "@/lib/email/brand";
 
 interface ActivateInput {
   registrationId: string;
@@ -243,56 +244,54 @@ function buildWelcomeHtml(params: {
 <!DOCTYPE html>
 <html lang="es">
 <head><meta charset="UTF-8"><title>Bienvenido a Acertlio</title></head>
-<body style="margin:0;padding:0;background:#FAFAF7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FAFAF7;padding:40px 20px;">
+<body style="margin:0;padding:0;background:#F6F9FC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6F9FC;padding:40px 20px;">
     <tr><td align="center">
-      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:8px;border:1px solid #E7E5E0;">
-        <tr><td style="padding:32px 32px 24px 32px;border-bottom:1px solid #E7E5E0;">
-          <p style="margin:0;font-size:20px;font-weight:600;color:#0A0E1A;letter-spacing:-0.02em;">
-            Acertl<span style="color:#C5894A;">i</span>o
-          </p>
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:8px;border:1px solid #E3EAF2;">
+        <tr><td style="padding:32px 32px 24px 32px;border-bottom:1px solid #E3EAF2;">
+          ${EMAIL_LOGO_HTML}
         </td></tr>
         <tr><td style="padding:32px;">
-          <p style="margin:0 0 8px 0;font-size:12px;color:#C5894A;text-transform:uppercase;letter-spacing:0.08em;font-weight:600;">
+          <p style="margin:0 0 8px 0;font-size:12px;color:#0B7F4C;text-transform:uppercase;letter-spacing:0.08em;font-weight:600;">
             Tu cuenta está lista
           </p>
-          <h1 style="margin:0 0 20px 0;font-size:24px;color:#0A0E1A;font-weight:600;line-height:1.3;">
+          <h1 style="margin:0 0 20px 0;font-size:24px;color:#071F44;font-weight:600;line-height:1.3;">
             ¡Bienvenido, ${params.fullName}!
           </h1>
-          <p style="margin:0 0 20px 0;font-size:15px;color:#0A0E1A;line-height:1.6;">
+          <p style="margin:0 0 20px 0;font-size:15px;color:#071F44;line-height:1.6;">
             Ya puedes acceder a los simulacros del nivel <strong>${params.level}</strong> con las credenciales que elegiste durante el registro.
           </p>
 
-          <div style="background:#FAFAF7;border:1px solid #E7E5E0;border-radius:6px;padding:16px;margin:20px 0;">
-            <p style="margin:0;font-size:13px;color:#6B7280;">
-              <strong style="color:#0A0E1A;">Email:</strong> ${params.email}<br>
-              <strong style="color:#0A0E1A;">Contraseña:</strong> la que tú elegiste
+          <div style="background:#F6F9FC;border:1px solid #E3EAF2;border-radius:6px;padding:16px;margin:20px 0;">
+            <p style="margin:0;font-size:13px;color:#5B6B82;">
+              <strong style="color:#071F44;">Email:</strong> ${params.email}<br>
+              <strong style="color:#071F44;">Contraseña:</strong> la que tú elegiste
             </p>
           </div>
 
           <table role="presentation" cellpadding="0" cellspacing="0" style="margin:28px 0;">
-            <tr><td style="background:#0B1F4F;border-radius:4px;">
-              <a href="${params.loginUrl}" style="display:inline-block;padding:14px 28px;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none;">
+            <tr><td style="background:#1EC77A;border-radius:999px;">
+              <a href="${params.loginUrl}" style="display:inline-block;padding:14px 28px;color:#071F44;font-size:14px;font-weight:600;text-decoration:none;">
                 Iniciar sesión →
               </a>
             </td></tr>
           </table>
 
-          <p style="margin:0;font-size:13px;color:#6B7280;line-height:1.6;">
+          <p style="margin:0;font-size:13px;color:#5B6B82;line-height:1.6;">
             Si olvidas tu contraseña, podrás recuperarla desde la pantalla de login.
           </p>
-          <hr style="border:none;border-top:1px solid #E7E5E0;margin:24px 0;">
-          <p style="margin:0 0 8px 0;font-size:13px;color:#0A0E1A;font-weight:600;">
+          <hr style="border:none;border-top:1px solid #E3EAF2;margin:24px 0;">
+          <p style="margin:0 0 8px 0;font-size:13px;color:#071F44;font-weight:600;">
             Tu plan de prueba:
           </p>
-          <ul style="margin:0;padding-left:20px;font-size:13px;color:#0A0E1A;line-height:1.7;">
+          <ul style="margin:0;padding-left:20px;font-size:13px;color:#071F44;line-height:1.7;">
             <li>7 días gratis</li>
             <li>Hasta 3 simulacros durante la prueba</li>
             <li>No se te cobra hasta el día 8</li>
             <li>Cancela cuando quieras desde tu panel</li>
           </ul>
         </td></tr>
-        <tr><td style="padding:20px 32px;border-top:1px solid #E7E5E0;background:#FAFAF7;border-radius:0 0 8px 8px;">
+        <tr><td style="padding:20px 32px;border-top:1px solid #E3EAF2;background:#F6F9FC;border-radius:0 0 8px 8px;">
           <p style="margin:0;font-size:11px;color:#9CA3AF;text-align:center;">
             Este email es una notificación automática de Acertlio.
           </p>

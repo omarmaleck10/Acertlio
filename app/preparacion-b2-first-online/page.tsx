@@ -1,3 +1,4 @@
+import { OG_IMAGES } from "@/lib/site-config";
 import type { Metadata } from "next";
 import { LevelLandingPage } from "@/components/marketing/level-landing";
 import { LEVEL_LANDINGS } from "@/lib/level-landings";
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   description: config.metaDescription,
   alternates: { canonical: `/${config.slug}` },
   openGraph: {
+    images: OG_IMAGES,
     title: config.metaTitle,
     description: config.metaDescription,
     url: `/${config.slug}`,

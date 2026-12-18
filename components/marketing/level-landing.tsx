@@ -196,7 +196,7 @@ export function LevelLandingPage({ config }: Props) {
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
                 href="/precios"
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded bg-saffron text-white font-medium hover:bg-saffron/90"
+                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded bg-saffron text-navy font-medium hover:bg-saffron/90"
               >
                 Ver planes
                 <ArrowRight className="h-4 w-4" />

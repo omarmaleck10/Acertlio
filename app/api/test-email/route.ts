@@ -74,13 +74,13 @@ export async function GET(request: Request) {
     title: "Prueba de Acertlio",
     previewText: "Email de prueba enviado desde Acertlio.",
     content: `
-      <h1 style="font-size: 22px; font-weight: 600; color: #0A0E1A; margin: 0 0 16px 0;">
+      <h1 style="font-size: 22px; font-weight: 600; color: #071F44; margin: 0 0 16px 0;">
         Prueba de envío correcta.
       </h1>
       <p style="margin: 0 0 12px 0;">
         Si estás leyendo este email, todo funciona: Brevo, SPF, DKIM y la API key.
       </p>
-      <p style="margin: 0; font-size: 13px; color: #6B7280;">
+      <p style="margin: 0; font-size: 13px; color: #5B6B82;">
         Fecha: ${new Date().toLocaleString("es-ES")}
       </p>
     `,

@@ -93,7 +93,7 @@ function OptionsReview({ question }: { question: ResultQuestion }) {
 
         if (opt.is_correct && opt.is_user_selection) {
           containerClass = "border-ok bg-ok/5";
-          letterClass = "border-ok bg-ok text-white";
+          letterClass = "border-ok bg-ok text-navy";
           iconEl = <CheckCircle2 className="h-4 w-4 text-ok flex-shrink-0" />;
         } else if (opt.is_correct && !opt.is_user_selection) {
           containerClass = "border-ok/40 bg-ok/5";
@@ -271,7 +271,7 @@ function WritingQuestionReview({ question }: { question: ResultQuestion }) {
         </div>
       ) : (
         <div className="mt-4 rounded border border-saffron/30 bg-saffron/5 p-3 flex items-start gap-2">
-          <Clock className="h-4 w-4 text-saffron flex-shrink-0 mt-0.5" />
+          <Clock className="h-4 w-4 text-warn flex-shrink-0 mt-0.5" />
           <div>
             <p className="text-sm font-semibold text-ink">
               Pendiente de corrección

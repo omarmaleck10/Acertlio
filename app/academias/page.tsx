@@ -1,3 +1,4 @@
+import { OG_IMAGES } from "@/lib/site-config";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { MarketingHeader } from "@/components/marketing/header";
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
     "herramientas profesores cambridge",
   ],
   openGraph: {
+    images: OG_IMAGES,
     title:
       "La plataforma de simulacros Cambridge para tu academia — Acertlio",
     description:
@@ -89,7 +91,7 @@ const flow = [
   {
     n: "01",
     t: "Contratas un plan",
-    b: "Starter (50 plazas), Pro (50), Business (100) o Enterprise (250+). Pago mensual o anual con 2 meses gratis.",
+    b: "Starter (20 plazas), Pro (50), Business (100) o Enterprise (más de 100). Pago mensual o anual con 2 meses gratis.",
   },
   {
     n: "02",
@@ -157,7 +159,7 @@ const faqs = [
   },
   {
     q: "¿Se ajusta a nuestro método pedagógico?",
-    a: "El material sigue la rúbrica oficial Cambridge, que es el estándar universal. Los profesores pueden añadir sus propias notas, corregir la IA y adaptar el feedback al estilo de la academia. No imponemos método, damos herramientas.",
+    a: "La corrección sigue los 4 criterios de evaluación que publica Cambridge. Los profesores pueden añadir sus propias notas, corregir la IA y adaptar el feedback al estilo de la academia. No imponemos método, damos herramientas.",
   },
   {
     q: "¿Qué pasa con la privacidad de datos de menores?",
@@ -169,7 +171,7 @@ const faqs = [
   },
   {
     q: "¿Puedo probar antes de contratar?",
-    a: "Sí. Solicitas una demo (30 minutos por videollamada) y te damos acceso a la plataforma durante 7 días con 3 mocks de prueba para que la enseñes a tu equipo. Sin tarjeta, sin compromiso.",
+    a: "Sí. Puedes dar de alta tu academia y usarla 14 días gratis, sin compromiso. Si lo prefieres, te hacemos antes una demo de 30 minutos por videollamada.",
   },
   {
     q: "¿Qué niveles Cambridge cubrís?",
@@ -464,7 +466,7 @@ export default function AcademiasPage() {
               {[
                 {
                   name: "Starter",
-                  plazas: "50 plazas",
+                  plazas: "20 plazas",
                   price: "49,95€",
                   best: "Academia pequeña",
                 },
@@ -483,7 +485,7 @@ export default function AcademiasPage() {
                 },
                 {
                   name: "Enterprise",
-                  plazas: "250+ plazas",
+                  plazas: "Más de 100 plazas",
                   price: "Desde 250€",
                   best: "Franquicia / red",
                 },

@@ -77,7 +77,7 @@ export function ExamFooter({
                       if (isAnswered && !isBookmarked) {
                         colorClasses = "bg-navy text-white hover:bg-navy/90";
                       } else if (isBookmarked) {
-                        colorClasses = "bg-saffron text-white hover:bg-saffron/90";
+                        colorClasses = "bg-saffron text-navy hover:bg-saffron/90";
                       } else {
                         colorClasses =
                           "bg-white text-ink border border-rule hover:border-navy";

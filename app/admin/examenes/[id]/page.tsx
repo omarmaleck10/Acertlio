@@ -132,7 +132,7 @@ export default async function AdminExamenDetailPage(
       {/* Aviso si no puede publicar */}
       {!exam.is_published && totalActual < totalExpected && (
         <div className="mb-6 rounded border border-saffron/30 bg-saffron/5 px-4 py-3 flex items-start gap-3">
-          <AlertTriangle className="h-4 w-4 text-saffron shrink-0 mt-0.5" />
+          <AlertTriangle className="h-4 w-4 text-warn shrink-0 mt-0.5" />
           <div className="text-xs text-ink">
             <p className="font-medium mb-0.5">Este examen aún no está completo.</p>
             <p className="text-muted leading-relaxed">

@@ -1,3 +1,4 @@
+import { OG_IMAGES } from "@/lib/site-config";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { MarketingHeader } from "@/components/marketing/header";
@@ -22,7 +23,7 @@ import {
 export const metadata: Metadata = {
   title: { absolute: "Corrección de Writing Cambridge con IA en 30 segundos | Acertlio" },
   description:
-    "Corrige tus Writings B2 First, C1 Advanced y C2 Proficiency con IA en 30 segundos. Puntuación según rúbrica oficial Cambridge (Content, Communicative, Organisation, Language). Feedback específico en español. Prueba gratis.",
+    "Corrige tus Writings B2 First, C1 Advanced y C2 Proficiency con IA en 30 segundos. Puntuación según los 4 criterios de Cambridge (Content, Communicative, Organisation, Language). Feedback específico en español. Prueba gratis.",
   alternates: { canonical: "/correccion-writing-ia" },
   keywords: [
     "corrección writing cambridge",
@@ -34,8 +35,9 @@ export const metadata: Metadata = {
     "corregir writing c1 advanced",
   ],
   openGraph: {
+    images: OG_IMAGES,
     title:
-      "Corrección de Writing Cambridge con IA — rúbrica oficial | Acertlio",
+      "Corrección de Writing Cambridge con IA — los 4 criterios | Acertlio",
     description:
       "Corrige tus Writings B2/C1/C2 con IA en 30 segundos. Puntuación rúbrica Cambridge + feedback en español.",
     url: "/correccion-writing-ia",
@@ -45,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Corrección de Writing Cambridge con IA en 30 segundos",
     description:
-      "Rúbrica oficial. Feedback en español. Prueba gratis 1 writing sin registro.",
+      "Los 4 criterios de Cambridge. Feedback en español. Prueba gratis 1 writing sin registro.",
   },
 };
 
@@ -63,7 +65,7 @@ const steps = [
     n: "02",
     icon: Zap,
     t: "La IA corrige en 30 segundos",
-    b: "Aplica la rúbrica oficial Cambridge sobre 4 criterios. Genera puntuación, feedback específico y sugerencias de mejora en español.",
+    b: "Aplica los 4 criterios de evaluación de Cambridge. Genera puntuación, feedback específico y sugerencias de mejora en español.",
   },
   {
     n: "03",
@@ -108,7 +110,7 @@ const criteria = [
 // ═════════════════════════════════════════════════════
 const comparison = [
   {
-    feature: "Rúbrica oficial Cambridge (4 criterios)",
+    feature: "Los 4 criterios de evaluación de Cambridge",
     acertlio: true,
     writeimprove: false,
     chatgpt: "Solo si sabes el prompt",
@@ -209,7 +211,7 @@ In conclusion, reducing car use is a good idea, but is not the only solution. We
 const faqs = [
   {
     q: "¿La IA de Acertlio es igual que ChatGPT?",
-    a: "No. ChatGPT es un modelo genérico: puedes pedirle que corrija un writing pero necesitas saber exactamente cómo pedirlo (prompt) y aún así el feedback será genérico. Acertlio usa la misma tecnología (Claude Sonnet, más avanzada que GPT-4) pero con un prompt especializado que aplica estrictamente la rúbrica oficial Cambridge y devuelve puntuación por criterio.",
+    a: "No. ChatGPT es un modelo genérico: puedes pedirle que corrija un writing pero necesitas saber exactamente cómo pedirlo (prompt) y aún así el feedback será genérico. Acertlio usa la misma tecnología (Claude Sonnet, más avanzada que GPT-4) pero con un prompt especializado que aplica estrictamente los 4 criterios de evaluación de Cambridge y devuelve puntuación por criterio.",
   },
   {
     q: "¿Y qué diferencia hay con Cambridge Write & Improve?",
@@ -251,7 +253,7 @@ const jsonLd = {
       "@type": "Product",
       name: "Corrección de Writing Cambridge con IA — Acertlio",
       description:
-        "Corrector de Writing Cambridge con IA que aplica la rúbrica oficial (Content, Communicative Achievement, Organisation, Language). Puntuación 0–20 y feedback específico en español.",
+        "Corrector de Writing Cambridge con IA que aplica los 4 criterios de evaluación de Cambridge (Content, Communicative Achievement, Organisation, Language). Puntuación 0–20 y feedback específico en español.",
       brand: { "@type": "Brand", name: "Acertlio" },
       offers: {
         "@type": "Offer",
@@ -329,7 +331,7 @@ export default function CorreccionWritingIAPage() {
                 </h1>
                 <p className="mt-6 text-lg text-muted leading-relaxed">
                   Pega tu essay, letter, review, article o report. La IA aplica
-                  la <strong className="text-ink">rúbrica oficial Cambridge</strong>{" "}
+                  los <strong className="text-ink">4 criterios de evaluación de Cambridge</strong>{" "}
                   y te devuelve puntuación por criterio + feedback específico
                   <strong className="text-ink"> en español</strong>. Para B1
                   Preliminary, B2 First, C1 Advanced y C2 Proficiency.
@@ -352,7 +354,7 @@ export default function CorreccionWritingIAPage() {
                   </span>
                   <span className="flex items-center gap-2">
                     <Check className="h-4 w-4 text-ok" />
-                    Rúbrica oficial Cambridge
+                    Criterios de evaluación de Cambridge
                   </span>
                   <span className="flex items-center gap-2">
                     <Check className="h-4 w-4 text-ok" />
@@ -458,7 +460,7 @@ export default function CorreccionWritingIAPage() {
                   </li>
                 </ul>
                 <p>
-                  La IA de Acertlio está entrenada con la rúbrica oficial y
+                  La IA de Acertlio aplica los criterios de evaluación de Cambridge y
                   responde en español en 30 segundos. Escribe → corrige →
                   aprende → repite.
                 </p>
@@ -518,7 +520,7 @@ export default function CorreccionWritingIAPage() {
                 Qué evalúa la IA
               </p>
               <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                Los 4 criterios de la rúbrica oficial Cambridge.
+                Los 4 criterios de evaluación de Cambridge.
               </h2>
               <p className="mt-4 text-muted leading-relaxed">
                 Cada criterio se puntúa de 0 a 5. La suma da tu nota total
@@ -665,7 +667,7 @@ export default function CorreccionWritingIAPage() {
                 Acertlio vs las alternativas.
               </h2>
               <p className="mt-4 text-muted leading-relaxed">
-                Todas tienen su uso. Pero solo Acertlio combina rúbrica oficial
+                Todas tienen su uso. Pero solo Acertlio combina los 4 criterios de Cambridge
                 + puntuación por criterio + feedback en español a precio de
                 trial mensual.
               </p>

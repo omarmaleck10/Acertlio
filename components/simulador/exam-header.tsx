@@ -1,5 +1,6 @@
 "use client";
 
+import { Logo } from "@/components/shared/logo";
 import { Wifi, WifiOff, StickyNote, HelpCircle, Maximize2, Minimize2, Send } from "lucide-react";
 import { ExamTimer } from "./exam-timer";
 
@@ -42,9 +43,7 @@ export function ExamHeader({
         {/* Izquierda: logo + nombre alumno + examen */}
         <div className="flex items-center gap-4 min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-shrink-0">
-            <span className="font-semibold text-lg text-ink tracking-tight">
-              Acertl<span className="text-saffron">i</span>o
-            </span>
+            <Logo className="h-6" />
           </div>
 
           <div className="hidden md:block h-6 w-px bg-rule" />
@@ -132,7 +131,7 @@ export function ExamHeader({
           {onFinish && (
             <button
               onClick={onFinish}
-              className="ml-1 h-8 px-3 rounded bg-saffron text-white text-xs font-medium hover:bg-saffron/90 inline-flex items-center gap-1.5"
+              className="ml-1 h-8 px-3 rounded bg-saffron text-navy text-xs font-medium hover:bg-saffron/90 inline-flex items-center gap-1.5"
               title="Enviar mis respuestas y terminar este paper"
             >
               <Send className="h-3.5 w-3.5" />

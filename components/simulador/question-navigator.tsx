@@ -90,7 +90,7 @@ export function QuestionNavigator({
                     onJump(b.partIndex, b.questionIndex);
                     onClose();
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-saffron text-white text-sm font-medium hover:bg-saffron/90 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-saffron text-navy text-sm font-medium hover:bg-saffron/90 transition-colors"
                 >
                   Q{b.questionNumber}
                   <span className="text-[10px] opacity-80">
