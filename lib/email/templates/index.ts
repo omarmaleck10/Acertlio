@@ -8,7 +8,11 @@ export function welcomeAcademyEmail(params: {
   adminName: string;
   planName: string;
   totalSeats: number;
+  trialEndsAt?: string;
 }) {
+  const trialLine = params.trialEndsAt
+    ? `Tenéis la prueba gratis activa hasta el <strong>${new Date(params.trialEndsAt).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Madrid" })}</strong>, sin tarjeta.`
+    : "";
   const content = `
     <h1 style="font-size: 24px; font-weight: 600; color: #071F44; margin: 0 0 16px 0; line-height: 1.3;">
       Bienvenidos a Acertlio, ${escapeHtml(params.academyName)}.
@@ -17,9 +21,10 @@ export function welcomeAcademyEmail(params: {
     <p style="margin: 0 0 16px 0;">Hola ${escapeHtml(params.adminName)},</p>
 
     <p style="margin: 0 0 16px 0;">
-      Vuestra cuenta de Acertlio ya está activa. Habéis contratado el plan
-      <strong style="color:#071F44;">${escapeHtml(params.planName)}</strong> con
+      Vuestra cuenta de Acertlio ya está activa con el plan
+      <strong style="color:#071F44;">${escapeHtml(params.planName)}</strong>:
       <strong>${params.totalSeats} plazas concurrentes</strong>, listas para asignar a vuestros alumnos.
+      ${trialLine}
     </p>
 
     <p style="margin: 0 0 16px 0;">Ya podéis empezar a:</p>
@@ -27,7 +32,7 @@ export function welcomeAcademyEmail(params: {
     <ul style="margin: 0 0 24px 0; padding-left: 20px;">
       <li style="margin-bottom: 8px;">Invitar a vuestros profesores desde el panel de academia.</li>
       <li style="margin-bottom: 8px;">Dar de alta alumnos y asignarles su plaza.</li>
-      <li style="margin-bottom: 8px;">Explorar el catálogo de simulacros B1, B2 y C1.</li>
+      <li style="margin-bottom: 8px;">Explorar los simulacros de A2 Key a C2 Proficiency y los ejercicios de práctica.</li>
     </ul>
 
     <p style="margin: 0 0 8px 0;">

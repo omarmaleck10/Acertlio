@@ -35,6 +35,8 @@ const PUBLIC_PATHS = [
   "/correccion-writing-ia",
   "/examen-cambridge-computer-based",
   "/que-es-acertlio",
+  // Invitaciones privadas para academias (no indexables)
+  "/invitacion",
   "/preparacion-a2-key-online",
   "/preparacion-b1-preliminary-online",
   "/preparacion-b2-first-online",

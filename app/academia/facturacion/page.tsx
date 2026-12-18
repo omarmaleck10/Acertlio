@@ -136,7 +136,10 @@ function ActiveSubscription({
                   month: "long",
                   year: "numeric",
                 })}
-                . El primer cobro se hará después.
+                .{" "}
+                {subscription.stripe_subscription_id
+                  ? "El primer cobro se hará después."
+                  : "Para seguir después, activa tu plan desde esta página. No se cobra nada sin tu confirmación."}
               </p>
             </div>
           </div>

@@ -11,6 +11,7 @@ import {
   CreditCard,
   FileWarning,
   BarChart3,
+  Ticket,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
 const items: SidebarItem[] = [
   { label: "Resumen", href: "/admin", icon: <LayoutDashboard /> },
   { label: "Academias", href: "/admin/academias", icon: <Building2 /> },
+  { label: "Invitaciones", href: "/admin/invitaciones", icon: <Ticket /> },
   { label: "Usuarios", href: "/admin/usuarios", icon: <Users /> },
   { label: "Exámenes", href: "/admin/examenes", icon: <BookOpen /> },
   { label: "Audios", href: "/admin/audios", icon: <Music /> },
