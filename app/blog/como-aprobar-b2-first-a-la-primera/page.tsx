@@ -624,7 +624,7 @@ export default function Post() {
                 letters formales requieren registro estricto.
               </p>
               <p>
-                <strong>Qué evalúa la rúbrica oficial</strong>: 4 criterios
+                <strong>Qué evalúa el Writing</strong>: 4 criterios
                 (Content, Communicative Achievement, Organisation, Language)
                 cada uno de 0 a 5 puntos. La correlación con la nota final es
                 fuerte, así que trabajar los 4 explícitamente es la mejor

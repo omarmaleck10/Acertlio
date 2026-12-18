@@ -1,9 +1,9 @@
 ---
 title: "Writing C1 Advanced: 5 ejemplos corregidos con nota y feedback (2026)"
 slug: "writing-c1-advanced-5-ejemplos-corregidos"
-description: "Cinco Writings de C1 Advanced con nota por criterio, errores concretos y qué habría necesitado para subir de grade. Material para preparar el examen con criterio."
+description: "Cinco Writings de C1 Advanced con nota por criterio, errores concretos y qué habría necesitado para subir nota. Material para preparar el examen con criterio."
 date: "2026-12-17"
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-18"
 category: "Writing"
 author: "Equipo Acertlio"
 tags: ["C1 Advanced", "CAE", "writing cambridge", "writing c1 ejemplos", "corrección writing"]
@@ -13,11 +13,11 @@ imageAlt: "Ejemplos de Writing C1 Advanced corregidos con nota y feedback"
 featured: true
 ---
 
-Una de las mejores formas de preparar el **Writing del C1 Advanced** es ver qué nota reciben otros candidatos y, sobre todo, **por qué** la reciben. Esta guía recoge 5 Writings realistas de nivel medio: un essay (Part 1 obligatoria) y 4 textos de Part 2 (letter, proposal, report y review). Cada uno viene con nota por criterio, feedback específico y comentario sobre qué habría necesitado el candidato para subir de grade.
+Una de las mejores formas de preparar el **Writing del C1 Advanced** es ver qué nota reciben otros candidatos y, sobre todo, **por qué** la reciben. Esta guía recoge 5 Writings realistas de nivel medio: un essay (Part 1 obligatoria) y 4 textos de Part 2 (letter, proposal, report y review). Cada uno viene con nota por criterio, feedback específico y comentario sobre qué habría necesitado el candidato para subir nota.
 
-Los textos son **originales**, construidos a partir de los errores reales que vemos cada semana corrigiendo. No reproducen Writings oficiales de Cambridge.
+Los textos son **originales**, escritos para este artículo. No reproducen Writings oficiales de Cambridge.
 
-## Cómo se evalúa el Writing C1 según la rúbrica oficial
+## Cómo se evalúa el Writing C1 según los criterios de Cambridge
 
 Antes de los ejemplos, el marco. Cambridge evalúa cada Writing en **4 criterios**, cada uno sobre 5 puntos:
 
@@ -26,7 +26,7 @@ Antes de los ejemplos, el marco. Cambridge evalúa cada Writing en **4 criterios
 - **Organisation** (organización): ¿fluye el texto? ¿tiene párrafos claros, conectores apropiados, estructura reconocible?
 - **Language** (lenguaje): ¿la gramática, el vocabulario y la precisión son los esperables en un nivel C1?
 
-La nota total es sobre **20 puntos**. Como referencia orientativa (no es una conversión oficial de Cambridge): 15/20 o más suele corresponder a un Writing de Grade A; 12-14, Grade B; 10-11, Grade C; por debajo de 10, insuficiente.
+La nota total es sobre **20 puntos**. La nota de un Writing no se traduce por sí sola a un grade: el resultado final del examen combina las cinco destrezas en la Cambridge English Scale (lo explicamos en [cómo se calcula la nota](/blog/cambridge-english-scale-como-se-calcula-la-nota)).
 
 Un detalle importante: el criterio donde los candidatos pierden más puntos **no es Language**, como la gente cree, sino **Communicative Achievement**. Es decir, no se penaliza tanto cometer errores gramaticales como no acertar con el **tono y el propósito** del texto.
 
@@ -62,7 +62,7 @@ Un detalle importante: el criterio donde los candidatos pierden más puntos **no
 >
 > In conclusion, both schools and families have an important role in encouraging young people to read. However, I think families are more effective because the influence is more personal and continuous during childhood.
 
-### Nota: 13/20 · Grade B
+### Nota orientativa: 13/20
 
 | Criterio | Nota | Comentario |
 |----------|-----:|-----------|
@@ -71,7 +71,7 @@ Un detalle importante: el criterio donde los candidatos pierden más puntos **no
 | Organisation | 4/5 | Estructura clara, buena introducción y conclusión. Los conectores son correctos pero un poco previsibles. |
 | Language | 2/5 | Vocabulario y gramática correctos pero muy conservadores. No hay un solo rango gramatical complejo ni vocabulario distintivo de C1. |
 
-### Qué habría necesitado para subir de grade
+### Qué habría necesitado para subir nota
 
 La nota de **Language es la más baja** y es donde está el techo del candidato. Para subir de B a A, este Writing habría necesitado:
 
@@ -102,7 +102,7 @@ La nota de **Language es la más baja** y es donde está el techo del candidato.
 > Yours faithfully,
 > James Hartwell
 
-### Nota: 17/20 · Grade A
+### Nota orientativa: 17/20
 
 | Criterio | Nota | Comentario |
 |----------|-----:|-----------|
@@ -119,7 +119,7 @@ Muy poco. Un 20/20 habría requerido:
 - **Vocabulario del mundo hotelero/profesional** que suena nativo: "the matter is of some urgency", "I would be indebted to you"
 - Un último párrafo con una **oferta recíproca** (algo del tipo "please do not hesitate to contact me") que cierra el tono formal con naturalidad
 
-Es un Writing claramente de Grade A. El tipo de texto que un profesor señala en clase como ejemplo.
+Es un Writing muy sólido. El tipo de texto que un profesor señala en clase como ejemplo.
 
 ## Ejemplo 3 · Proposal (Part 2)
 
@@ -153,7 +153,7 @@ Es un Writing claramente de Grade A. El tipo de texto que un profesor señala en
 >
 > I strongly recommend the council approves this project. The investment is modest, the impact is measurable and the beneficiaries are precisely the age group the council committed to supporting last year.
 
-### Nota: 18/20 · Grade A
+### Nota orientativa: 18/20
 
 | Criterio | Nota | Comentario |
 |----------|-----:|-----------|
@@ -162,7 +162,7 @@ Es un Writing claramente de Grade A. El tipo de texto que un profesor señala en
 | Organisation | 4/5 | Impecable salvo por una conclusión algo abrupta: "I strongly recommend..." podría ser un párrafo propio. |
 | Language | 4/5 | Vocabulario institucional preciso ("outlines", "tackles", "beneficiaries", "modest"). Estructura variada. Solo le falta algún C1 "signature move" tipo inversión o cleft sentence. |
 
-### Lo que lo convierte en un Grade A
+### Lo que lo hace tan sólido
 
 Observa cómo este Writing **suena a documento real**. No parece un ejercicio de examen: parece algo que podría pasarse a un pleno municipal. **Esa es la clave del Communicative Achievement en el proposal**: convencer al lector de que estás resolviendo un problema real, no demostrando que hablas inglés.
 
@@ -198,7 +198,7 @@ Observa cómo este Writing **suena a documento real**. No parece un ejercicio de
 >
 > Social media is a central part of students' lives. Rather than fighting its presence, the college could integrate it into its communication strategy. This would require modest investment and could significantly improve student engagement.
 
-### Nota: 15/20 · Grade B
+### Nota orientativa: 15/20
 
 | Criterio | Nota | Comentario |
 |----------|-----:|-----------|
@@ -207,9 +207,9 @@ Observa cómo este Writing **suena a documento real**. No parece un ejercicio de
 | Organisation | 4/5 | Secciones claras con subtítulos. Buena progresión. |
 | Language | 2/5 | **Aquí está el techo**. Correctísimo pero muy plano. No hay rango gramatical C1 (no hay pasivas sofisticadas, modales de probabilidad, inversiones). El vocabulario es B2 alto, no C1. |
 
-### Qué le falta para Grade A
+### Qué le falta para subir nota
 
-Este Writing es un caso típico de "contenido muy bueno, lenguaje justo". Para subir a Grade A habría necesitado:
+Este Writing es un caso típico de "contenido muy bueno, lenguaje justo". Para subir de nota habría necesitado:
 
 - **Pasivas más sofisticadas**: *it was found that…*, *results showed…*, *this suggests that…*
 - **Modales de recomendación variados**: en lugar de repetir *could*, usar *might be worth considering*, *would arguably benefit from*, *could potentially be redirected towards*
@@ -239,7 +239,7 @@ Es la demostración de que **con contenido fuerte y lenguaje justo se consigue a
 >
 > It is, I admit, deeply weird. It is also one of the most honest films I have seen in years.
 
-### Nota: 19/20 · Grade A
+### Nota orientativa: 19/20
 
 | Criterio | Nota | Comentario |
 |----------|-----:|-----------|
@@ -276,4 +276,4 @@ También tenemos [4 simulacros completos de C1 Advanced](/preparacion-c1-advance
 
 ---
 
-*Acertlio es una plataforma independiente de preparación. No está afiliada a Cambridge Assessment English. Los Writings de este artículo son originales, construidos a partir de patrones reales que vemos corrigiendo. No reproducen Writings oficiales de Cambridge.*
+*Acertlio es una plataforma independiente de preparación. No está afiliada a Cambridge University Press & Assessment. Los Writings de este artículo son originales, escritos para este artículo. No reproducen Writings oficiales de Cambridge.*

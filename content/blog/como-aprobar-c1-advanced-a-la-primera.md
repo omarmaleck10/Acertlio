@@ -3,7 +3,7 @@ title: "Cómo aprobar el C1 Advanced a la primera: guía completa 2026"
 slug: "como-aprobar-c1-advanced-a-la-primera"
 description: "Estructura del examen, plan de estudio realista, estrategias por parte y los errores que hacen suspender a la primera."
 date: "2026-12-17"
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-18"
 category: "Cómo Aprobar"
 author: "Equipo Acertlio"
 tags: ["C1 Advanced", "CAE", "aprobar c1", "guía Cambridge", "preparar c1 advanced"]
@@ -91,7 +91,7 @@ Es el error más común. El C1 no es "lo mismo que el B2 pero con palabras más 
 
 ### Error 2 · Memorizar frases para el Writing
 
-Muchos estudiantes llegan al Writing con un repertorio memorizado de "linking phrases" (*moreover*, *furthermore*, *in addition*) y las encajan como pueden. El resultado es un texto que suena a plantilla. La rúbrica Cambridge **penaliza explícitamente la falta de autenticidad** en el criterio Language.
+Muchos estudiantes llegan al Writing con un repertorio memorizado de "linking phrases" (*moreover*, *furthermore*, *in addition*) y las encajan como pueden. El resultado es un texto que suena a plantilla. Los criterios de Cambridge valoran que uses los recursos con naturalidad, y una lista de conectores encajados a la fuerza no lo consigue.
 
 **Qué hacer**: en lugar de memorizar listas, practica reescribir párrafos auténticos cambiando el registro (de informal a formal, de personal a objetivo). El inglés C1 se demuestra por **cómo adaptas el lenguaje al tipo de texto**, no por meter palabras raras.
 
@@ -123,7 +123,7 @@ Si tienes 3 meses hasta el examen y partes de un B2+/C1 bajo, este es el plan qu
 
 - **Semana 1**: hacer 1 simulacro completo del Reading & Use of English sin presión. Analizar errores con el answer key. Entender el formato de cada parte.
 - **Semana 2**: 1 simulacro de Listening. Transcribir 2 extractos a mano (dictado) para forzar atención al detalle.
-- **Semana 3**: estudiar la rúbrica Writing en profundidad. Escribir 2 essays. Compararlos con ejemplos corregidos.
+- **Semana 3**: estudiar a fondo los criterios del Writing. Escribir 2 essays. Compararlos con ejemplos corregidos.
 - **Semana 4**: 1 simulacro completo bajo condiciones reales (todas las pruebas, tiempos oficiales).
 
 ### Mes 2 · Entrenar las partes débiles
@@ -138,7 +138,7 @@ Si del Reading & Use of English la peor parte es:
 
 Si el Writing es tu punto bajo:
 - Escribe 1 essay y 1 texto de Part 2 cada semana
-- Pide que te lo corrijan con rúbrica (profesor, compañero avanzado o herramienta como [Acertlio](/correccion-writing-ia))
+- Pide que te lo corrijan por criterios (profesor, compañero avanzado o herramienta como [Acertlio](/correccion-writing-ia))
 - No reescribas: pasa a un nuevo tema cada vez
 
 Si el Listening es tu punto bajo:
@@ -203,7 +203,7 @@ Puedes volver a presentarte sin límite de intentos. La convocatoria tiene coste
 
 ### ¿La IA puede ayudarme a corregir mi Writing?
 
-Sí, pero con criterio. Herramientas como ChatGPT dan feedback **gramatical** pero no siguen la rúbrica Cambridge. Para preparar C1, lo útil es tener feedback por los 4 criterios oficiales (Content, Communicative Achievement, Organisation, Language). En [Acertlio](/correccion-writing-ia) hemos construido una corrección IA específicamente diseñada para esos 4 criterios con feedback en español. Es una primera corrección rápida que puede completar luego un profesor.
+Sí, pero con criterio. Herramientas como ChatGPT dan feedback **gramatical** pero no siguen los criterios de Cambridge. Para preparar C1, lo útil es tener feedback por los 4 criterios oficiales (Content, Communicative Achievement, Organisation, Language). En [Acertlio](/correccion-writing-ia) hemos construido una corrección IA específicamente diseñada para esos 4 criterios con feedback en español. Es una primera corrección rápida que puede completar luego un profesor.
 
 ### ¿Cuántas horas al día debo estudiar en el mes del examen?
 
@@ -215,7 +215,7 @@ Más de 2 horas al día en el mes del examen rinde cada vez menos. La preparaci�
 2. Se aprueba con **180 puntos** sobre 210. Si suspendes pero sacas 160+, te certifican B2
 3. El Reading & Use of English concentra el 40% de la nota: domínalo primero
 4. **Key Word Transformation (UoE Part 4)** es la parte peor preparada; dedícale tiempo específico
-5. **Writing** se gana con planificación y rúbrica, no con frases memorizadas
+5. **Writing** se gana con planificación y criterios claros, no con frases memorizadas
 6. **Speaking** se prepara en pareja, no en soledad
 7. Plan de 3 meses: mes 1 conocer el examen, mes 2 corregir debilidades, mes 3 simulacros bajo presión
 8. Un mock analizado vale 3 mocks hechos a toda prisa
@@ -228,4 +228,4 @@ En [Acertlio](/preparacion-c1-advanced-online) tenemos 4 simulacros completos de
 
 ---
 
-*Acertlio es una plataforma independiente de preparación. No está afiliada a Cambridge Assessment English. El contenido de nuestros simulacros es original de Acertlio y sigue la estructura y los tipos de tarea de los exámenes Cambridge oficiales.*
+*Acertlio es una plataforma independiente de preparación. No está afiliada a Cambridge University Press & Assessment. El contenido de nuestros simulacros es original de Acertlio y sigue la estructura y los tipos de tarea de los exámenes Cambridge oficiales.*

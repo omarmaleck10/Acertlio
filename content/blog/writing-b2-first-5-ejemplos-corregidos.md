@@ -1,9 +1,9 @@
 ---
 title: "Writing B2 First: 5 ejemplos de ensayos corregidos con nota (2026)"
 slug: "writing-b2-first-5-ejemplos-corregidos"
-description: "Cinco Writings de B2 First corregidos con nota por los 4 criterios Cambridge, feedback específico y qué habría necesitado cada uno para subir de grade."
+description: "Cinco Writings de B2 First corregidos con nota por los 4 criterios Cambridge, feedback específico y qué habría necesitado cada uno para subir nota."
 date: "2026-12-17"
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-18"
 category: "Writing"
 author: "Equipo Acertlio"
 tags: ["B2 First", "FCE", "writing cambridge", "writing b2 ejemplos", "corrección writing b2"]
@@ -13,11 +13,11 @@ imageAlt: "5 ejemplos de Writing B2 First corregidos con nota y feedback"
 featured: true
 ---
 
-Una de las formas más eficaces de preparar el **Writing del B2 First** es ver qué nota reciben otros candidatos y, sobre todo, **por qué**. Este artículo recoge 5 Writings de nivel medio: un essay (Part 1 obligatoria) y 4 textos de Part 2 (email, article, report y review). Cada uno viene con nota por los 4 criterios de la rúbrica oficial Cambridge, feedback específico y comentario sobre qué habría necesitado para subir de grade.
+Una de las formas más eficaces de preparar el **Writing del B2 First** es ver qué nota reciben otros candidatos y, sobre todo, **por qué**. Este artículo recoge 5 Writings de nivel medio: un essay (Part 1 obligatoria) y 4 textos de Part 2 (email, article, report y review). Cada uno viene con nota por los 4 criterios de evaluación de Cambridge, feedback específico y comentario sobre qué habría necesitado para subir nota.
 
-Los Writings son **originales**, construidos a partir de patrones reales que vemos corrigiendo. No reproducen Writings oficiales de Cambridge.
+Los Writings son **originales**, escritos para este artículo. No reproducen Writings oficiales de Cambridge.
 
-## Antes de empezar: la rúbrica en 1 minuto
+## Antes de empezar: los criterios en 1 minuto
 
 Cambridge evalúa cada Writing en 4 criterios, cada uno sobre 5 puntos (total 20):
 
@@ -26,7 +26,7 @@ Cambridge evalúa cada Writing en 4 criterios, cada uno sobre 5 puntos (total 20
 - **Organisation**: ¿tiene párrafos, conectores y estructura reconocible?
 - **Language**: ¿la gramática y el vocabulario son B2?
 
-Como referencia orientativa (no es una conversión oficial de Cambridge): 15/20 o más suele corresponder a un Writing de Grade A; 12-14, Grade B; 10-11, Grade C; por debajo de 10, insuficiente.
+La nota de un Writing no se traduce por sí sola a un grade: el resultado final del examen combina las cinco destrezas en la Cambridge English Scale (lo explicamos en [cómo se calcula la nota](/blog/cambridge-english-scale-como-se-calcula-la-nota)).
 
 Y un dato que conviene saber: la parte donde más candidatos pierden puntos no es Language, es **Communicative Achievement**. Suena contraintuitivo pero es así: se penaliza más no acertar con el tono que cometer algún error gramatical pequeño.
 
@@ -57,7 +57,7 @@ Y un dato que conviene saber: la parte donde más candidatos pierden puntos no e
 >
 > In conclusion, consumers can also help by recycling and buying less plastic, but the biggest responsibility is of governments and companies. They have the power to make real changes.
 
-### Nota: 14/20 · Grade B
+### Nota orientativa: 14/20
 
 | Criterio | Nota | Comentario |
 |----------|-----:|-----------|
@@ -66,9 +66,9 @@ Y un dato que conviene saber: la parte donde más candidatos pierden puntos no e
 | Organisation | 4/5 | Estructura de 4 párrafos clara. Conectores (*Firstly*, *Secondly*, *In conclusion*) correctos aunque algo previsibles. |
 | Language | 2/5 | Vocabulario correcto pero conservador. Alguna frase traducida del español (*the biggest responsibility is of*). Faltan estructuras B2 variadas. |
 
-### Qué habría necesitado para subir de grade
+### Qué habría necesitado para subir nota
 
-La **nota baja de Language** es el techo. Para subir a Grade A habría necesitado:
+La **nota baja de Language** es el techo. Para subir de nota habría necesitado:
 
 - **Más colocaciones B2**: *tackle the issue*, *hold companies accountable*, *impose stricter regulations*, *shift towards sustainable packaging*
 - **Alguna pasiva**: *more could be done by*, *regulations should be enforced*
@@ -102,7 +102,7 @@ El Content y la Organisation están bien, es un candidato que sabe estructurar y
 > Love,
 > Marta
 
-### Nota: 17/20 · Grade A
+### Nota orientativa: 17/20
 
 | Criterio | Nota | Comentario |
 |----------|-----:|-----------|
@@ -119,7 +119,7 @@ Muy poco. Un 20/20 habría requerido:
 - **Vocabulario de viajes más idiomático**: *a hidden gem*, *off the beaten track*, *a stone's throw away*
 - Un gesto adicional de cercanía al final: *let me know if there's anything else you need to know* o *just say the word and I'll start planning*
 
-Es un email de Grade A claro. La clave: **suena auténtico**, no a ejercicio.
+Es un email muy sólido. La clave: **suena auténtico**, no a ejercicio.
 
 ## Ejemplo 3 · Article (Part 2)
 
@@ -147,7 +147,7 @@ Es un email de Grade A claro. La clave: **suena auténtico**, no a ejercicio.
 >
 > Of course, everyone relaxes in a different way. Some people prefer sport, others watch films or cook. But if you've never tried putting on your shoes and just walking without a plan, you should. It might become your new favourite thing.
 
-### Nota: 16/20 · Grade A
+### Nota orientativa: 16/20
 
 | Criterio | Nota | Comentario |
 |----------|-----:|-----------|
@@ -162,7 +162,7 @@ Fíjate en 3 cosas:
 
 1. **El título**: *The quiet magic of long walks* no es *How I relax* (literal). Es un título que **engancha**, que prometía algo específico. Esencial en un article.
 2. **La voz personal**: "for me nothing beats", "my neighbourhood", "my mind". El artículo se siente escrito por una persona real, no por un algoritmo.
-3. **El cierre**: termina con una **invitación al lector**. Casi todos los articles de Grade A de B2 First terminan con algo que **implica al lector**, no con "in conclusion".
+3. **El cierre**: termina con una **invitación al lector**. Los buenos articles suelen terminar con algo que **implica al lector**, no con "in conclusion".
 
 ## Ejemplo 4 · Report (Part 2)
 
@@ -196,7 +196,7 @@ Fíjate en 3 cosas:
 >
 > With small changes, the library could become a more useful space for students of all ages.
 
-### Nota: 17/20 · Grade A
+### Nota orientativa: 17/20
 
 | Criterio | Nota | Comentario |
 |----------|-----:|-----------|
@@ -239,7 +239,7 @@ El techo del Language se nota pero el conjunto es muy sólido.
 >
 > If you're a frequent user of social media, this film might make you think twice. I'd recommend it to anyone over 14.
 
-### Nota: 18/20 · Grade A
+### Nota orientativa: 18/20
 
 | Criterio | Nota | Comentario |
 |----------|-----:|-----------|
@@ -250,7 +250,7 @@ El techo del Language se nota pero el conjunto es muy sólido.
 
 ### Qué lo convierte en modélico
 
-Mira el **título**: no es *Film review: The Social Dilemma*. Es un título que **anticipa la tesis** (*the film that made me look at my phone differently*). En reviews de Grade A, el título hace gran parte del trabajo.
+Mira el **título**: no es *Film review: The Social Dilemma*. Es un título que **anticipa la tesis** (*the film that made me look at my phone differently*). En una buena review, el título hace gran parte del trabajo.
 
 Y fíjate en la **estructura**: antes de la película → qué es la película → qué cambió en mí → recomendación al lector. Es un arco perfecto en 4 párrafos de B2.
 
@@ -265,10 +265,10 @@ De estos 5 ejemplos salen 4 patrones:
 
 ## Y ahora qué
 
-Si quieres entender mejor por qué baja la nota del Language (el techo típico), lee nuestro artículo [Errores comunes en el Writing del B2 First](/blog/errores-comunes-writing-b2-first). Ahí explicamos los 10 errores que más vemos y cómo evitarlos.
+Si quieres entender mejor por qué baja la nota del Language (el techo típico), lee nuestro artículo [Errores comunes en el Writing del B2 First](/blog/errores-comunes-writing-b2-first). Ahí explicamos 10 errores frecuentes y cómo evitarlos.
 
 Y si quieres practicar con feedback por los 4 criterios en lugar de con "está bien" general, puedes probar nuestra [plataforma de simulacros B2 First](/preparacion-b2-first-online) 7 días gratis, sin tarjeta. La corrección IA del Writing devuelve nota por cada criterio en menos de 1 minuto.
 
 ---
 
-*Acertlio es una plataforma independiente de preparación. No está afiliada a Cambridge Assessment English. Los Writings de este artículo son originales, construidos a partir de patrones reales que vemos corrigiendo.*
+*Acertlio es una plataforma independiente de preparación. No está afiliada a Cambridge University Press & Assessment. Los Writings de este artículo son originales, escritos para este artículo.*
