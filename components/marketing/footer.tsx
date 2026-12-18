@@ -15,6 +15,7 @@ const cols = [
   {
     title: "Compañía",
     items: [
+      { label: "Qué es Acertlio", href: "/que-es-acertlio" },
       { label: "Blog", href: "/blog" },
       { label: "Contacto", href: "/contacto" },
     ],
@@ -37,8 +38,8 @@ export function MarketingFooter() {
           <div className="col-span-2 md:col-span-1">
             <Logo />
             <p className="mt-3 text-sm text-muted max-w-xs">
-              Simulacros Cambridge Computer-Based con corrección IA del
-              Writing. Para alumnos y academias.
+              Acertlio: simulacros tipo Cambridge por ordenador, de A2 a C2,
+              con corrección IA del Writing. Para alumnos y academias.
             </p>
           </div>
           {cols.map((col) => (

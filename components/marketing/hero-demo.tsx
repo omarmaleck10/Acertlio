@@ -7,7 +7,7 @@ import { Logo } from "@/components/shared/logo";
 // Animación de la portada: un simulacro B2 First de principio a fin.
 // 1) El examen por ordenador  2) El Writing  3) La corrección, con checklist
 // 4) El informe final. Las notas son un ejemplo coherente con el corrector
-// real (38/52 y 29/40 ≈ 73 % → 170 en la escala de B2, "Merit").
+// real (38/52 y 29/40 ≈ 73 % → 170 en la escala de B2, Grade C).
 
 const SCENES = [
   { key: "exam", label: "Examen", ms: 5600 },
@@ -403,7 +403,7 @@ function ReportScene({ t }: { t: number }) {
               p >= 1 ? "opacity-100" : "opacity-0"
             }`}
           >
-            <Check className="h-3 w-3" strokeWidth={3} /> Merit · aprobado
+            <Check className="h-3 w-3" strokeWidth={3} /> Grade C · nivel B2
           </span>
           <div className="mt-5">
             <div className="relative h-2 rounded-full bg-white/15">

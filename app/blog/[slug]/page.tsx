@@ -78,6 +78,9 @@ function extractFaqs(blocks: Block[]): { q: string; a: string }[] {
 }
 
 const LEVEL_LINKS: { match: RegExp; href: string; label: string }[] = [
+  { match: /a2|ket/i, href: "/preparacion-a2-key-online", label: "Ver simulacros A2 Key" },
+  { match: /b1|pet/i, href: "/preparacion-b1-preliminary-online", label: "Ver simulacros B1 Preliminary" },
+  { match: /c2|cpe/i, href: "/preparacion-c2-proficiency-online", label: "Ver simulacros C2 Proficiency" },
   { match: /c1/i, href: "/preparacion-c1-advanced-online", label: "Ver simulacros C1 Advanced" },
   { match: /b2/i, href: "/preparacion-b2-first-online", label: "Ver simulacros B2 First" },
 ];
@@ -108,8 +111,13 @@ export default async function MarkdownPostPage({ params }: Props) {
         "@type": "Article",
         headline: fm.title,
         description: fm.description,
-        author: { "@type": "Organization", name: siteConfig.name },
-        publisher: { "@type": "Organization", name: siteConfig.name },
+        author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+        publisher: {
+          "@type": "Organization",
+          "@id": `${siteConfig.url}/#organization`,
+          name: siteConfig.name,
+          logo: { "@type": "ImageObject", url: `${siteConfig.url}/brand/icono-acertlio-512.png` },
+        },
         datePublished: fm.date,
         dateModified: fm.updatedAt ?? fm.date,
         articleSection: fm.category,

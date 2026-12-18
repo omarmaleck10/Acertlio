@@ -1,4 +1,5 @@
 import { createAdminClient } from "@/lib/supabase/admin";
+import { officialGrade } from "@/lib/exams/scale";
 import type { CambridgeLevel, QuestionType } from "@/lib/supabase/types";
 
 /**
@@ -79,23 +80,6 @@ function toCambridgeScore(level: CambridgeLevel, percentage: number): number {
   }
 }
 
-/**
- * Devuelve el grade estimado según % de aciertos.
- * Grados oficiales de Cambridge:
- *  - A (Distinction): 80%+
- *  - B (Merit / Pass with merit): 65-79%
- *  - C (Pass): 50-64%
- *  - Fail (Level below): <50%
- *
- * Para A2 Key, en lugar de A/B/C se usa: Distinction / Merit / Pass
- * Para MVP los unifico en Pass/Merit/Distinction/Fail.
- */
-function toEstimatedGrade(percentage: number): string {
-  if (percentage >= 80) return "Distinction";
-  if (percentage >= 65) return "Merit";
-  if (percentage >= 50) return "Pass";
-  return "Fail";
-}
 
 // ─── Normalización de respuestas de texto ────────────────────────────
 /**
@@ -297,7 +281,7 @@ export async function gradeAttempt(attemptId: string): Promise<GradeResult | nul
       ? Math.round((autoCorrectCount / autoGradableTotal) * 100)
       : 0;
   const cambridgeScore = toCambridgeScore(level, autoPercentage);
-  const estimatedGrade = toEstimatedGrade(autoPercentage);
+  const estimatedGrade = officialGrade(level, cambridgeScore);
   const hasWritingPending = writingTasksPending > 0;
 
   // 5. Guardar en el attempt

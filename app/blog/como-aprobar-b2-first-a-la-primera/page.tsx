@@ -19,7 +19,7 @@ import {
 export const metadata: Metadata = {
   title: { absolute: "Cómo aprobar el B2 First a la primera: guía completa 2026 | Acertlio" },
   description:
-    "Estructura del B2 First, plan de estudio realista de 3 a 6 meses, estrategias por parte (Reading, Use of English, Writing, Listening, Speaking) y los errores más comunes que hacen que se suspenda. Guía escrita por profesores en 2026.",
+    "Estructura del B2 First, plan de estudio realista de 3 a 6 meses, estrategias por parte (Reading, Use of English, Writing, Listening, Speaking) y los errores más comunes que hacen que se suspenda. Actualizada en 2026.",
   alternates: { canonical: "/blog/como-aprobar-b2-first-a-la-primera" },
   keywords: [
     "como aprobar b2 first",
@@ -253,8 +253,7 @@ export default function Post() {
               <p>
                 En esta guía te contamos, punto por punto, qué hay que hacer
                 para aprobar a la primera con una preparación de entre 3 y 6
-                meses. Está escrita por profesores que llevan más de una década
-                preparando alumnos para el B2 First.
+                meses.
               </p>
             </div>
 

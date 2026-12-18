@@ -30,6 +30,67 @@ export interface BlogPostMeta {
 
 export const BLOG_POSTS: BlogPostMeta[] = [
   {
+    slug: "cambridge-english-scale-como-se-calcula-la-nota",
+    title: "Cambridge English Scale: cómo se calcula tu nota en los exámenes Cambridge (tablas 2026)",
+    excerpt:
+      "Qué nota necesitas para aprobar cada examen, de A2 Key a C2 Proficiency, cómo se calcula la media y qué significan los Grade A, B y C.",
+    keyword: "cambridge english scale",
+    category: "Info Niveles",
+    publishedAt: "2026-12-18",
+    readingMinutes: 9,
+    featured: true,
+  },
+  {
+    slug: "use-of-english-b2-first-partes-y-trucos",
+    title: "Use of English del B2 First: las 4 partes explicadas con ejemplos y trucos",
+    excerpt:
+      "Multiple-choice cloze, open cloze, word formation y key word transformations: cuánto puntúa cada parte y cómo prepararla, con ejemplos resueltos.",
+    keyword: "use of english b2",
+    category: "Cómo Aprobar",
+    publishedAt: "2026-12-18",
+    readingMinutes: 12,
+  },
+  {
+    slug: "examen-cambridge-ordenador-o-papel",
+    title: "Examen Cambridge por ordenador o en papel: diferencias y cuál elegir (2026)",
+    excerpt:
+      "Resultados en días o en semanas, inscripción, herramientas en pantalla y Listening con auriculares: qué cambia y cómo prepararte para el formato digital.",
+    keyword: "examen cambridge por ordenador",
+    category: "Computer-Based",
+    publishedAt: "2026-12-18",
+    readingMinutes: 9,
+  },
+  {
+    slug: "b1-preliminary-pet-estructura-y-como-aprobar",
+    title: "B1 Preliminary (PET): estructura del examen, notas y cómo aprobarlo (2026)",
+    excerpt:
+      "Las 6 partes del Reading, el Writing de email y artículo o historia, Listening y Speaking, la nota para aprobar y un plan de 8 semanas.",
+    keyword: "b1 preliminary",
+    category: "Info Niveles",
+    publishedAt: "2026-12-18",
+    readingMinutes: 12,
+  },
+  {
+    slug: "a2-key-ket-estructura-y-como-aprobar",
+    title: "A2 Key (KET): qué es, estructura del examen y cómo aprobarlo (2026)",
+    excerpt:
+      "Las 7 partes de Reading and Writing, Listening y Speaking, cómo se calcula la nota, qué necesitas para aprobar y un plan de 6 semanas.",
+    keyword: "a2 key",
+    category: "Info Niveles",
+    publishedAt: "2026-12-18",
+    readingMinutes: 11,
+  },
+  {
+    slug: "c2-proficiency-cpe-guia-completa",
+    title: "C2 Proficiency (CPE): qué es, estructura del examen y cómo prepararlo (2026)",
+    excerpt:
+      "Reading and Use of English en 7 partes, el essay obligatorio que resume dos textos, Listening, Speaking y la nota para aprobar el examen más alto de Cambridge.",
+    keyword: "c2 proficiency",
+    category: "Info Niveles",
+    publishedAt: "2026-12-18",
+    readingMinutes: 13,
+  },
+  {
     slug: "como-aprobar-c1-advanced-a-la-primera",
     title: "Cómo aprobar el C1 Advanced a la primera: guía completa 2026",
     excerpt:
@@ -84,7 +145,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     slug: "como-aprobar-b2-first-a-la-primera",
     title: "Cómo aprobar el B2 First a la primera: guía completa 2026",
     excerpt:
-      "Estructura del examen, plan de estudio realista, estrategias por parte y los errores que hacen que se suspenda a la primera. Guía escrita por profesores.",
+      "Estructura del examen, plan de estudio realista, estrategias por parte y los errores que hacen que se suspenda a la primera.",
     keyword: "como aprobar b2 first",
     category: "Cómo Aprobar",
     publishedAt: "2026-08-05",

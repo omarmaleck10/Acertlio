@@ -9,7 +9,7 @@ import { Clock, ArrowRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "Blog Acertlio — Guías para aprobar Cambridge y preparar el Writing",
   description:
-    "Guías, consejos y estrategias para aprobar el B2 First, C1 Advanced y C2 Proficiency. Escritos por profesores. Actualizados 2026.",
+    "Guías para preparar los exámenes Cambridge, de A2 Key a C2 Proficiency: estructura, notas, Writing y Use of English, con datos oficiales. Actualizadas en 2026.",
   alternates: { canonical: "/blog" },
   keywords: [
     "blog cambridge",
@@ -59,9 +59,9 @@ export default function BlogIndexPage() {
                 Guías para aprobar Cambridge.
               </h1>
               <p className="mt-6 text-lg text-muted leading-relaxed">
-                Estrategias, consejos y ejemplos reales para preparar B2 First,
-                C1 Advanced y C2 Proficiency. Escritos por profesores que llevan
-                años preparando alumnos.
+                Estructura, notas, estrategias y ejemplos para preparar los
+                exámenes Cambridge, de A2 Key a C2 Proficiency, con los datos
+                oficiales de cada examen.
               </p>
             </div>
           </div>

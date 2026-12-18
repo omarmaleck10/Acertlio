@@ -17,7 +17,7 @@ export function Logo({ className, variant = "default" }: LogoProps) {
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={src}
-      alt="acertlio"
+      alt="Acertlio"
       width={117}
       height={28}
       className={cn("h-7 w-auto select-none", className)}

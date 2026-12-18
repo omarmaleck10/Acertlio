@@ -1,4 +1,5 @@
 import { createAdminClient } from "@/lib/supabase/admin";
+import { officialGrade } from "@/lib/exams/scale";
 import type { CambridgeLevel } from "@/lib/supabase/types";
 
 /**
@@ -33,12 +34,6 @@ function toCambridgeScore(level: CambridgeLevel, percentage: number): number {
   return Math.round(range.pass + (range.top - range.pass) * ((clamped - 60) / 40));
 }
 
-function toEstimatedGrade(percentage: number): string {
-  if (percentage >= 80) return "Distinction";
-  if (percentage >= 65) return "Merit";
-  if (percentage >= 50) return "Pass";
-  return "Fail";
-}
 
 export interface RecalcResult {
   readingPercentage: number;
@@ -163,7 +158,7 @@ export async function recalculateAttemptScore(
     : 0));
   const maxRawScore = readingMaxPoints + writingsTotal * 20;
   const cambridgeScore = toCambridgeScore(level, combinedPercentage);
-  const estimatedGrade = toEstimatedGrade(combinedPercentage);
+  const estimatedGrade = officialGrade(level, cambridgeScore);
 
   // 4. Determinar nuevo status
   let newStatus: RecalcResult["newStatus"] = attempt.status as RecalcResult["newStatus"];

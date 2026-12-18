@@ -9,6 +9,12 @@ export const siteConfig = {
   email: "hola@acertlio.com",
   locale: "es_ES",
   country: "ES",
+  /**
+   * Perfiles oficiales de la marca (Instagram, TikTok, LinkedIn, YouTube…).
+   * Añadir aquí cada URL en cuanto exista: Google los usa para entender que
+   * "Acertlio" es una marca y no una errata.
+   */
+  sameAs: [] as string[],
   description:
     "Simulacros tipo Cambridge por ordenador de A2 Key a C2 Proficiency, con corrección del Writing con IA. Para academias de inglés y alumnos que se preparan por su cuenta.",
   shortDescription:

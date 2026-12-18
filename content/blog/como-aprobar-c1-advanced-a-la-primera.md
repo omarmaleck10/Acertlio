@@ -1,7 +1,7 @@
 ---
 title: "Cómo aprobar el C1 Advanced a la primera: guía completa 2026"
 slug: "como-aprobar-c1-advanced-a-la-primera"
-description: "Estructura del examen, plan de estudio realista, estrategias por parte y los errores que hacen suspender a la primera. Guía escrita por profesores de inglés."
+description: "Estructura del examen, plan de estudio realista, estrategias por parte y los errores que hacen suspender a la primera."
 date: "2026-12-17"
 updatedAt: "2026-12-17"
 category: "Cómo Aprobar"
@@ -13,7 +13,7 @@ imageAlt: "Guía completa para aprobar el C1 Advanced a la primera"
 featured: true
 ---
 
-Aprobar el **C1 Advanced** a la primera no es cuestión de suerte: es cuestión de entender cómo está diseñado el examen, dónde se cometen los errores que lo hacen suspender y cómo organizar los últimos 2-3 meses de preparación. Esta guía recoge lo que vemos cada año en nuestros alumnos: lo que funciona, lo que no, y los puntos exactos donde se gana o se pierde el aprobado.
+Aprobar el **C1 Advanced** a la primera no es cuestión de suerte: es cuestión de entender cómo está diseñado el examen, dónde se cometen los errores que lo hacen suspender y cómo organizar los últimos 2-3 meses de preparación. Esta guía repasa lo que funciona, lo que no y los puntos donde se gana o se pierde el aprobado.
 
 Si estás en esos meses críticos antes del examen, lee esta guía entera. Está pensada para que termines con un plan concreto, no con más dudas.
 

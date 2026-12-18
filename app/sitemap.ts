@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/correccion-writing-ia`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/examen-cambridge-computer-based`, lastModified, changeFrequency: "monthly", priority: 0.85 },
     { url: `${base}/blog`, lastModified, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${base}/que-es-acertlio`, lastModified, changeFrequency: "yearly", priority: 0.7 },
     ...landingUrls,
     ...blogUrls,
     { url: `${base}/empezar`, lastModified, changeFrequency: "yearly", priority: 0.6 },

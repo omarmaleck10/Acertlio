@@ -15,7 +15,7 @@ import { siteConfig, OG_IMAGES } from "@/lib/site-config";
 // SEO metadata — brief SEO del Excel (Hoja 4)
 // ═════════════════════════════════════════════════════
 export const metadata: Metadata = {
-  title: { absolute: "Simulacros tipo Cambridge online con corrección IA del Writing | Acertlio" },
+  title: { absolute: "Acertlio · Simulacros tipo Cambridge online con corrección IA del Writing" },
   description:
     "Prepara tu examen Cambridge de A2 a C2 con simulacros tipo Cambridge por ordenador y corrección IA del Writing en menos de un minuto con los criterios de Cambridge. Para alumnos y academias. Trial 7 días gratis.",
   alternates: { canonical: "/" },
@@ -54,25 +54,34 @@ export const metadata: Metadata = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${siteConfig.url}/#organization`,
   name: siteConfig.name,
-  url: siteConfig.url,
-  logo: `${siteConfig.url}/favicon.svg`,
+  alternateName: ["acertlio.com"],
+  url: `${siteConfig.url}/`,
+  logo: `${siteConfig.url}/brand/icono-acertlio-512.png`,
+  image: `${siteConfig.url}/og-image.png`,
+  description: siteConfig.description,
   email: siteConfig.email,
-  address: { "@type": "PostalAddress", addressCountry: siteConfig.country },
-  sameAs: [],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Sevilla",
+    addressCountry: siteConfig.country,
+  },
+  areaServed: "ES",
+  knowsLanguage: ["es", "en"],
+  sameAs: siteConfig.sameAs,
 };
 
+// Nombre del sitio para Google (debe estar en la página de inicio).
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${siteConfig.url}/#website`,
   name: siteConfig.name,
-  url: siteConfig.url,
+  alternateName: ["acertlio.com"],
+  url: `${siteConfig.url}/`,
   inLanguage: "es-ES",
-  potentialAction: {
-    "@type": "SearchAction",
-    target: `${siteConfig.url}/simulacros?q={search_term_string}`,
-    "query-input": "required name=search_term_string",
-  },
+  publisher: { "@id": `${siteConfig.url}/#organization` },
 };
 
 const softwareJsonLd = {
@@ -101,6 +110,10 @@ const softwareJsonLd = {
 // FAQ — schema.org
 // ═════════════════════════════════════════════════════
 const faqs = [
+  {
+    q: "¿Qué es Acertlio?",
+    a: "Acertlio es una plataforma española de simulacros tipo Cambridge por ordenador, del A2 Key al C2 Proficiency, con corrección del Writing con IA. La usan alumnos que se preparan por su cuenta y academias de inglés. Es independiente de Cambridge University Press & Assessment.",
+  },
   {
     q: "¿Qué niveles Cambridge cubre Acertlio?",
     a: "A2 Key, B1 Preliminary, B2 First, C1 Advanced y C2 Proficiency. Todos los niveles principales del sistema Cambridge English con 4 mocks completos por nivel de A2 a C1 y 2 en C2 (ampliándose).",
@@ -191,8 +204,9 @@ export default function HomePage() {
             <div className="mt-12 grid grid-cols-1 items-start gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-14">
               <div className="min-w-0 lg:col-span-4 lg:pt-10">
                 <p className="text-lg leading-relaxed text-white/75">
-                  Del A2 Key al C2 Proficiency, en el formato del examen por
-                  ordenador. Reading y Use of English se corrigen al instante y
+                  <strong className="font-semibold text-white">Acertlio</strong> te
+                  prepara del A2 Key al C2 Proficiency, en el formato del examen
+                  por ordenador. Reading y Use of English se corrigen al instante y
                   el Writing, con IA, en menos de un minuto.
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-3">

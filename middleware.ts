@@ -34,6 +34,7 @@ const PUBLIC_PATHS = [
   // ─── Landings SEO ───
   "/correccion-writing-ia",
   "/examen-cambridge-computer-based",
+  "/que-es-acertlio",
   "/preparacion-a2-key-online",
   "/preparacion-b1-preliminary-online",
   "/preparacion-b2-first-online",
