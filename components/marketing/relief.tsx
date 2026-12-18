@@ -2,7 +2,7 @@
 // y una única línea de cresta en menta. Generado con una semilla fija, así que
 // servidor y cliente pintan exactamente lo mismo.
 
-type Tone = "light" | "dark";
+type Tone = "light" | "dark" | "mint" | "mintSoft";
 
 function prng(seed: number) {
   let a = seed >>> 0;
@@ -30,7 +30,22 @@ const palette = {
     shadow: "#000814",
     shadowOpacity: 0.45,
   },
+  mint: {
+    fills: ["#25CE82", "#1EC77A"],
+    line: "rgba(7,31,68,0.10)",
+    shadow: "#064D2C",
+    shadowOpacity: 0.28,
+  },
+  mintSoft: {
+    fills: ["#F1FBF6", "#E6F8EF"],
+    line: "rgba(7,31,68,0.07)",
+    shadow: "#0B7A45",
+    shadowOpacity: 0.14,
+  },
 };
+
+// Color de la línea de cresta: menta, salvo sobre fondo menta (marino).
+const ridge = (tone: Tone) => (tone === "mint" ? "#071F44" : "#1EC77A");
 
 /** Anillos concéntricos vistos desde arriba (una "cumbre"). */
 export function ContourRings({
@@ -104,7 +119,7 @@ export function ContourRings({
           key={i}
           d={d}
           fill={p.fills[i % 2]}
-          stroke={i === accent ? "#1EC77A" : p.line}
+          stroke={i === accent ? ridge(tone) : p.line}
           strokeWidth={i === accent ? 0.45 : 0.12}
           filter={`url(#${id})`}
         />
@@ -174,7 +189,7 @@ export function PaperWaves({
           key={i}
           d={d}
           fill={p.fills[i % 2]}
-          stroke={i === accent ? "#1EC77A" : p.line}
+          stroke={i === accent ? ridge(tone) : p.line}
           strokeWidth={i === accent ? 2 : 1}
           vectorEffect="non-scaling-stroke"
           filter={`url(#${id})`}

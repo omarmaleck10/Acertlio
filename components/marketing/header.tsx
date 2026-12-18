@@ -13,7 +13,7 @@ const nav = [
 
 export function MarketingHeader() {
   return (
-    <header className="sticky top-0 z-40 bg-white/85 backdrop-blur-md supports-[backdrop-filter]:bg-white/75">
+    <header className="sticky top-0 z-40 bg-white shadow-[0_1px_0_rgba(7,31,68,0.06)]">
       <div className="max-w-site mx-auto px-6 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center" aria-label="Inicio Acertlio">
           <Logo />

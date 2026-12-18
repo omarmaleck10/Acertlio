@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { Check, ArrowRight, Monitor, Clock } from "lucide-react";
 import { MarketingHeader } from "@/components/marketing/header";
 import { MarketingFooter } from "@/components/marketing/footer";
-import { PipelineHero } from "@/components/marketing/pipeline-hero";
+import { HeroDemo } from "@/components/marketing/hero-demo";
+import { HeroBackdrop } from "@/components/marketing/hero-backdrop";
 import { LevelExplorer } from "@/components/marketing/level-explorer";
 import { ContourRings, PaperWaves } from "@/components/marketing/relief";
 import { Button } from "@/components/ui/button";
@@ -168,20 +169,28 @@ export default function HomePage() {
       <MarketingHeader />
 
       <main>
-        {/* ── Portada ─────────────────────────────────────────── */}
-        <section className="overflow-hidden">
-          <div className="max-w-site mx-auto px-6 pb-20 pt-12 lg:pb-28 lg:pt-20">
-            <p className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-3 py-1 text-sm text-muted">
+        {/* ── Portada: marino con fondo animado ───────────────── */}
+        <section className="relative overflow-hidden bg-navy text-white">
+          <HeroBackdrop />
+          <div className="relative max-w-site mx-auto px-6 pb-20 pt-14 lg:pb-28 lg:pt-20">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-sm text-white/80 backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-mint" />
               Simulacros tipo Cambridge · A2 a C2
             </p>
-            <h1 className="mt-6 max-w-[15ch] font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] text-ink sm:text-6xl lg:max-w-[23ch] lg:text-[4.6rem]">
-              Simulacros tipo Cambridge por ordenador, con corrección IA del Writing.
+            <h1 className="mt-6 max-w-[15ch] font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:max-w-[23ch] lg:text-[4.6rem]">
+              Simulacros tipo Cambridge por ordenador, con corrección IA del{" "}
+              <span className="relative whitespace-nowrap">
+                Writing
+                <svg viewBox="0 0 300 18" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full" aria-hidden="true">
+                  <path d="M3 13 C 80 3, 200 3, 297 11" fill="none" stroke="#1EC77A" strokeWidth="5" strokeLinecap="round" />
+                </svg>
+              </span>
+              .
             </h1>
 
-            <div className="mt-10 grid grid-cols-1 items-start gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-14">
-              <div className="min-w-0 lg:col-span-4 lg:pt-2">
-                <p className="text-lg leading-relaxed text-muted">
+            <div className="mt-12 grid grid-cols-1 items-start gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-14">
+              <div className="min-w-0 lg:col-span-4 lg:pt-10">
+                <p className="text-lg leading-relaxed text-white/75">
                   Del A2 Key al C2 Proficiency, en el formato del examen por
                   ordenador. Reading y Use of English se corrigen al instante y
                   el Writing, con IA, en menos de un minuto.
@@ -191,31 +200,47 @@ export default function HomePage() {
                     <Button size="lg">Empezar gratis 7 días</Button>
                   </Link>
                   <Link href="/academias">
-                    <Button variant="secondary" size="lg">
+                    <Button variant="ghost" size="lg" className="border border-white/25 text-white hover:bg-white/10">
                       Soy academia
                     </Button>
                   </Link>
                 </div>
-                <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+                <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/75">
                   {["Sin tarjeta", "18 simulacros", "250 ejercicios"].map((t) => (
                     <li key={t} className="flex items-center gap-1.5">
-                      <Check className="h-4 w-4 text-ok" />
+                      <Check className="h-4 w-4 text-mint" />
                       {t}
                     </li>
                   ))}
                 </ul>
               </div>
               <div className="min-w-0 lg:col-span-8" id="producto">
-                <PipelineHero />
+                <HeroDemo />
               </div>
             </div>
           </div>
         </section>
 
+        {/* ── Franja menta con los niveles ────────────────────── */}
+        <div className="overflow-hidden bg-mint py-4 text-navy" aria-hidden="true">
+          <div className="marquee-track flex w-max">
+            {[0, 1].map((k) => (
+              <div key={k} className="flex shrink-0 items-center">
+                {["A2 Key", "B1 Preliminary", "B2 First", "C1 Advanced", "C2 Proficiency", "Reading", "Use of English", "Writing", "Corrección IA", "Práctica"].map((w) => (
+                  <span key={w} className="flex items-center whitespace-nowrap px-6 font-display text-lg font-semibold tracking-[-0.01em]">
+                    {w}
+                    <span className="ml-12 h-1.5 w-1.5 rounded-full bg-navy/40" />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* ── 01 Qué incluye: tarjetas 1:2 ────────────────────── */}
-        <section className="pb-24 lg:pb-32">
+        <section className="py-24 lg:py-32">
           <div className="max-w-site mx-auto px-6">
-            <div className="grid grid-cols-1 gap-6 border-t border-rule pt-10 lg:grid-cols-12">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <SectionLabel n="01">Qué incluye</SectionLabel>
               </div>
@@ -226,20 +251,20 @@ export default function HomePage() {
 
             <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-3">
               {/* 1/3 · Práctica */}
-              <article className="relative flex min-h-[420px] flex-col overflow-hidden rounded-[24px] bg-paper p-8">
-                <p className="text-sm text-muted">Práctica</p>
+              <article className="relative flex min-h-[420px] flex-col overflow-hidden rounded-[24px] bg-mint p-8 text-navy">
+                <p className="text-sm text-navy/70">Práctica</p>
                 <p className="mt-3 font-display text-6xl font-semibold tracking-[-0.04em] text-ink tabular-nums">250</p>
                 <p className="mt-1 font-display text-lg font-semibold text-ink">ejercicios interactivos</p>
-                <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
+                <p className="mt-3 max-w-xs text-sm leading-relaxed text-navy/80">
                   50 por nivel y por partes del examen: completar huecos, unir,
                   ordenar, cazar errores, transformar frases. Con explicación en
                   español.
                 </p>
-                <PaperWaves seed={5} layers={8} accent={4} className="pointer-events-none absolute inset-x-0 bottom-0 h-36 w-full" />
+                <PaperWaves tone="mint" seed={5} layers={8} accent={4} className="pointer-events-none absolute inset-x-0 bottom-0 h-36 w-full" />
               </article>
 
               {/* 2/3 · Corrección IA */}
-              <article className="relative grid overflow-hidden rounded-[24px] bg-paper lg:col-span-2 lg:grid-cols-2">
+              <article className="relative grid overflow-hidden rounded-[24px] bg-navy-50 lg:col-span-2 lg:grid-cols-2">
                 <div className="p-8 lg:pr-4">
                   <p className="text-sm text-muted">Corrección IA del Writing</p>
                   <h3 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-[-0.02em] text-ink">
@@ -288,9 +313,9 @@ export default function HomePage() {
               </article>
 
               {/* 2/3 · Formato por ordenador */}
-              <article className="relative grid overflow-hidden rounded-[24px] bg-paper lg:col-span-2 lg:grid-cols-2">
+              <article className="relative grid overflow-hidden rounded-[24px] bg-mint-soft lg:col-span-2 lg:grid-cols-2">
                 <div className="relative order-2 min-h-[320px] lg:order-1">
-                  <PaperWaves seed={9} layers={10} accent={6} className="absolute inset-0 h-full w-full" />
+                  <PaperWaves tone="mintSoft" seed={9} layers={10} accent={6} className="absolute inset-0 h-full w-full" />
                   <div className="absolute inset-x-6 top-1/2 -translate-y-1/2 overflow-hidden rounded-2xl bg-white shadow-[0_20px_50px_-24px_rgba(7,31,68,0.35)]">
                     <div className="flex items-center justify-between bg-navy px-4 py-2.5 text-[11px] text-white">
                       <span className="flex items-center gap-2">
@@ -361,24 +386,24 @@ export default function HomePage() {
         </section>
 
         {/* ── 02 Contenido por nivel: 46:54 ───────────────────── */}
-        <section className="pb-24 lg:pb-32">
+        <section className="bg-mint-soft py-24 lg:py-32">
           <div className="max-w-site mx-auto px-6">
             <LevelExplorer />
           </div>
         </section>
 
         {/* ── 03 Para quién ───────────────────────────────────── */}
-        <section className="pb-24 lg:pb-32">
+        <section className="py-24 lg:py-32">
           <div className="max-w-site mx-auto px-6">
-            <div className="grid grid-cols-1 gap-6 border-t border-rule pt-10 lg:grid-cols-12">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <SectionLabel n="03">Planes</SectionLabel>
               </div>
               <h2 className={`${H2} lg:col-span-7`}>Dos caminos, el mismo producto.</h2>
             </div>
 
-            <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-[24px] bg-rule md:grid-cols-2">
-              <div className="flex flex-col bg-white p-8 lg:p-10">
+            <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2">
+              <div className="relative flex flex-col overflow-hidden rounded-[24px] bg-mint-soft p-8 lg:p-10">
                 <p className="text-sm text-muted">Alumno</p>
                 <h3 className="mt-3 font-display text-2xl font-semibold tracking-[-0.02em] text-ink">Preparo Cambridge por mi cuenta.</h3>
                 <p className="mt-6 font-display text-4xl font-semibold tracking-[-0.04em] text-ink tabular-nums sm:text-5xl">
@@ -393,19 +418,22 @@ export default function HomePage() {
                   <Link href="/empezar"><Button size="md">Empezar gratis 7 días</Button></Link>
                 </div>
               </div>
-              <div className="flex flex-col bg-white p-8 lg:p-10">
-                <p className="text-sm text-muted">Academia</p>
-                <h3 className="mt-3 font-display text-2xl font-semibold tracking-[-0.02em] text-ink">Tengo una academia de idiomas.</h3>
-                <p className="mt-6 font-display text-4xl font-semibold tracking-[-0.04em] text-ink tabular-nums sm:text-5xl">
-                  <span className="mr-2 text-base font-normal tracking-normal text-muted">desde</span>49,95&nbsp;€<span className="ml-1 text-base font-normal tracking-normal text-muted">/mes + IVA</span>
-                </p>
-                <ul className="mt-6 space-y-2 text-sm text-ink">
-                  {["20, 50 o 100 plazas de alumno", "Panel del profesor y grupos", "Informes por alumno y por grupo", "14 días de prueba gratis"].map((i) => (
-                    <li key={i} className="flex items-center gap-2"><Check className="h-4 w-4 text-ok" />{i}</li>
-                  ))}
-                </ul>
-                <div className="mt-auto flex flex-wrap gap-3 pt-8">
-                  <Link href="/academias"><Button size="md" variant="secondary">Ver planes para academias</Button></Link>
+              <div className="relative flex flex-col overflow-hidden rounded-[24px] bg-navy p-8 text-white lg:p-10">
+                <ContourRings tone="dark" seed={53} rings={12} accent={4} cx={100} cy={0} spread={90} className="pointer-events-none absolute inset-0 h-full w-full" />
+                <div className="relative flex flex-1 flex-col">
+                  <p className="text-sm text-white/60">Academia</p>
+                  <h3 className="mt-3 font-display text-2xl font-semibold tracking-[-0.02em]">Tengo una academia de idiomas.</h3>
+                  <p className="mt-6 font-display text-4xl font-semibold tracking-[-0.04em] tabular-nums sm:text-5xl">
+                    <span className="mr-2 text-base font-normal tracking-normal text-white/60">desde</span>49,95&nbsp;€<span className="ml-1 text-base font-normal tracking-normal text-white/60">/mes + IVA</span>
+                  </p>
+                  <ul className="mt-6 space-y-2 text-sm text-white/85">
+                    {["20, 50 o 100 plazas de alumno", "Panel del profesor y grupos", "Informes por alumno y por grupo", "14 días de prueba gratis"].map((i) => (
+                      <li key={i} className="flex items-center gap-2"><Check className="h-4 w-4 text-mint" />{i}</li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto flex flex-wrap gap-3 pt-8">
+                    <Link href="/academias"><Button size="md" variant="secondary">Ver planes para academias</Button></Link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -417,9 +445,9 @@ export default function HomePage() {
         </section>
 
         {/* ── 04 Preguntas ────────────────────────────────────── */}
-        <section className="pb-24 lg:pb-32">
+        <section className="bg-paper py-24 lg:py-32">
           <div className="max-w-site mx-auto px-6">
-            <div className="grid grid-cols-1 gap-10 border-t border-rule pt-10 lg:grid-cols-12">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <div className="lg:sticky lg:top-24">
                   <SectionLabel n="04">Preguntas frecuentes</SectionLabel>
@@ -436,7 +464,7 @@ export default function HomePage() {
                   <details key={i} className="group py-5 first:pt-0">
                     <summary className="flex cursor-pointer list-none items-start justify-between gap-6">
                       <h3 className="font-display text-lg font-semibold leading-snug text-ink">{f.q}</h3>
-                      <span className="mt-1 grid h-7 w-7 flex-shrink-0 place-items-center rounded-full border border-rule text-muted transition-transform group-open:rotate-45">+</span>
+                      <span className="mt-1 grid h-7 w-7 flex-shrink-0 place-items-center rounded-full border border-rule bg-white text-muted transition-transform group-open:rotate-45">+</span>
                     </summary>
                     <p className="mt-3 max-w-2xl leading-relaxed text-muted">{f.a}</p>
                   </details>
@@ -446,27 +474,33 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ── Cierre: división asimétrica en relieve marino ───── */}
-        <section className="relative overflow-hidden bg-navy text-white">
+        {/* ── Cierre: división asimétrica en menta ───────────── */}
+        <section className="relative overflow-hidden bg-mint text-navy">
           <div className="max-w-site mx-auto grid min-h-[460px] lg:grid-cols-12">
             <div className="relative z-10 flex flex-col justify-center px-6 py-20 lg:col-span-7 lg:pr-12">
-              <SectionLabel n="05" dark>Empieza hoy</SectionLabel>
+              <p className="text-sm text-navy/70">
+                <span className="font-display font-semibold text-navy">05</span>
+                <span className="mx-2 text-navy/30">/</span>
+                Empieza hoy
+              </p>
               <h2 className="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-[-0.03em] md:text-6xl">
                 Haz tu primer simulacro esta semana.
               </h2>
-              <p className="mt-5 max-w-lg text-lg text-white/70">
+              <p className="mt-5 max-w-lg text-lg text-navy/80">
                 7 días gratis, sin tarjeta y sin permanencia.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/empezar"><Button size="lg">Empezar gratis 7 días</Button></Link>
+                <Link href="/empezar">
+                  <Button size="lg" className="bg-navy text-white hover:bg-navy-700">Empezar gratis 7 días</Button>
+                </Link>
                 <Link href="/contacto?asunto=demo">
-                  <Button size="lg" variant="ghost" className="text-white hover:bg-white/10">Pedir demo para academia</Button>
+                  <Button size="lg" variant="secondary" className="border-transparent">Pedir demo para academia</Button>
                 </Link>
               </div>
             </div>
           </div>
           <div className="absolute inset-y-0 right-0 hidden w-[42%] lg:block">
-            <ContourRings tone="dark" seed={41} rings={16} accent={7} cx={55} cy={50} spread={80} className="h-full w-full" />
+            <ContourRings tone="mint" seed={41} rings={16} accent={7} cx={55} cy={50} spread={80} className="h-full w-full" />
           </div>
         </section>
 
