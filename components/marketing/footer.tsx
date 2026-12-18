@@ -41,6 +41,23 @@ export function MarketingFooter() {
               Acertlio: simulacros tipo Cambridge por ordenador, de A2 a C2,
               con corrección IA del Writing. Para alumnos y academias.
             </p>
+            <div className="mt-5 flex gap-2">
+              {[
+                { label: "Instagram", href: "https://www.instagram.com/acertlio" },
+                { label: "TikTok", href: "https://www.tiktok.com/@acertlio" },
+              ].map((s) => (
+                <a
+                  key={s.href}
+                  href={s.href}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  aria-label={`Acertlio en ${s.label}`}
+                  className="rounded-full border border-rule px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-navy/40 hover:text-navy"
+                >
+                  {s.label}
+                </a>
+              ))}
+            </div>
           </div>
           {cols.map((col) => (
             <div key={col.title}>
