@@ -59,7 +59,16 @@ function isPublicPath(pathname: string): boolean {
  *  2. Bloquea rutas privadas a usuarios no autenticados (redirect a /login)
  *  3. Redirige a un rol X que intente acceder a rutas de otro rol Y
  */
+// Dominios que sirven la misma web y deben mandar a acertlio.com (SEO: una sola versión).
+const REDIRECT_HOSTS = new Set(["acertlio.vercel.app", "www.acertlio.com"]);
+
 export async function middleware(request: NextRequest) {
+  const host = request.headers.get("host")?.toLowerCase() ?? "";
+  if (REDIRECT_HOSTS.has(host)) {
+    const url = new URL(request.nextUrl.pathname + request.nextUrl.search, "https://acertlio.com");
+    return NextResponse.redirect(url, 308);
+  }
+
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(
