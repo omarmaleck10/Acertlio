@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { AlertCircle, Loader2 } from "lucide-react";
@@ -27,7 +28,7 @@ export function LoginForm() {
           id="email"
           name="email"
           type="email"
-          placeholder="tu@academia.com"
+          placeholder="tu@email.com"
           autoComplete="email"
           required
           autoFocus
@@ -35,7 +36,12 @@ export function LoginForm() {
       </div>
 
       <div>
-        <Label htmlFor="password">Contraseña</Label>
+        <div className="flex items-baseline justify-between">
+          <Label htmlFor="password">Contraseña</Label>
+          <Link href="/recuperar" className="text-xs font-medium text-navy hover:underline">
+            ¿Olvidaste tu contraseña?
+          </Link>
+        </div>
         <Input
           id="password"
           name="password"

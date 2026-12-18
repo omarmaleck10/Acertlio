@@ -26,7 +26,7 @@ import { siteConfig, OG_IMAGES } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: { absolute: "Simulacros tipo Cambridge online con corrección IA del Writing | Acertlio" },
   description:
-    "Prepara tu B2 First, C1 Advanced o C2 Proficiency con simulacros de preparación Computer-Based y corrección IA del Writing en menos de un minuto con los criterios de Cambridge. Para alumnos y academias. Trial 7 días gratis.",
+    "Prepara tu examen Cambridge de A2 a C2 con simulacros tipo Cambridge por ordenador y corrección IA del Writing en menos de un minuto con los criterios de Cambridge. Para alumnos y academias. Trial 7 días gratis.",
   alternates: { canonical: "/" },
   keywords: [
     "simulacros cambridge online",
@@ -96,7 +96,7 @@ const softwareJsonLd = {
   offers: {
     "@type": "AggregateOffer",
     priceCurrency: "EUR",
-    lowPrice: "14.95",
+    lowPrice: "9.95",
     highPrice: "250.00",
     offerCount: "5",
   },
@@ -195,7 +195,7 @@ const features = [
 const faqs = [
   {
     q: "¿Qué niveles Cambridge cubre Acertlio?",
-    a: "A2 Key, B1 Preliminary, B2 First, C1 Advanced y C2 Proficiency. Todos los niveles principales del sistema Cambridge English con al menos 4 mocks completos (C2 con 2, ampliándose).",
+    a: "A2 Key, B1 Preliminary, B2 First, C1 Advanced y C2 Proficiency. Todos los niveles principales del sistema Cambridge English con 4 mocks completos por nivel de A2 a C1 y 2 en C2 (ampliándose).",
   },
   {
     q: "¿Los simulacros son iguales al examen oficial de Cambridge?",
@@ -207,7 +207,7 @@ const faqs = [
   },
   {
     q: "¿Puedo usarlo si soy un alumno individual sin academia?",
-    a: "Sí. El plan Individual son 14,95€/mes e incluye acceso a todos los mocks, correcciones IA ilimitadas del Writing y los 250 ejercicios de práctica interactivos. Trial 7 días gratis sin tarjeta (con 20 ejercicios de práctica incluidos).",
+    a: "Sí. El plan Individual son 9,95 €/mes + IVA (12,04 € con IVA) e incluye acceso a todos los mocks, correcciones IA ilimitadas del Writing y los 250 ejercicios de práctica interactivos. Trial 7 días gratis sin tarjeta (con 20 ejercicios de práctica incluidos).",
   },
   {
     q: "¿Y si tengo una academia?",
@@ -262,9 +262,9 @@ export default function HomePage() {
                 <span className="text-navy">corrección IA del Writing.</span>
               </h1>
               <p className="mt-6 text-lg text-muted max-w-prose leading-relaxed">
-                Prepara tu <strong className="text-ink">B2 First</strong>,{" "}
-                <strong className="text-ink">C1 Advanced</strong> o{" "}
-                <strong className="text-ink">C2 Proficiency</strong> con
+                Prepara tu examen Cambridge, del{" "}
+                <strong className="text-ink">A2 Key</strong> al{" "}
+                <strong className="text-ink">C2 Proficiency</strong>, con
                 simulacros en formato computer-based. La IA hace una primera
                 corrección de tus Writings en{" "}
                 <strong className="text-ink">menos de un minuto</strong> con
@@ -641,7 +641,7 @@ export default function HomePage() {
                     "Correcciones IA ilimitadas",
                     "250 ejercicios de práctica interactivos",
                     "Historial de progreso",
-                    "14,95€/mes",
+                    "9,95€/mes",
                   ].map((i) => (
                     <li key={i} className="flex items-center gap-2">
                       <Check className="h-4 w-4 text-ok" />
@@ -699,7 +699,7 @@ export default function HomePage() {
                   Precios transparentes
                 </p>
                 <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                  Desde <span className="text-navy">14,95€/mes</span> para ti.
+                  Desde <span className="text-navy">9,95€/mes</span> para ti.
                 </h2>
                 <p className="mt-5 text-muted leading-relaxed">
                   Individual, o planes para academias por plaza (Starter, Pro,
@@ -712,7 +712,7 @@ export default function HomePage() {
               </div>
               <div className="lg:col-span-7 grid sm:grid-cols-2 gap-3">
                 {[
-                  { name: "Individual", price: "14,95", tag: "Para ti" },
+                  { name: "Individual", price: "9,95", tag: "Para ti" },
                   { name: "Starter", price: "49,95", tag: "20 plazas" },
                   {
                     name: "Pro",

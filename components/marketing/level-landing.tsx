@@ -24,7 +24,7 @@ export function LevelLandingPage({ config }: Props) {
   return (
     <>
       <MarketingHeader />
-      <main>
+      <main className="pb-20 md:pb-0">
         {/* HERO */}
         <section className="mx-auto max-w-6xl px-6 py-16 md:py-24">
           <div className="max-w-3xl">
@@ -39,19 +39,20 @@ export function LevelLandingPage({ config }: Props) {
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <Link
-                href="/precios"
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded bg-navy text-white font-medium hover:bg-navy-600"
+                href={`/individual/empezar?nivel=${config.level}`}
+                className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-mint text-navy font-display font-semibold hover:bg-mint-600"
               >
-                Ver planes
+                Empezar prueba gratis
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/empezar"
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded border-2 border-navy text-navy font-medium hover:bg-navy-50"
+                href="/precios?tab=alumnos"
+                className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full border border-rule bg-white text-navy font-display font-semibold hover:border-navy/40"
               >
-                Empezar prueba gratis
+                Ver precios
               </Link>
             </div>
+            <p className="mt-3 text-sm text-muted">7 días gratis, sin tarjeta. Después, 9,95 €/mes + IVA.</p>
           </div>
         </section>
 
@@ -195,18 +196,17 @@ export function LevelLandingPage({ config }: Props) {
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
-                href="/precios"
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded bg-saffron text-navy font-medium hover:bg-saffron/90"
-              >
-                Ver planes
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/empezar"
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded border-2 border-white/40 text-white font-medium hover:bg-white/10"
+                href={`/individual/empezar?nivel=${config.level}`}
+                className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-mint text-navy font-display font-semibold hover:bg-mint-600"
               >
                 <Zap className="h-4 w-4" />
                 Empezar prueba gratis
+              </Link>
+              <Link
+                href="/precios?tab=alumnos"
+                className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full border border-white/40 text-white font-display font-semibold hover:bg-white/10"
+              >
+                Ver precios
               </Link>
             </div>
           </div>
@@ -219,6 +219,17 @@ export function LevelLandingPage({ config }: Props) {
         </p>
       </main>
       <MarketingFooter />
+
+      {/* CTA fijo en móvil (tráfico desde redes) */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-rule bg-white/95 px-4 py-3 backdrop-blur md:hidden">
+        <Link
+          href={`/individual/empezar?nivel=${config.level}`}
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-mint font-display font-semibold text-navy"
+        >
+          Probar {config.levelShort} gratis 7 días
+          <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
     </>
   );
 }

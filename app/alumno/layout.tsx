@@ -31,7 +31,7 @@ export default async function AlumnoLayout({ children }: { children: React.React
     ? [
         ...baseItems,
         {
-          label: "Facturación",
+          label: "Mi plan",
           href: "/alumno/facturacion",
           icon: <CreditCard />,
         },

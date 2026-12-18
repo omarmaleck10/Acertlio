@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/login" },
 };
 
-export default async function LoginPage() {
+export default async function LoginPage(props: { searchParams: Promise<{ reset?: string }> }) {
+  const { reset } = await props.searchParams;
   // Si ya hay sesión, redirigimos directamente al dashboard.
   const user = await getCurrentUser();
   if (user) {
@@ -36,6 +37,11 @@ export default async function LoginPage() {
               Accede al panel de tu academia, profesor o alumno.
             </p>
 
+            {reset === "1" && (
+              <p className="mb-4 rounded-lg border border-ok/30 bg-mint-soft px-4 py-3 text-sm text-ink">
+                Contraseña cambiada. Ya puedes entrar con la nueva.
+              </p>
+            )}
             <LoginForm />
 
             <div className="mt-8 pt-6 border-t border-rule space-y-3 text-center">

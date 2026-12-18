@@ -246,7 +246,7 @@ export default function AcademiasPage() {
                 enseñar.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/contacto">
+                <Link href="/contacto?asunto=demo">
                   <Button size="lg">Solicitar demo gratuita</Button>
                 </Link>
                 <Link href="/precios">
@@ -574,7 +574,7 @@ export default function AcademiasPage() {
               </p>
             </div>
             <div className="md:col-span-4 md:text-right">
-              <Link href="/contacto">
+              <Link href="/contacto?asunto=demo">
                 <Button
                   variant="secondary"
                   size="lg"

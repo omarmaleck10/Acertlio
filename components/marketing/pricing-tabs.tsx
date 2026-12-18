@@ -7,6 +7,7 @@ import {
   yearlyDiscount as computeYearlyDiscount,
   monthlyEquivalent as computeMonthlyEquivalent,
   formatPrice,
+  withVAT,
 } from "@/lib/stripe/plans";
 
 interface Plan {
@@ -179,20 +180,33 @@ export function PricingTabs({
             </p>
 
             <div className="mt-6 flex items-baseline gap-2">
-              <span className="text-5xl font-bold text-ink font-display tabular-nums">
+              <span className="whitespace-nowrap text-5xl font-bold text-ink font-display tabular-nums">
                 {formatPrice(
                   interval === "monthly"
                     ? individualPlan.monthly.price
                     : monthlyEquivalent(individualPlan.yearly.price),
                 )}
-                <span className="text-lg text-muted"> €</span>
+                <span className="text-lg text-muted">{"\u00a0"}€</span>
               </span>
               <span className="text-sm text-muted">
                 /mes {interval === "yearly" && "facturado anualmente"}
               </span>
             </div>
             <p className="text-xs text-muted mt-1">
-              IVA no incluido · sin permanencia · cancela cuando quieras
+              + IVA ·{" "}
+              <strong className="font-semibold text-ink">
+                {formatPrice(
+                  withVAT(
+                    interval === "monthly"
+                      ? individualPlan.monthly.price
+                      : monthlyEquivalent(individualPlan.yearly.price),
+                  ),
+                )}
+                {"\u00a0"}€/mes con IVA incluido
+              </strong>
+            </p>
+            <p className="text-xs text-muted mt-0.5">
+              Sin permanencia · cancela cuando quieras
             </p>
 
             <ul className="mt-6 space-y-2.5">
@@ -265,9 +279,9 @@ function PlanCard({
 
       <div className="mt-5">
         <div className="flex items-baseline gap-1">
-          <span className="text-4xl font-bold text-ink font-display tabular-nums">
+          <span className="whitespace-nowrap text-4xl font-bold text-ink font-display tabular-nums">
             {formatPrice(shownPrice)}
-            <span className="text-base text-muted"> €</span>
+            <span className="text-base text-muted">{"\u00a0"}€</span>
           </span>
           <span className="text-sm text-muted ml-1">/mes</span>
         </div>

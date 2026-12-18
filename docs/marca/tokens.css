@@ -1,0 +1,20 @@
+/* Acertlio — tokens de marca, 18 de diciembre de 2026.
+   Menta #1EC77A: acento gráfico o fondo con texto marino, nunca texto
+   sobre blanco (2,2:1). Para texto de acierto, --color-success-text. */
+:root {
+  --color-navy: #071F44;
+  --color-mint: #1EC77A;
+  --color-bg: #FFFFFF;
+  --color-bg-soft: #F6F8FB;
+  --color-text: #071F44;
+  --color-text-secondary: #334155;
+  --color-success: #1EC77A;
+  --color-success-text: #0B7A45;
+  --color-error: #E5484D;
+  --color-error-text: #B42318;
+  --color-warning: #F5A524;
+  --color-warning-text: #B54708;
+
+  --font-display: 'Poppins', sans-serif; /* logo, titulares, botones, cifras */
+  --font-body: 'Inter', sans-serif;      /* texto, examen, paneles */
+}

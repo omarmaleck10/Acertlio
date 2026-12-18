@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Examen Cambridge por ordenador: guía y simulacros",
     description:
-      "Diferencias con papel, ventajas y simulacros con el mismo formato. B1 a C2.",
+      "Diferencias con papel, ventajas y simulacros con el mismo formato. A2 a C2.",
   },
 };
 
@@ -314,7 +314,7 @@ export default function ComputerBasedPage() {
                   </span>
                   <span className="flex items-center gap-2">
                     <Check className="h-4 w-4 text-ok" />
-                    B1, B2, C1 y C2
+                    De A2 a C2
                   </span>
                   <span className="flex items-center gap-2">
                     <Check className="h-4 w-4 text-ok" />

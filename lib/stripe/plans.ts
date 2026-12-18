@@ -105,11 +105,11 @@ export const INDIVIDUAL_PLAN = {
   name: "Alumno individual",
   description: "Prepárate por tu cuenta al ritmo que quieras, sin permanencia.",
   monthly: {
-    price: 14.95,
+    price: 9.95,
     priceId: process.env.STRIPE_PRICE_INDIVIDUAL_MONTHLY ?? "",
   },
   yearly: {
-    price: 149.5, // 10 meses
+    price: 99.5, // 10 meses
     priceId: process.env.STRIPE_PRICE_INDIVIDUAL_YEARLY ?? "",
   },
   features: [
@@ -176,7 +176,7 @@ export function findPlanByPriceId(priceId: string): {
   return null;
 }
 
-/** Formato de precio en español: 49,95 · 14,95 · 250 */
+/** Formato de precio en español: 49,95 · 9,95 · 250 */
 export function formatPrice(value: number): string {
   return value.toLocaleString("es-ES", {
     minimumFractionDigits: Number.isInteger(value) ? 0 : 2,

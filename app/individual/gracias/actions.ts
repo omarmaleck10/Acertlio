@@ -244,15 +244,15 @@ function buildWelcomeHtml(params: {
 <!DOCTYPE html>
 <html lang="es">
 <head><meta charset="UTF-8"><title>Bienvenido a Acertlio</title></head>
-<body style="margin:0;padding:0;background:#F6F9FC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6F9FC;padding:40px 20px;">
+<body style="margin:0;padding:0;background:#F6F8FB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6F8FB;padding:40px 20px;">
     <tr><td align="center">
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:8px;border:1px solid #E3EAF2;">
         <tr><td style="padding:32px 32px 24px 32px;border-bottom:1px solid #E3EAF2;">
           ${EMAIL_LOGO_HTML}
         </td></tr>
         <tr><td style="padding:32px;">
-          <p style="margin:0 0 8px 0;font-size:12px;color:#0B7F4C;text-transform:uppercase;letter-spacing:0.08em;font-weight:600;">
+          <p style="margin:0 0 8px 0;font-size:12px;color:#0B7A45;text-transform:uppercase;letter-spacing:0.08em;font-weight:600;">
             Tu cuenta está lista
           </p>
           <h1 style="margin:0 0 20px 0;font-size:24px;color:#071F44;font-weight:600;line-height:1.3;">
@@ -262,8 +262,8 @@ function buildWelcomeHtml(params: {
             Ya puedes acceder a los simulacros del nivel <strong>${params.level}</strong> con las credenciales que elegiste durante el registro.
           </p>
 
-          <div style="background:#F6F9FC;border:1px solid #E3EAF2;border-radius:6px;padding:16px;margin:20px 0;">
-            <p style="margin:0;font-size:13px;color:#5B6B82;">
+          <div style="background:#F6F8FB;border:1px solid #E3EAF2;border-radius:6px;padding:16px;margin:20px 0;">
+            <p style="margin:0;font-size:13px;color:#334155;">
               <strong style="color:#071F44;">Email:</strong> ${params.email}<br>
               <strong style="color:#071F44;">Contraseña:</strong> la que tú elegiste
             </p>
@@ -277,7 +277,7 @@ function buildWelcomeHtml(params: {
             </td></tr>
           </table>
 
-          <p style="margin:0;font-size:13px;color:#5B6B82;line-height:1.6;">
+          <p style="margin:0;font-size:13px;color:#334155;line-height:1.6;">
             Si olvidas tu contraseña, podrás recuperarla desde la pantalla de login.
           </p>
           <hr style="border:none;border-top:1px solid #E3EAF2;margin:24px 0;">
@@ -291,7 +291,7 @@ function buildWelcomeHtml(params: {
             <li>Cancela cuando quieras desde tu panel</li>
           </ul>
         </td></tr>
-        <tr><td style="padding:20px 32px;border-top:1px solid #E3EAF2;background:#F6F9FC;border-radius:0 0 8px 8px;">
+        <tr><td style="padding:20px 32px;border-top:1px solid #E3EAF2;background:#F6F8FB;border-radius:0 0 8px 8px;">
           <p style="margin:0;font-size:11px;color:#9CA3AF;text-align:center;">
             Este email es una notificación automática de Acertlio.
           </p>

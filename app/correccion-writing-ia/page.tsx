@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     title:
       "Corrección de Writing Cambridge con IA — los 4 criterios | Acertlio",
     description:
-      "Corrige tus Writings B2/C1/C2 con IA en 30 segundos. Puntuación rúbrica Cambridge + feedback en español.",
+      "Corrige tus Writings de A2 a C2 con IA en 30 segundos. Puntuación rúbrica Cambridge + feedback en español.",
     url: "/correccion-writing-ia",
     type: "website",
   },
@@ -160,7 +160,7 @@ const comparison = [
   },
   {
     feature: "Precio",
-    acertlio: "14,95€/mes",
+    acertlio: "9,95€/mes",
     writeimprove: "Gratis",
     chatgpt: "20€/mes",
     proffesor: "40–60€/hora",
@@ -211,7 +211,7 @@ In conclusion, reducing car use is a good idea, but is not the only solution. We
 const faqs = [
   {
     q: "¿La IA de Acertlio es igual que ChatGPT?",
-    a: "No. ChatGPT es un modelo genérico: puedes pedirle que corrija un writing pero necesitas saber exactamente cómo pedirlo (prompt) y aún así el feedback será genérico. Acertlio usa la misma tecnología (Claude Sonnet, más avanzada que GPT-4) pero con un prompt especializado que aplica estrictamente los 4 criterios de evaluación de Cambridge y devuelve puntuación por criterio.",
+    a: "No. ChatGPT es un modelo genérico: puedes pedirle que corrija un writing pero necesitas saber exactamente cómo pedirlo (prompt) y aún así el feedback será genérico. Acertlio usa un modelo de IA de última generación (Claude, de Anthropic) con un prompt especializado que aplica estrictamente los 4 criterios de evaluación de Cambridge y devuelve puntuación por criterio.",
   },
   {
     q: "¿Y qué diferencia hay con Cambridge Write & Improve?",
@@ -223,7 +223,7 @@ const faqs = [
   },
   {
     q: "¿Qué niveles Cambridge cubre?",
-    a: "B1 Preliminary, B2 First, C1 Advanced y C2 Proficiency. Muy pronto añadimos A2 Key. Cada nivel usa una rúbrica ligeramente diferente (por ejemplo, C2 evalúa summary + comparison en Part 1) y la IA la aplica correctamente según el nivel que le indiques.",
+    a: "A2 Key, B1 Preliminary, B2 First, C1 Advanced y C2 Proficiency. Cada nivel usa una rúbrica ligeramente diferente (por ejemplo, C2 evalúa summary + comparison en Part 1) y la IA la aplica correctamente según el nivel que le indiques.",
   },
   {
     q: "¿Puedo usarlo con mis alumnos si soy profesor?",
@@ -258,7 +258,7 @@ const jsonLd = {
       offers: {
         "@type": "Offer",
         priceCurrency: "EUR",
-        price: "14.95",
+        price: "9.95",
         availability: "https://schema.org/InStock",
       },
     },
@@ -342,7 +342,7 @@ export default function CorreccionWritingIAPage() {
                   </Link>
                   <Link href="/precios">
                     <Button variant="secondary" size="lg">
-                      Ver precios desde 14,95€/mes
+                      Ver precios desde 9,95€/mes
                     </Button>
                   </Link>
                 </div>
@@ -748,7 +748,7 @@ export default function CorreccionWritingIAPage() {
                 {
                   icon: Target,
                   t: "Alumnos que preparan Cambridge",
-                  b: "Escribe → corrige → aprende → repite. En un mes puedes hacer 30 writings corregidos por 14,95€. Con un profesor te costaría 1.200€.",
+                  b: "Escribe → corrige → aprende → repite. En un mes puedes hacer 30 writings corregidos por 9,95€. Con un profesor te costaría 1.200€.",
                 },
                 {
                   icon: Users,

@@ -44,7 +44,7 @@ export async function sendWritingCorrectionEmail(
 
   const scorePercent = Math.round((totalScore / maxScore) * 100);
   const scoreColor =
-    scorePercent >= 60 ? "#0B7F4C" : scorePercent >= 40 ? "#F5A623" : "#C93C3C";
+    scorePercent >= 60 ? "#0B7A45" : scorePercent >= 40 ? "#F5A524" : "#B42318";
 
   const subject = teacherName
     ? `${teacherName} ha corregido tu Writing`
@@ -57,8 +57,8 @@ export async function sendWritingCorrectionEmail(
 <meta charset="UTF-8">
 <title>${subject}</title>
 </head>
-<body style="margin:0;padding:0;background:#F6F9FC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6F9FC;padding:40px 20px;">
+<body style="margin:0;padding:0;background:#F6F8FB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6F8FB;padding:40px 20px;">
     <tr>
       <td align="center">
         <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:8px;border:1px solid #E3EAF2;">
@@ -67,7 +67,7 @@ export async function sendWritingCorrectionEmail(
           <tr>
             <td style="padding:32px 32px 24px 32px;border-bottom:1px solid #E3EAF2;">
               ${EMAIL_LOGO_HTML}
-              <p style="margin:4px 0 0 0;font-size:12px;color:#5B6B82;text-transform:uppercase;letter-spacing:0.08em;">
+              <p style="margin:4px 0 0 0;font-size:12px;color:#334155;text-transform:uppercase;letter-spacing:0.08em;">
                 ${academyName}
               </p>
             </td>
@@ -76,7 +76,7 @@ export async function sendWritingCorrectionEmail(
           <!-- Body -->
           <tr>
             <td style="padding:32px;">
-              <p style="margin:0 0 8px 0;font-size:12px;color:#0B7F4C;text-transform:uppercase;letter-spacing:0.08em;font-weight:600;">
+              <p style="margin:0 0 8px 0;font-size:12px;color:#0B7A45;text-transform:uppercase;letter-spacing:0.08em;font-weight:600;">
                 Corrección disponible
               </p>
               <h1 style="margin:0 0 20px 0;font-size:24px;color:#071F44;font-weight:600;line-height:1.3;">
@@ -97,7 +97,7 @@ export async function sendWritingCorrectionEmail(
               </p>
 
               <!-- Card con nota -->
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6F9FC;border:1px solid #E3EAF2;border-radius:6px;margin:24px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6F8FB;border:1px solid #E3EAF2;border-radius:6px;margin:24px 0;">
                 <tr>
                   <td style="padding:20px;">
                     <p style="margin:0 0 4px 0;font-size:11px;color:#071F44;text-transform:uppercase;letter-spacing:0.08em;font-weight:600;">
@@ -108,11 +108,11 @@ export async function sendWritingCorrectionEmail(
                     </p>
 
                     <div style="border-top:1px solid #E3EAF2;padding-top:16px;">
-                      <p style="margin:0 0 4px 0;font-size:11px;color:#5B6B82;text-transform:uppercase;letter-spacing:0.08em;">
+                      <p style="margin:0 0 4px 0;font-size:11px;color:#334155;text-transform:uppercase;letter-spacing:0.08em;">
                         Tu nota
                       </p>
                       <p style="margin:0;font-size:32px;font-weight:700;color:${scoreColor};line-height:1;">
-                        ${totalScore}<span style="font-size:18px;color:#5B6B82;font-weight:400;"> / ${maxScore}</span>
+                        ${totalScore}<span style="font-size:18px;color:#334155;font-weight:400;"> / ${maxScore}</span>
                       </p>
                     </div>
                   </td>
@@ -130,7 +130,7 @@ export async function sendWritingCorrectionEmail(
                 </tr>
               </table>
 
-              <p style="margin:24px 0 0 0;font-size:13px;color:#5B6B82;line-height:1.6;">
+              <p style="margin:24px 0 0 0;font-size:13px;color:#334155;line-height:1.6;">
                 Verás el desglose por rúbricas Cambridge (contenido, comunicación,
                 organización y lenguaje) más el comentario del profesor.
               </p>
@@ -139,7 +139,7 @@ export async function sendWritingCorrectionEmail(
 
           <!-- Footer -->
           <tr>
-            <td style="padding:20px 32px;border-top:1px solid #E3EAF2;background:#F6F9FC;border-radius:0 0 8px 8px;">
+            <td style="padding:20px 32px;border-top:1px solid #E3EAF2;background:#F6F8FB;border-radius:0 0 8px 8px;">
               <p style="margin:0;font-size:11px;color:#9CA3AF;text-align:center;">
                 Este email es una notificación automática de Acertlio. No respondas a esta dirección.
               </p>

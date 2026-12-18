@@ -56,7 +56,7 @@
    ============================================================ */
 .text-saffron,
 .text-ok {
-  color: #0B7F4C;
+  color: #0B7A45;
 }
 .bg-navy .text-saffron,
 .bg-navy .text-ok,
@@ -67,11 +67,11 @@
   color: #1EC77A;
 }
 .text-bad {
-  color: #C93C3C;
+  color: #B42318;
 }
 /* Ámbar: solo avisos y «a mejorar» */
 .text-warn {
-  color: #9A5F00;
+  color: #B54708;
 }
 
 /* Numerales tabulares por defecto en datos */

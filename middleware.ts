@@ -28,6 +28,7 @@ const PUBLIC_PATHS = [
   "/legal/cookies",
   "/legal/terminos",
   "/login",
+  "/recuperar",
   // ─── Blog y sus posts ───
   "/blog",
   // ─── Landings SEO ───

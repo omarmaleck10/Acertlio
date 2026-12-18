@@ -12,7 +12,7 @@ import {
 import { PricingTabs } from "@/components/marketing/pricing-tabs";
 
 export const metadata: Metadata = {
-  title: "Precios — desde 14,95 €/mes",
+  title: "Precios — desde 9,95 €/mes",
   description:
     "Planes para academias de inglés (Starter, Pro, Business, Enterprise) y para alumnos que se preparan por su cuenta. Prueba gratis: 7 días para alumnos y 14 para academias, sin permanencia.",
   alternates: { canonical: "/precios" },
@@ -27,11 +27,23 @@ export const metadata: Metadata = {
 
 export default async function PreciosPage(
   props: {
-    searchParams: Promise<{ cancelled?: string; tab?: string }>;
+    searchParams: Promise<{ cancelled?: string; tab?: string; utm_source?: string; utm_medium?: string }>;
   }
 ) {
   const searchParams = await props.searchParams;
-  const startTab = searchParams.tab === "individual" ? "individual" : "academies";
+  // Las visitas desde redes (link de bio, anuncios) suelen ser alumnos:
+  // abrimos la pestaña de alumnos salvo que se pida otra explícitamente.
+  const SOCIAL = /instagram|tiktok|ig|facebook|fb|youtube|social|bio/i;
+  const fromSocial =
+    SOCIAL.test(searchParams.utm_source ?? "") || SOCIAL.test(searchParams.utm_medium ?? "");
+  const startTab =
+    searchParams.tab === "individual" || searchParams.tab === "alumnos"
+      ? "individual"
+      : searchParams.tab === "academias"
+        ? "academies"
+        : fromSocial
+          ? "individual"
+          : "academies";
   const wasCancelled = searchParams.cancelled === "1";
 
   return (
@@ -80,7 +92,7 @@ export default async function PreciosPage(
           offers: {
             "@type": "AggregateOffer",
             priceCurrency: "EUR",
-            lowPrice: 14.95,
+            lowPrice: 9.95,
             highPrice: 149.95,
             offerCount: 5,
           },

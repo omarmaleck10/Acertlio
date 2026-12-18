@@ -80,7 +80,7 @@ export async function GET(request: Request) {
       <p style="margin: 0 0 12px 0;">
         Si estás leyendo este email, todo funciona: Brevo, SPF, DKIM y la API key.
       </p>
-      <p style="margin: 0; font-size: 13px; color: #5B6B82;">
+      <p style="margin: 0; font-size: 13px; color: #334155;">
         Fecha: ${new Date().toLocaleString("es-ES")}
       </p>
     `,

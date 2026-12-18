@@ -23,8 +23,8 @@ interface LayoutParams {
 const NAVY = "#071F44";
 const MINT = "#1EC77A";
 const INK = "#071F44";
-const MUTED = "#5B6B82";
-const PAPER = "#F6F9FC";
+const MUTED = "#334155";
+const PAPER = "#F6F8FB";
 const RULE = "#E3EAF2";
 
 export function emailLayout({

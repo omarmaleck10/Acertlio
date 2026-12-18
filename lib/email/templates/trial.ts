@@ -125,7 +125,7 @@ export function trialEndedEmail(params: { fullName: string; mocksUsed: number })
     }</p>
 
     <p ${P}>Para seguir haciendo simulacros y correcciones de Writing, activa tu
-    plan desde el panel: 14,95 € al mes, sin permanencia.</p>
+    plan desde el panel: 9,95 € al mes, sin permanencia.</p>
 
     <p ${P}>Si el examen ya pasó o has decidido prepararlo de otra forma,
     mucha suerte. No te enviaremos más avisos sobre la prueba.</p>

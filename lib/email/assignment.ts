@@ -57,8 +57,8 @@ export async function sendAssignmentEmail(params: SendAssignmentEmailParams) {
 <meta charset="UTF-8">
 <title>${subject}</title>
 </head>
-<body style="margin:0;padding:0;background:#F6F9FC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6F9FC;padding:40px 20px;">
+<body style="margin:0;padding:0;background:#F6F8FB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6F8FB;padding:40px 20px;">
     <tr>
       <td align="center">
         <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:8px;border:1px solid #E3EAF2;">
@@ -67,7 +67,7 @@ export async function sendAssignmentEmail(params: SendAssignmentEmailParams) {
           <tr>
             <td style="padding:32px 32px 24px 32px;border-bottom:1px solid #E3EAF2;">
               ${EMAIL_LOGO_HTML}
-              <p style="margin:4px 0 0 0;font-size:12px;color:#5B6B82;text-transform:uppercase;letter-spacing:0.08em;">
+              <p style="margin:4px 0 0 0;font-size:12px;color:#334155;text-transform:uppercase;letter-spacing:0.08em;">
                 ${academyName}
               </p>
             </td>
@@ -76,7 +76,7 @@ export async function sendAssignmentEmail(params: SendAssignmentEmailParams) {
           <!-- Body -->
           <tr>
             <td style="padding:32px;">
-              <p style="margin:0 0 8px 0;font-size:12px;color:#0B7F4C;text-transform:uppercase;letter-spacing:0.08em;font-weight:600;">
+              <p style="margin:0 0 8px 0;font-size:12px;color:#0B7A45;text-transform:uppercase;letter-spacing:0.08em;font-weight:600;">
                 Nuevo simulacro asignado
               </p>
               <h1 style="margin:0 0 20px 0;font-size:24px;color:#071F44;font-weight:600;line-height:1.3;">
@@ -92,7 +92,7 @@ export async function sendAssignmentEmail(params: SendAssignmentEmailParams) {
               </p>
 
               <!-- Card del examen -->
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6F9FC;border:1px solid #E3EAF2;border-radius:6px;margin:24px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6F8FB;border:1px solid #E3EAF2;border-radius:6px;margin:24px 0;">
                 <tr>
                   <td style="padding:20px;">
                     <p style="margin:0 0 4px 0;font-size:11px;color:#071F44;text-transform:uppercase;letter-spacing:0.08em;font-weight:600;">
@@ -106,7 +106,7 @@ export async function sendAssignmentEmail(params: SendAssignmentEmailParams) {
                         ? `<p style="margin:0;padding:8px 12px;background:#E6F8EF;border-radius:4px;font-size:13px;color:#071F44;">
                              <strong>Fecha límite:</strong> ${dueDateFmt}
                            </p>`
-                        : `<p style="margin:0;font-size:13px;color:#5B6B82;">
+                        : `<p style="margin:0;font-size:13px;color:#334155;">
                              Sin fecha límite — puedes hacerlo cuando quieras.
                            </p>`
                     }
@@ -125,7 +125,7 @@ export async function sendAssignmentEmail(params: SendAssignmentEmailParams) {
                 </tr>
               </table>
 
-              <p style="margin:24px 0 0 0;font-size:13px;color:#5B6B82;line-height:1.6;">
+              <p style="margin:24px 0 0 0;font-size:13px;color:#334155;line-height:1.6;">
                 Puedes empezar el simulacro cuando quieras${dueDateFmt ? " antes de la fecha límite" : ""}.
                 Recuerda que puedes pausarlo y continuarlo más tarde.
               </p>
@@ -134,7 +134,7 @@ export async function sendAssignmentEmail(params: SendAssignmentEmailParams) {
 
           <!-- Footer -->
           <tr>
-            <td style="padding:20px 32px;border-top:1px solid #E3EAF2;background:#F6F9FC;border-radius:0 0 8px 8px;">
+            <td style="padding:20px 32px;border-top:1px solid #E3EAF2;background:#F6F8FB;border-radius:0 0 8px 8px;">
               <p style="margin:0;font-size:11px;color:#9CA3AF;text-align:center;">
                 Este email es una notificación automática de Acertlio. No respondas a esta dirección.
               </p>

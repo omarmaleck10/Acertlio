@@ -5,6 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { INDIVIDUAL_PLAN } from "@/lib/stripe/plans";
 import { BillingPortalButton } from "@/components/academia/billing-portal-button";
 import ActivateButton from "@/components/billing/ActivateButton";
+import { LevelSelector } from "@/components/billing/level-selector";
 
 export const dynamic = "force-dynamic";
 
@@ -84,8 +85,8 @@ export default async function AlumnoFacturacionPage(
 
   return (
     <div className="px-8 py-8 max-w-3xl">
-      <p className="text-xs font-medium uppercase tracking-wider text-muted">Facturación</p>
-      <h1 className="mt-1 text-3xl font-semibold tracking-tight text-ink">Plan y pagos</h1>
+      <p className="text-xs font-medium uppercase tracking-wider text-muted">Mi plan</p>
+      <h1 className="mt-1 text-3xl font-semibold tracking-tight text-ink">Plan, nivel y pagos</h1>
       <p className="mt-2 text-sm text-muted">
         Gestiona tu suscripción individual de Acertlio.
       </p>
@@ -156,6 +157,17 @@ export default async function AlumnoFacturacionPage(
           </p>
         </div>
       </section>
+
+      <section className="mt-6 rounded-lg border border-rule bg-white p-6">
+        <p className="text-xs font-medium uppercase tracking-wider text-muted">Tu nivel</p>
+        <h2 className="mt-1 text-xl font-semibold text-ink">¿Qué examen preparas?</h2>
+        <p className="mt-1 text-sm text-muted">
+          Ves los simulacros y ejercicios de este nivel. Puedes cambiarlo cuando quieras: el precio es
+          el mismo para todos los niveles y no pierdes tu historial.
+        </p>
+        <LevelSelector current={(user.profile as unknown as { current_level?: string | null }).current_level ?? null} />
+      </section>
+
 
       {!hasCard && (
         <p className="mt-6 flex items-center gap-2 text-xs text-muted">

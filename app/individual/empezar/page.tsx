@@ -9,11 +9,12 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Eye, EyeOff } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { Logo } from "@/components/shared/logo";
 
 type Level = "A2" | "B1" | "B2" | "C1" | "C2";
 type Interval = "monthly" | "yearly";
@@ -54,6 +55,19 @@ export default function EmpezarIndividualPage() {
 
   const set = <K extends keyof typeof form>(k: K, v: (typeof form)[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
+
+  // Nivel preseleccionado desde las landings (?nivel=B2) y origen por UTM.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const nivel = (q.get("nivel") ?? q.get("level") ?? "").toUpperCase();
+    const utm = (q.get("utm_source") ?? "").toLowerCase();
+    const source = SOURCES.find((s) => s.value === utm)?.value ?? "";
+    setForm((f) => ({
+      ...f,
+      level: LEVELS.some((l) => l.value === nivel) ? (nivel as Level) : f.level,
+      source: f.source || source,
+    }));
+  }, []);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -123,7 +137,7 @@ export default function EmpezarIndividualPage() {
     <main className="min-h-screen bg-paper">
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
         <div className="mb-6 flex items-center justify-between text-sm">
-          <Link href="/" className="text-navy font-bold">Acertlio</Link>
+          <Link href="/" aria-label="Inicio"><Logo className="h-6" /></Link>
           <Link href="/precios" className="text-muted hover:text-navy">
             ← Ver todos los planes
           </Link>
@@ -218,7 +232,7 @@ export default function EmpezarIndividualPage() {
 
               <Field
                 label="5. ¿Qué nivel quieres preparar?"
-                hint="Solo verás simulacros de este nivel. Podrás cambiarlo más adelante."
+                hint="Solo verás simulacros de este nivel. Puedes cambiarlo cuando quieras desde tu panel, en Mi plan."
               >
                 <select
                   required
@@ -250,23 +264,6 @@ export default function EmpezarIndividualPage() {
                 </select>
               </Field>
 
-              <Field label="7. ¿Mensualmente o anualmente? (verás el precio después del trial)">
-                <div className="grid grid-cols-2 gap-3">
-                  <IntervalBtn
-                    selected={form.billing_interval === "monthly"}
-                    onClick={() => set("billing_interval", "monthly")}
-                    title="Mensual"
-                    subtitle="14,95 € /mes"
-                  />
-                  <IntervalBtn
-                    selected={form.billing_interval === "yearly"}
-                    onClick={() => set("billing_interval", "yearly")}
-                    title="Anual"
-                    subtitle="149,50 € · 2 meses gratis"
-                    badge="−2 MESES"
-                  />
-                </div>
-              </Field>
 
               <label className="flex items-start gap-3 text-sm text-ink">
                 <input
@@ -291,7 +288,7 @@ export default function EmpezarIndividualPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-lg bg-navy px-6 py-4 text-base font-bold text-white hover:bg-navy/90 disabled:opacity-60"
+                className="w-full rounded-full bg-mint px-6 py-4 font-display text-base font-semibold text-navy hover:bg-mint-600 disabled:opacity-60"
               >
                 {loading ? "Creando tu cuenta…" : "Crear mi cuenta gratis →"}
               </button>
@@ -314,8 +311,8 @@ export default function EmpezarIndividualPage() {
             <ul className="space-y-2 text-sm text-ink">
               <li>✓ Simulacros ilimitados del nivel elegido</li>
               <li>✓ Interfaz Computer-Based con el mismo formato que el examen</li>
-              <li>✓ Autocorrección instantánea de Reading</li>
-              <li>✓ Primera corrección IA del Writing (menos de 1 minuto)</li>
+              <li>✓ Reading y Use of English corregidos al instante</li>
+              <li>✓ Corrección IA del Writing incluida, con nota en menos de 1 minuto</li>
               <li>✓ 250 ejercicios de práctica interactivos por partes del examen</li>
               <li>✓ Cancela cuando quieras, sin permanencia</li>
             </ul>
@@ -354,41 +351,5 @@ function Field({
       {children}
       {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
     </div>
-  );
-}
-
-function IntervalBtn({
-  selected,
-  onClick,
-  title,
-  subtitle,
-  badge,
-}: {
-  selected: boolean;
-  onClick: () => void;
-  title: string;
-  subtitle: string;
-  badge?: string;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`relative rounded-lg border-2 px-4 py-3 text-left transition ${
-        selected
-          ? "border-navy bg-navy/5"
-          : "border-slate-200 hover:border-slate-300"
-      }`}
-    >
-      {badge && (
-        <span className="absolute right-2 top-2 rounded bg-saffron px-2 py-0.5 text-[10px] font-bold text-navy">
-          {badge}
-        </span>
-      )}
-      <div className="text-xs font-bold uppercase tracking-wider text-muted">
-        {title}
-      </div>
-      <div className="mt-1 text-lg font-bold text-navy">{subtitle}</div>
-    </button>
   );
 }
