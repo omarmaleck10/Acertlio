@@ -7,7 +7,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Simulacros Cambridge Computer-Based para academias`,
+    default: `${siteConfig.name} — Simulacros tipo Cambridge de A2 a C2`,
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -34,13 +34,13 @@ export const metadata: Metadata = {
     locale: siteConfig.locale,
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — Simulacros Cambridge Computer-Based para academias`,
+    title: `${siteConfig.name} — Simulacros tipo Cambridge de A2 a C2`,
     description: siteConfig.description,
     images: OG_IMAGES,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — Simulacros Cambridge Computer-Based`,
+    title: `${siteConfig.name} — Simulacros tipo Cambridge de A2 a C2`,
     description: siteConfig.shortDescription,
     images: ["/og-image.png"],
   },

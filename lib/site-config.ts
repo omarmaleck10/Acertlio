@@ -10,15 +10,17 @@ export const siteConfig = {
   locale: "es_ES",
   country: "ES",
   description:
-    "Plataforma SaaS de simulacros Cambridge Computer-Based para academias de inglés en España. Mocks B1 Preliminary, B2 First y C1 Advanced con la misma interfaz, tiempos y reglas del examen real.",
+    "Simulacros tipo Cambridge por ordenador de A2 Key a C2 Proficiency, con corrección del Writing con IA. Para academias de inglés y alumnos que se preparan por su cuenta.",
   shortDescription:
-    "Simulacros Cambridge Computer-Based para academias de inglés.",
+    "Simulacros tipo Cambridge por ordenador de A2 a C2, con corrección del Writing con IA.",
   keywords: [
     "simulacros Cambridge",
     "Cambridge Computer-Based",
+    "A2 Key",
     "B1 Preliminary",
     "B2 First",
     "C1 Advanced",
+    "C2 Proficiency",
     "FCE",
     "CAE",
     "PET",
