@@ -45,6 +45,7 @@ export function MarketingFooter() {
               {[
                 { label: "Instagram", href: "https://www.instagram.com/acertlio" },
                 { label: "TikTok", href: "https://www.tiktok.com/@acertlio" },
+                { label: "LinkedIn", href: "https://www.linkedin.com/company/acertlio/" },
               ].map((s) => (
                 <a
                   key={s.href}

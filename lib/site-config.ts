@@ -17,7 +17,8 @@ export const siteConfig = {
   sameAs: [
     "https://www.instagram.com/acertlio",
     "https://www.tiktok.com/@acertlio",
-    // LinkedIn: añadir la página de empresa cuando exista
+    "https://www.linkedin.com/company/acertlio/",
+    // YouTube: añadir el canal cuando exista
   ] as string[],
   description:
     "Simulacros tipo Cambridge por ordenador de A2 Key a C2 Proficiency, con corrección del Writing con IA. Para academias de inglés y alumnos que se preparan por su cuenta.",
