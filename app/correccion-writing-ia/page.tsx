@@ -171,7 +171,7 @@ const faqs = [
   },
   {
     q: "¿Puedo usarlo con mis alumnos si soy profesor?",
-    a: "Sí. Si tienes una academia, mira los planes para academias: incluyen panel del profesor donde puedes asignar mocks a tus alumnos, la IA corrige los Writings al momento y tú puedes revisar la corrección y cambiar la nota o el feedback. Muy útil para dar feedback rápido a grupos grandes.",
+    a: "Sí. Si tienes una academia, mira los planes para academias: incluyen panel del profesor donde puedes asignar mocks a tus alumnos, te avisamos cuando un alumno entrega su Writing, la IA te deja una propuesta de nota que solo ves tú y tú decides la nota final. Si no llegas a tiempo, se publica la corrección de la IA. Muy útil para dar feedback rápido a grupos grandes.",
   },
   {
     q: "¿Cómo puedo probar antes de suscribirme?",
@@ -524,8 +524,8 @@ export default function CorreccionWritingIAPage() {
                 <Users className="h-6 w-6 text-navy" />
                 <h3 className="mt-6 font-display text-2xl font-semibold tracking-[-0.02em] text-ink">Profesores</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">
-                  En una academia, el profesor revisa la corrección de la IA y, si hace
-                  falta, cambia la nota o el feedback. Más tiempo para enseñar y menos poniendo cruces rojas.
+                  En una academia, el profesor recibe un aviso con cada Writing entregado y
+                  una propuesta de nota de la IA. Él decide la nota final. Más tiempo para enseñar y menos poniendo cruces rojas.
                 </p>
               </article>
               <article className="relative flex flex-col overflow-hidden rounded-[24px] bg-navy p-8 text-white">

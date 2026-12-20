@@ -2,6 +2,9 @@ import { Settings } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/supabase/user";
 import { AcademyConfigForm } from "@/components/academia/config-form";
+import { WritingReviewForm } from "@/components/academia/writing-review-form";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { getReviewHours } from "@/lib/writing/review";
 
 export default async function AcademiaConfiguracionPage() {
   const supabase = createClient();
@@ -15,6 +18,7 @@ export default async function AcademiaConfiguracionPage() {
     .single();
 
   if (!academy) return null;
+  const reviewHours = await getReviewHours(createAdminClient(), user.profile.academy_id);
 
   return (
     <div className="px-8 py-8 max-w-3xl">
@@ -24,8 +28,7 @@ export default async function AcademiaConfiguracionPage() {
           Datos de la academia
         </h1>
         <p className="text-sm text-muted mt-2">
-          Estos datos aparecen en las facturas cuando montemos el sistema de
-          pagos. Puedes editarlos cuando quieras.
+          Datos de contacto de tu academia. Puedes editarlos cuando quieras.
         </p>
       </header>
 
@@ -36,6 +39,17 @@ export default async function AcademiaConfiguracionPage() {
           <h2 className="text-sm font-medium text-ink">Editables</h2>
         </div>
         <AcademyConfigForm academy={academy} />
+      </section>
+
+      {/* Corrección del Writing */}
+      <section className="rounded border border-rule bg-white p-6 mb-6">
+        <h2 className="text-sm font-medium text-ink">Corrección del Writing</h2>
+        <p className="mt-1 mb-5 text-sm text-muted">
+          Cuando un alumno entrega un Writing, avisamos a su profesor por email y la IA prepara una
+          propuesta de nota que solo ve el profesor. Si el profesor no lo corrige a tiempo, se publica
+          la corrección de la IA y se avisa al alumno.
+        </p>
+        <WritingReviewForm hours={reviewHours} />
       </section>
 
       {/* Datos fijos (solo lectura) */}

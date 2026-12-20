@@ -90,6 +90,8 @@ export interface ResultData {
   correct_count: number;
   total_gradeable: number; // sin contar writing tasks
   writing_pending: number;
+  /** Alumno de academia: cuándo se publicará la corrección si el profesor no corrige antes. */
+  writing_review_due_at: string | null;
   writing_max_score: number;
   writing_current_score: number | null;
 
@@ -332,8 +334,17 @@ export async function loadResultData(
 
   let wcRawCount = 0;
   let wcFilteredCount = 0;
+  let reviewDueAt: string | null = null;
 
   if (writingQuestionIds.length > 0) {
+    // Si venció el plazo del profesor, se publica ya la corrección de la IA.
+    try {
+      const { releaseDueWritings } = await import("@/lib/writing/review");
+      await releaseDueWritings({ attemptId: attempt.id, limit: 4 });
+    } catch (e) {
+      console.error("[result-loader] releaseDueWritings failed:", e);
+    }
+
     // ═════════════════════════════════════════════════════════════
     // CARGA WRITING CORRECTIONS — versión definitiva
     // ═════════════════════════════════════════════════════════════
@@ -350,7 +361,7 @@ export async function loadResultData(
     const { data: wcAll, error: wcErr } = await admin
       .from("writing_corrections")
       .select(
-        "attempt_id, question_id, content_score, communicative_score, organisation_score, language_score, total_score, feedback, corrected_at, updated_at, status, corrected_by_ai, suggestions, academy_id"
+        "attempt_id, question_id, content_score, communicative_score, organisation_score, language_score, total_score, feedback, corrected_at, updated_at, status, corrected_by_ai, suggestions, academy_id, review_due_at"
       )
       .eq("student_id", studentId)
       .order("updated_at", { ascending: false })
@@ -394,6 +405,14 @@ export async function loadResultData(
         feedback_len: typeof wc.feedback === "string" ? wc.feedback.length : 0,
         academy_id_null: wcAny.academy_id == null,
       });
+
+      // Solo se muestra al alumno la corrección publicada. La propuesta de
+      // la IA (status 'in_progress') es privada del profesor hasta el plazo.
+      if (wc.status !== "completed") {
+        const due = (wcAny.review_due_at as string | null) ?? null;
+        if (due && (!reviewDueAt || due < reviewDueAt)) reviewDueAt = due;
+        return;
+      }
 
       // Determinar si está corregido (criterio flexible)
       const isCorrectedByAI = Boolean(wcAny.corrected_by_ai);
@@ -662,6 +681,7 @@ export async function loadResultData(
     correct_count: totalCorrect,
     total_gradeable: totalGradeable,
     writing_pending: writingPending,
+    writing_review_due_at: writingPending > 0 ? reviewDueAt : null,
     writing_max_score: writingMaxScore,
     writing_current_score: writingHasAnyCorrection ? writingCurrentScore : null,
 

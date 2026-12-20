@@ -1,5 +1,6 @@
 "use server";
 
+import { after } from "next/server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -260,6 +261,16 @@ export async function submitAttemptAction(
         "@/lib/ai/trigger-corrections"
       );
       await triggerAICorrectionsForAttempt(attemptId);
+    } else {
+      // Academia: aviso al profesor y propuesta de la IA (lib/writing/review.ts).
+      after(async () => {
+        try {
+          const { startAcademyWritingReview } = await import("@/lib/writing/review");
+          await startAcademyWritingReview(attemptId);
+        } catch (e) {
+          console.error("[writing-review] start failed:", e);
+        }
+      });
     }
   } catch (e) {
     console.error("AI correction trigger failed:", e);

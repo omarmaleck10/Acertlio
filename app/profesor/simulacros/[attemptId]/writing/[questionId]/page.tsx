@@ -123,11 +123,11 @@ export default async function CorregirWritingPage(
   return (
     <div className="px-6 md:px-8 py-6 max-w-7xl">
       <Link
-        href={`/profesor/simulacros/${params.attemptId}`}
+        href="/profesor/writing"
         className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink mb-4"
       >
         <ArrowLeft className="h-4 w-4" />
-        Volver al intento
+        Volver a Writings
       </Link>
 
       {/* Header con alumno + navegación entre writings */}
@@ -269,7 +269,7 @@ export default async function CorregirWritingPage(
             questionId={params.questionId}
             existing={existingCorrection}
             nextWritingId={nextQ?.id ?? null}
-            attemptDetailUrl={`/profesor/simulacros/${params.attemptId}`}
+            attemptDetailUrl="/profesor/writing"
           />
         </div>
       </div>

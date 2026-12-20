@@ -1,5 +1,6 @@
 "use server";
 
+import { after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getCurrentUser } from "@/lib/supabase/user";
@@ -352,6 +353,20 @@ export async function closePaperAction(
           // el resultado es visible inmediatamente sin refrescar.
           const res = await triggerAICorrectionsForAttempt(attempt.id);
           console.log(`[AI trigger] result:`, res);
+        } else {
+          // Alumno de academia: aviso al profesor + propuesta de la IA que
+          // solo ve el profesor; si no corrige a tiempo, se publica la de
+          // la IA (lib/writing/review.ts). Se hace después de responder
+          // para que el alumno no espere.
+          const attemptId = attempt.id;
+          after(async () => {
+            try {
+              const { startAcademyWritingReview } = await import("@/lib/writing/review");
+              await startAcademyWritingReview(attemptId);
+            } catch (e) {
+              console.error("[writing-review] start failed:", e);
+            }
+          });
         }
       }
     } catch (e) {
@@ -393,8 +408,9 @@ export async function closePaperAction(
       await admin
         .from("attempts")
         .update({
-          status: "completed",
-          completed_at: now,
+          // attempt_status no tiene "completed": el intento entregado es "submitted".
+          status: "submitted",
+          submitted_at: now,
           updated_at: now,
         })
         .eq("id", attempt.id)
@@ -613,7 +629,7 @@ export async function expirePaperAction(input: {
 
   const { data: pa } = await admin
     .from("paper_attempts")
-    .select("id, attempt_id, student_id, status")
+    .select("id, attempt_id, student_id, status, paper_id")
     .eq("id", input.paperAttemptId)
     .maybeSingle();
 
@@ -636,6 +652,33 @@ export async function expirePaperAction(input: {
       updated_at: now,
     })
     .eq("id", input.paperAttemptId);
+
+  // El Writing entregado al acabarse el tiempo también se corrige.
+  const { data: writingParts } = await admin
+    .from("exam_parts")
+    .select("id")
+    .eq("paper_id", pa.paper_id)
+    .eq("skill", "writing")
+    .limit(1);
+  if ((writingParts?.length ?? 0) > 0) {
+    const attemptId = pa.attempt_id as string;
+    const isIndividual = Boolean(
+      (user.profile as unknown as Record<string, unknown>).is_individual
+    );
+    after(async () => {
+      try {
+        if (isIndividual) {
+          const { triggerAICorrectionsForAttempt } = await import("@/lib/ai/trigger-corrections");
+          await triggerAICorrectionsForAttempt(attemptId);
+        } else {
+          const { startAcademyWritingReview } = await import("@/lib/writing/review");
+          await startAcademyWritingReview(attemptId);
+        }
+      } catch (e) {
+        console.error("[writing] correction after time expired failed:", e);
+      }
+    });
+  }
 
   // Buscar el examId para el redirect
   const { data: attempt } = await admin

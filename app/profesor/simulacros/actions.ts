@@ -101,6 +101,17 @@ export async function saveWritingCorrectionAction(
     return { error: "La pregunta no es de tipo Writing.", success: null };
   }
 
+  // Si el alumno ya tenía publicada la corrección de la IA y el profesor la
+  // cambia, se le vuelve a avisar.
+  const { data: previous } = await admin
+    .from("writing_corrections")
+    .select("released_by, notification_sent_at")
+    .eq("attempt_id", attemptId)
+    .eq("question_id", questionId)
+    .maybeSingle();
+  const replacesPublishedAI =
+    typeof previous?.released_by === "string" && previous.released_by.startsWith("ai");
+
   // Upsert corrección
   const now = new Date().toISOString();
   const { error: upsertError } = await admin.from("writing_corrections").upsert(
@@ -116,6 +127,11 @@ export async function saveWritingCorrectionAction(
       language_score: languageScore,
       total_score: totalScore,
       feedback: feedback || null,
+      // La corrección pasa a ser del profesor: se publica con su nota.
+      corrected_by_ai: false,
+      released_by: "teacher",
+      suggestions: null,
+      ...(replacesPublishedAI ? { notification_sent_at: null } : {}),
       status: "completed",
       corrected_at: now,
       updated_at: now,
@@ -155,88 +171,13 @@ export async function saveWritingCorrectionAction(
   //   · no se envió antes (notification_sent_at IS NULL)
   if (notifyStudent) {
     try {
-      // Cargar la corrección recién guardada para saber si ya se notificó
-      const { data: correction } = await admin
-        .from("writing_corrections")
-        .select("id, notification_sent_at")
-        .eq("attempt_id", attemptId)
-        .eq("question_id", questionId)
-        .maybeSingle();
-
-      if (correction && !correction.notification_sent_at) {
-        // Cargar datos del alumno
-        const { data: student } = await admin
-          .from("profiles")
-          .select("id, full_name, email, is_individual, academy_id")
-          .eq("id", attempt.student_id)
-          .maybeSingle();
-
-        const isIndividual = Boolean(
-          (student as unknown as Record<string, unknown>)?.is_individual
-        );
-
-        if (student && student.email && !isIndividual) {
-          // Cargar datos del examen y del paper
-          const { data: examData } = await admin
-            .from("exams")
-            .select("id, title, level")
-            .eq("id", (attempt as unknown as Record<string, unknown>).exam_id as string)
-            .maybeSingle();
-
-          // Buscar el paper que contiene esta question
-          const { data: paperData } = await admin
-            .from("questions")
-            .select("part:parts(paper:exam_papers(id, code, title))")
-            .eq("id", questionId)
-            .maybeSingle();
-
-          const paper = (paperData as unknown as {
-            part?: { paper?: { code: string; title: string } };
-          } | null)?.part?.paper;
-
-          // Cargar academia
-          const { data: academyData } = student.academy_id
-            ? await admin
-                .from("academies")
-                .select("name")
-                .eq("id", student.academy_id)
-                .maybeSingle()
-            : { data: null };
-
-          if (examData && paper) {
-            const { sendWritingCorrectionEmail } = await import(
-              "@/lib/email/writing-correction"
-            );
-            const { siteConfig } = await import("@/lib/site-config");
-
-            const resultUrl = `${siteConfig.url}/alumno/examenes/${examData.id}/${paper.code}/resultado`;
-
-            const emailResult = await sendWritingCorrectionEmail({
-              studentEmail: student.email,
-              studentName: student.full_name ?? "alumno",
-              teacherName: profile.full_name ?? null,
-              academyName: academyData?.name ?? "Acertlio",
-              examTitle: examData.title,
-              examLevel: examData.level,
-              paperName: paper.title || "Writing",
-              totalScore,
-              maxScore: 20,
-              hasFeedback: Boolean(feedback),
-              resultUrl,
-            });
-
-            // Marcar como notificado
-            if (emailResult.success) {
-              await admin
-                .from("writing_corrections")
-                .update({
-                  notification_sent_at: new Date().toISOString(),
-                })
-                .eq("id", correction.id);
-            }
-          }
-        }
-      }
+      const { notifyStudentCorrected } = await import("@/lib/writing/review");
+      await notifyStudentCorrected(admin, {
+        attemptId,
+        questionId,
+        teacherName: profile.full_name ?? null,
+        correctedByAI: false,
+      });
     } catch (e) {
       // No bloqueamos el guardado si el email falla — solo lo logueamos
       console.error("Writing correction email failed:", e);
@@ -245,6 +186,7 @@ export async function saveWritingCorrectionAction(
 
   revalidatePath(`/profesor/simulacros/${attemptId}`);
   revalidatePath(`/profesor/simulacros`);
+  revalidatePath(`/profesor/writing`);
   revalidatePath(`/alumno/examen/${attemptId}/enviado`);
   revalidatePath(`/alumno/examen/${attemptId}/revisar`);
 

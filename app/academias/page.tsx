@@ -65,7 +65,7 @@ const benefits = [
   {
     icon: Clock,
     title: "Menos tiempo en corrección repetitiva",
-    body: "El Reading y el Use of English se corrigen solos. El Writing recibe en menos de un minuto una primera corrección con IA, basada en los criterios públicos de evaluación de Cambridge, que el profesor revisa. Tus profesores se dedican a enseñar, no a poner cruces.",
+    body: "El Reading y el Use of English se corrigen solos. Con cada Writing entregado, el profesor recibe un aviso y una propuesta de nota de la IA basada en los criterios públicos de evaluación de Cambridge. Si no llega a corregirlo en el plazo que elijas, se publica la corrección de la IA. Tus profesores se dedican a enseñar, no a poner cruces.",
   },
   {
     icon: Sparkles,
@@ -165,7 +165,7 @@ const faqs = [
   },
   {
     q: "¿La IA reemplaza al profesor corrigiendo Writings?",
-    a: "No, lo asiste. La IA da una primera corrección con puntuación por criterio y sugerencias. El profesor puede validarla tal cual, editarla o rehacerla. El objetivo no es prescindir del profesor, sino que el tiempo del profesor se use en pedagogía, no en poner comas.",
+    a: "No, lo asiste. La IA da una primera corrección con puntuación por criterio y sugerencias. El profesor puede validarla tal cual, editarla o rehacerla antes de que la vea el alumno. Si no llega a tiempo (por defecto, 48 horas), se publica la corrección de la IA para que el alumno no se quede esperando. El objetivo no es prescindir del profesor, sino que el tiempo del profesor se use en pedagogía, no en poner comas.",
   },
   {
     q: "¿Se ajusta a nuestro método pedagógico?",

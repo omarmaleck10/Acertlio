@@ -74,6 +74,9 @@ interface Props {
     feedback: string | null;
     status: string;
     corrected_at: string | null;
+    corrected_by_ai?: boolean | null;
+    review_due_at?: string | null;
+    released_by?: string | null;
   } | null;
   nextWritingId: string | null;
   attemptDetailUrl: string;
@@ -108,6 +111,18 @@ export function WritingCorrectionForm({
   const passingThreshold = 12; // 60% del máximo
   const isPassing = total >= passingThreshold;
   const wasCorrected = existing?.status === "completed";
+  const isAIProposal = Boolean(existing?.corrected_by_ai) && existing?.status !== "completed";
+  const publishedByAI = Boolean(existing?.corrected_by_ai) && existing?.status === "completed";
+  const dueLabel = existing?.review_due_at
+    ? new Date(existing.review_due_at).toLocaleString("es-ES", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: "Europe/Madrid",
+      })
+    : null;
 
   // URL de redirección tras guardar: siguiente writing si hay, o detalle si es el último
   const redirectUrl = redirectAfter
@@ -128,10 +143,16 @@ export function WritingCorrectionForm({
           <h2 className="text-xs uppercase tracking-wider text-muted font-medium">
             Criterios públicos de Cambridge
           </h2>
-          {wasCorrected && (
-            <span className="inline-flex items-center gap-1 text-xs text-ok">
+          {wasCorrected && !publishedByAI && (
+            <span className="inline-flex items-center gap-1 text-xs text-mint-ink">
               <CheckCircle2 className="h-3 w-3" />
               Corregido
+            </span>
+          )}
+          {publishedByAI && (
+            <span className="inline-flex items-center gap-1 text-xs text-muted">
+              <CheckCircle2 className="h-3 w-3" />
+              Publicado por la IA
             </span>
           )}
         </div>
@@ -157,6 +178,27 @@ export function WritingCorrectionForm({
           <span className="text-xs text-muted ml-auto">{percentage}%</span>
         </div>
       </header>
+
+      {isAIProposal && (
+        <div className="border-b border-rule bg-mint-soft px-5 py-3 text-xs leading-relaxed text-navy">
+          <strong className="font-semibold">Propuesta de la IA.</strong> Las notas y el comentario
+          vienen rellenos con su corrección. Cámbialos o déjalos y pulsa Guardar para publicarla
+          con tu nombre.
+          {dueLabel && <> Si no la guardas, se publicará tal cual el {dueLabel}.</>}
+        </div>
+      )}
+      {!existing?.corrected_by_ai && existing?.status === "pending" && dueLabel && (
+        <div className="border-b border-rule bg-paper px-5 py-3 text-xs leading-relaxed text-muted">
+          La IA está preparando su propuesta. Puedes corregirlo ya. Si no lo corriges antes del{" "}
+          {dueLabel}, se publicará la corrección de la IA.
+        </div>
+      )}
+      {publishedByAI && (
+        <div className="border-b border-rule bg-paper px-5 py-3 text-xs leading-relaxed text-muted">
+          El plazo venció y el alumno ya ve la corrección de la IA. Si la cambias y guardas,
+          verá la tuya y le avisaremos por email.
+        </div>
+      )}
 
       {/* 4 criterios */}
       <div className="divide-y divide-rule">
@@ -262,7 +304,7 @@ export function WritingCorrectionForm({
         )}
         {!nextWritingId && (
           <SaveButton
-            label="Guardar y volver al intento"
+            label="Guardar y volver a la lista"
             icon={<ArrowRight className="h-4 w-4" />}
             secondary
             onClick={() => setRedirectAfter(true)}

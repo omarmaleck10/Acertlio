@@ -5,6 +5,7 @@ import { AcademyAccessEnded } from "@/components/academia/academy-access-ended";
 
 import { DashboardSidebar, SidebarItem } from "@/components/dashboard/sidebar";
 import { getCurrentUser } from "@/lib/supabase/user";
+import { countPendingWritings } from "@/lib/writing/teacher-scope";
 import { LayoutDashboard, Users, ClipboardCheck, FileText, BarChart3, ClipboardList, Users2 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -18,7 +19,7 @@ const items: SidebarItem[] = [
   { label: "Grupos", href: "/profesor/grupos", icon: <Users2 /> },
   { label: "Asignaciones", href: "/profesor/asignaciones", icon: <ClipboardList /> },
   { label: "Simulacros", href: "/profesor/simulacros", icon: <ClipboardCheck /> },
-  { label: "Writings pendientes", href: "/profesor/writing", icon: <FileText /> },
+  { label: "Writings", href: "/profesor/writing", icon: <FileText /> },
   { label: "Estadísticas", href: "/profesor/estadisticas", icon: <BarChart3 /> },
 ];
 
@@ -34,10 +35,12 @@ export default async function ProfesorLayout({ children }: { children: React.Rea
   }
 
   const displayName = user.profile.full_name || user.email;
+  const pending = await countPendingWritings(user.profile).catch(() => 0);
+  const navItems = items.map((i) => (i.href === "/profesor/writing" ? { ...i, badge: pending } : i));
 
   return (
     <div className="flex bg-paper min-h-screen">
-      <DashboardSidebar role="Profesor" userName={displayName} items={items} />
+      <DashboardSidebar role="Profesor" userName={displayName} items={navItems} />
       <main className="flex-1 min-w-0">{children}</main>
     </div>
   );

@@ -89,7 +89,7 @@ dossier = f"""
     <div class="card n50"><h3>Para profesores y dirección</h3><ul class="ck" style="margin-top:3mm">
       <li>Cada profesor ve sus grupos y sus alumnos.</li>
       <li>Asignaciones de un simulacro completo o de una parte, por grupo o por alumno.</li>
-      <li>Writings con la propuesta de nota de la IA, listos para revisar y editar.</li>
+      <li>Aviso por email con cada Writing entregado y una propuesta de nota de la IA. Si el profesor no llega, la IA lo corrige.</li>
       <li>Informes por alumno y por grupo. La dirección ve toda la academia.</li></ul></div>
   </div>
   <div class="card" style="margin-top:4mm;border:1px solid #E3EAF2;display:flex;gap:8mm">
@@ -169,7 +169,7 @@ steps = [
   ("Da de alta a tus alumnos", "Invita a cada alumno por email con su nivel. Cada alumno ocupa una plaza; cuando termina el curso, puedes liberarla.", "Panel de academia → Alumnos → Invitar alumno"),
   ("Crea los grupos", "Cada profesor crea sus grupos y añade a sus alumnos. El director también puede asignar alumnos a un profesor.", "Panel del profesor → Grupos → Crear grupo"),
   ("Asigna simulacros y ejercicios", "Un simulacro completo o solo una parte, a un grupo entero o a alumnos concretos. Los alumnos lo ven al entrar.", "Panel del profesor → Asignaciones → Crear nueva asignación"),
-  ("Revisa los Writings", "La IA pone nota por criterio y feedback en menos de un minuto, y el alumno la ve al momento. Tú puedes revisarla, cambiar la nota o el feedback y avisar al alumno por email.", "Panel del profesor → Simulacros → intento del alumno → Writing"),
+  ("Corrige los Writings", "Cuando un alumno entrega un Writing te llega un email. La IA deja una propuesta de nota que solo ves tú: guárdala tal cual o cámbiala. Si no lo corriges en el plazo de tu academia (48 h por defecto), se publica la corrección de la IA.", "Panel del profesor → Writings"),
   ("Sigue el progreso", "Notas por alumno, por parte del examen y por grupo. El director ve además el resumen de toda la academia.", "Estadísticas"),
 ]
 step_html = "".join(
@@ -210,7 +210,7 @@ guia = f"""
       <ul class="ck" style="margin-top:2mm;font-size:9.5pt">
         <li>Empieza con un grupo y una parte del examen, no con un simulacro entero.</li>
         <li>Revisa juntos en clase el primer Writing corregido.</li>
-        <li>Recuerda a los alumnos que la nota de la IA es orientativa.</li></ul></div>
+        <li>Elige el plazo para corregir los Writings en Panel de academia → Configuración.</li></ul></div>
   </div>
   <div class="card mint" style="margin-top:4mm;display:flex;justify-content:space-between;align-items:center">
     <div><h3>¿Dudas o algo no funciona?</h3><p style="font-size:9.5pt;margin-top:1mm">Escríbenos y te respondemos en un día laborable.</p></div>

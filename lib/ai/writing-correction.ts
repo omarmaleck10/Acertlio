@@ -45,6 +45,14 @@ export interface CorrectAndSaveParams {
   academyId: string | null; // null para alumnos individuales
   input: WritingCorrectionInput;
   triggeredBy?: "auto_submit" | "retry" | "fallback";
+  /**
+   * "publish" (por defecto): la corrección queda publicada y el alumno la ve.
+   * "draft": propuesta de la IA para un alumno de academia; solo la ve el
+   * profesor hasta que la corrige él o vence el plazo (lib/writing/review.ts).
+   */
+  mode?: "publish" | "draft";
+  /** Quién publica, cuando mode = "publish". */
+  releasedBy?: "ai_individual" | "ai_immediate" | "ai_deadline";
 }
 
 
@@ -85,6 +93,8 @@ export async function correctAndSaveWriting(
     academyId,
     input,
     triggeredBy = "auto_submit",
+    mode = "publish",
+    releasedBy = "ai_individual",
   } = params;
 
   const logPrefix = `[AI writing q=${questionId.slice(0, 8)}]`;
@@ -107,6 +117,8 @@ export async function correctAndSaveWriting(
         "No se detectó respuesta. Recuerda escribir tu texto antes de enviar el examen.",
       suggestions: [],
       aiCorrectionId: null,
+      mode,
+      releasedBy,
     });
 
     if (!saveResult.ok) {
@@ -277,6 +289,8 @@ export async function correctAndSaveWriting(
     feedback: parsed.feedback,
     suggestions: parsed.suggestions ?? [],
     aiCorrectionId,
+    mode,
+    releasedBy,
   });
 
   if (!saveResult.ok) {
@@ -343,6 +357,8 @@ interface SaveWritingParams {
   feedback: string;
   suggestions: unknown[];
   aiCorrectionId: string | null;
+  mode: "publish" | "draft";
+  releasedBy: "ai_individual" | "ai_immediate" | "ai_deadline";
 }
 
 interface SaveResult {
@@ -354,7 +370,24 @@ async function saveWritingCorrection(
   params: SaveWritingParams
 ): Promise<SaveResult> {
   const admin = createAdminClient();
+  const now = new Date().toISOString();
 
+  // Nunca pisar la corrección que ya ha publicado un profesor.
+  const { data: existing } = await admin
+    .from("writing_corrections")
+    .select("status, corrected_by_ai")
+    .eq("attempt_id", params.attemptId)
+    .eq("question_id", params.questionId)
+    .maybeSingle();
+  if (existing && existing.status === "completed" && !existing.corrected_by_ai) {
+    return { ok: true };
+  }
+  // Una propuesta (draft) no despublica una corrección que ya ve el alumno.
+  if (params.mode === "draft" && existing?.status === "completed") {
+    return { ok: true };
+  }
+
+  const isDraft = params.mode === "draft";
   const row = {
     attempt_id: params.attemptId,
     question_id: params.questionId,
@@ -369,9 +402,10 @@ async function saveWritingCorrection(
     suggestions: params.suggestions,
     corrected_by_ai: true,
     ai_correction_id: params.aiCorrectionId,
-    status: "completed",
-    corrected_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
+    status: isDraft ? "in_progress" : "completed",
+    corrected_at: isDraft ? null : now,
+    released_by: isDraft ? null : params.releasedBy,
+    updated_at: now,
   };
 
   const { error } = await admin

@@ -10,6 +10,8 @@ export interface SidebarItem {
   label: string;
   href: string;
   icon: React.ReactNode;
+  /** Número opcional que se muestra a la derecha (p. ej. tareas pendientes). */
+  badge?: number;
 }
 
 interface DashboardSidebarProps {
@@ -48,7 +50,12 @@ export function DashboardSidebar({ role, userName, items }: DashboardSidebarProp
               )}
             >
               <span className="shrink-0 [&>svg]:h-4 [&>svg]:w-4">{item.icon}</span>
-              <span>{item.label}</span>
+              <span className="flex-1">{item.label}</span>
+              {item.badge ? (
+                <span className="rounded-full bg-mint px-1.5 py-0.5 text-[11px] font-semibold leading-none text-navy tabular-nums">
+                  {item.badge}
+                </span>
+              ) : null}
             </Link>
           );
         })}

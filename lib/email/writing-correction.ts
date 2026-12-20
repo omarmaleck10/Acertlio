@@ -5,6 +5,8 @@ interface SendWritingCorrectionEmailParams {
   studentEmail: string;
   studentName: string;
   teacherName: string | null;
+  /** La corrección la ha publicado la IA porque venció el plazo del profesor. */
+  correctedByAI?: boolean;
   academyName: string;
   examTitle: string;
   examLevel: string;
@@ -31,7 +33,8 @@ export async function sendWritingCorrectionEmail(
   const {
     studentEmail,
     studentName,
-    teacherName,
+    teacherName: rawTeacherName,
+    correctedByAI = false,
     academyName,
     examTitle,
     examLevel,
@@ -41,6 +44,10 @@ export async function sendWritingCorrectionEmail(
     hasFeedback,
     resultUrl,
   } = params;
+
+  const esc = (v: string) =>
+    v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const teacherName = rawTeacherName ? esc(rawTeacherName) : null;
 
   const scorePercent = Math.round((totalScore / maxScore) * 100);
   const scoreColor =
@@ -80,19 +87,23 @@ export async function sendWritingCorrectionEmail(
                 Corrección disponible
               </p>
               <h1 style="margin:0 0 20px 0;font-size:24px;color:#071F44;font-weight:600;line-height:1.3;">
-                Hola ${studentName},
+                Hola ${esc(studentName)},
               </h1>
 
               <p style="margin:0 0 20px 0;font-size:15px;color:#071F44;line-height:1.6;">
                 ${
                   teacherName
                     ? `<strong>${teacherName}</strong> ha corregido tu Writing.`
-                    : `Ya tienes tu Writing corregido.`
+                    : correctedByAI
+                      ? `Ya tienes tu Writing corregido. Esta vez lo ha corregido la IA de Acertlio con los 4 criterios públicos de evaluación de Cambridge: es una nota orientativa.`
+                      : `Ya tienes tu Writing corregido.`
                 }
                 ${
-                  hasFeedback
+                  hasFeedback && teacherName
                     ? "Ha dejado también un comentario personalizado para ayudarte a mejorar."
-                    : "Puedes ver tu nota y revisar tu respuesta desde tu panel."
+                    : hasFeedback
+                      ? "Incluye comentarios en español para ayudarte a mejorar."
+                      : "Puedes ver tu nota y revisar tu respuesta desde tu panel."
                 }
               </p>
 
@@ -156,9 +167,11 @@ export async function sendWritingCorrectionEmail(
 Hola ${studentName},
 
 ${
-  teacherName
-    ? `${teacherName} ha corregido tu Writing.`
-    : `Ya tienes tu Writing corregido.`
+  rawTeacherName
+    ? `${rawTeacherName} ha corregido tu Writing.`
+    : correctedByAI
+      ? `Ya tienes tu Writing corregido por la IA de Acertlio (nota orientativa).`
+      : `Ya tienes tu Writing corregido.`
 }
 
 ${examLevel} — ${examTitle}

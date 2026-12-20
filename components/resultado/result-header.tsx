@@ -174,8 +174,25 @@ function WritingResultCard({ data }: { data: ResultData }) {
               Pendiente de corrección
             </p>
             <p className="text-sm text-muted mt-1 leading-relaxed max-w-lg">
-              Tu profesor corregirá tus tareas de Writing con los criterios
-              de evaluación de Cambridge. Recibirás la nota cuando esté lista.
+              {data.is_individual ? (
+                <>La IA está corrigiendo tu Writing con los criterios públicos de evaluación de Cambridge. Tardará menos de un minuto: vuelve a cargar la página.</>
+              ) : data.writing_review_due_at ? (
+                <>
+                  Tu profesor está corrigiendo tu Writing con los criterios públicos de evaluación de Cambridge.
+                  Si no lo ha corregido el{" "}
+                  {new Date(data.writing_review_due_at).toLocaleString("es-ES", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    timeZone: "Europe/Madrid",
+                  })}
+                  , lo corregirá la IA. Te avisaremos por email en cuanto tengas la nota.
+                </>
+              ) : (
+                <>Tu profesor corregirá tus tareas de Writing con los criterios públicos de evaluación de Cambridge. Te avisaremos por email cuando tengas la nota.</>
+              )}
             </p>
             <p className="text-xs text-muted mt-3">
               {data.writing_pending} de{" "}
