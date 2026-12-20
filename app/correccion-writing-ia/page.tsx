@@ -4,26 +4,25 @@ import type { Metadata } from "next";
 import { MarketingHeader } from "@/components/marketing/header";
 import { MarketingFooter } from "@/components/marketing/footer";
 import { Button } from "@/components/ui/button";
+import { ContourRings } from "@/components/marketing/relief";
 import {
-  Sparkles,
-  Clock,
-  Target,
-  CheckCircle2,
-  FileText,
-  Zap,
-  Award,
-  Users,
-  X,
-  Check,
-} from "lucide-react";
+  PageHero,
+  HeroChecks,
+  MintMarquee,
+  SectionHead,
+  FaqSection,
+  ClosingCta,
+  IndependenceNote,
+} from "@/components/marketing/editorial";
+import { Clock, Target, FileText, Zap, Award, Users, X, Check, ArrowRight } from "lucide-react";
 
 // ═════════════════════════════════════════════════════
-// SEO metadata — brief SEO del Excel
+// SEO metadata
 // ═════════════════════════════════════════════════════
 export const metadata: Metadata = {
-  title: { absolute: "Corrección de Writing Cambridge con IA en 30 segundos | Acertlio" },
+  title: { absolute: "Corrección de Writing Cambridge con IA en menos de un minuto | Acertlio" },
   description:
-    "Corrige tus Writings B2 First, C1 Advanced y C2 Proficiency con IA en 30 segundos. Puntuación según los 4 criterios públicos de Cambridge (Content, Communicative, Organisation, Language). Feedback específico en español. Prueba gratis.",
+    "Haz el Writing de tu simulacro B1, B2, C1 o C2 y la IA lo corrige en menos de un minuto con los 4 criterios públicos de evaluación de Cambridge (Content, Communicative Achievement, Organisation, Language). Feedback en español. Prueba 7 días gratis.",
   alternates: { canonical: "/correccion-writing-ia" },
   keywords: [
     "corrección writing cambridge",
@@ -36,18 +35,16 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     images: OG_IMAGES,
-    title:
-      "Corrección de Writing Cambridge con IA — los 4 criterios | Acertlio",
+    title: "Corrección de Writing Cambridge con IA, con los 4 criterios | Acertlio",
     description:
-      "Corrige tus Writings de A2 a C2 con IA en 30 segundos. Puntuación con los criterios públicos de Cambridge + feedback en español.",
+      "Corrige tus Writings de A2 a C2 con IA en menos de un minuto. Nota por criterio con los criterios públicos de Cambridge y feedback en español.",
     url: "/correccion-writing-ia",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Corrección de Writing Cambridge con IA en 30 segundos",
-    description:
-      "Los 4 criterios públicos de Cambridge. Feedback en español. Prueba gratis 1 writing sin registro.",
+    title: "Corrección de Writing Cambridge con IA en menos de un minuto",
+    description: "Los 4 criterios públicos de evaluación de Cambridge. Feedback en español. Prueba 7 días gratis.",
   },
 };
 
@@ -58,25 +55,25 @@ const steps = [
   {
     n: "01",
     icon: FileText,
-    t: "Pega o escribe tu writing",
-    b: "Copia tu essay, letter, review, article o report. La IA detecta automáticamente el tipo de tarea y el nivel Cambridge (B2, C1 o C2).",
+    t: "Escribe tu Writing en el simulacro",
+    b: "Essay, email, article, review o report, según el nivel y la parte. En el editor del examen por ordenador, con temporizador y contador de palabras.",
   },
   {
     n: "02",
     icon: Zap,
-    t: "La IA corrige en 30 segundos",
-    b: "Aplica los 4 criterios públicos de evaluación de Cambridge. Genera puntuación, feedback específico y sugerencias de mejora en español.",
+    t: "La IA lo corrige en menos de un minuto",
+    b: "Aplica los 4 criterios públicos de evaluación de Cambridge a la tarea y al nivel del simulacro, y prepara el feedback en español.",
   },
   {
     n: "03",
     icon: Award,
-    t: "Recibe tu nota y feedback",
-    b: "Puntuación 0–20 según Cambridge Scale. Errores marcados en el texto. Sugerencias de vocabulario más natural. Estimación de banda.",
+    t: "Recibe tu nota y qué mejorar",
+    b: "Nota orientativa de 0 a 20 con el desglose por criterio, errores concretos con su corrección y sugerencias de vocabulario y estructura.",
   },
 ];
 
 // ═════════════════════════════════════════════════════
-// 4 criterios de la criterios públicos de Cambridge
+// Los 4 criterios públicos de evaluación de Cambridge
 // ═════════════════════════════════════════════════════
 const criteria = [
   {
@@ -89,7 +86,7 @@ const criteria = [
     letter: "CA",
     title: "Communicative Achievement",
     subtitle: "Logro comunicativo",
-    body: "¿Se entiende el mensaje? ¿El registro (formal/informal) es el adecuado? ¿El lector consigue lo que buscaba? Puntúa la eficacia de la comunicación.",
+    body: "¿Se entiende el mensaje? ¿El registro (formal o informal) es el adecuado? ¿El lector consigue lo que buscaba? Puntúa la eficacia de la comunicación.",
   },
   {
     letter: "O",
@@ -106,51 +103,16 @@ const criteria = [
 ];
 
 // ═════════════════════════════════════════════════════
-// Comparativa: Acertlio vs alternativas
+// Comparativa: Acertlio, por tu cuenta o con profesor
 // ═════════════════════════════════════════════════════
 const comparison = [
-  {
-    feature: "Sigue los 4 criterios públicos de evaluación de Cambridge",
-    acertlio: true,
-    solo: "Con las guías públicas",
-    proffesor: true,
-  },
-  {
-    feature: "Puntuación por criterio (0–5 cada uno)",
-    acertlio: true,
-    solo: false,
-    proffesor: "Según el profesor",
-  },
-  {
-    feature: "Explicación en español",
-    acertlio: true,
-    solo: false,
-    proffesor: "Según el profesor",
-  },
-  {
-    feature: "Respuesta en menos de un minuto",
-    acertlio: true,
-    solo: false,
-    proffesor: false,
-  },
-  {
-    feature: "Sugerencias de mejora concretas",
-    acertlio: true,
-    solo: false,
-    proffesor: true,
-  },
-  {
-    feature: "Historial de tus Writings",
-    acertlio: true,
-    solo: false,
-    proffesor: "Según el profesor",
-  },
-  {
-    feature: "Precio",
-    acertlio: "Desde 9,95 €/mes + IVA",
-    solo: "Gratis",
-    proffesor: "Por horas",
-  },
+  { feature: "Sigue los 4 criterios públicos de evaluación de Cambridge", acertlio: true, solo: "Con las guías públicas", profesor: true },
+  { feature: "Puntuación por criterio (0–5 cada uno)", acertlio: true, solo: false, profesor: "Según el profesor" },
+  { feature: "Explicación en español", acertlio: true, solo: false, profesor: "Según el profesor" },
+  { feature: "Respuesta en menos de un minuto", acertlio: true, solo: false, profesor: false },
+  { feature: "Sugerencias de mejora concretas", acertlio: true, solo: false, profesor: true },
+  { feature: "Historial de tus Writings", acertlio: true, solo: false, profesor: "Según el profesor" },
+  { feature: "Precio", acertlio: "Desde 9,95 €/mes + IVA", solo: "Gratis", profesor: "Por horas" },
 ];
 
 // ═════════════════════════════════════════════════════
@@ -173,7 +135,7 @@ In conclusion, reducing car use is a good idea, but is not the only solution. We
     organisation: 4,
     language: 3,
     total: 15,
-    band: "Grade B (aprox. 165-172 en Cambridge Scale)",
+    band: "Estimación orientativa: Grade B",
   },
   feedback: `Buen essay con estructura clara (introducción, argumentos a favor, argumentos alternativos, conclusión) y registro apropiado.
 
@@ -205,11 +167,11 @@ const faqs = [
   },
   {
     q: "¿Qué niveles Cambridge cubre?",
-    a: "A2 Key, B1 Preliminary, B2 First, C1 Advanced y C2 Proficiency. Cada nivel usa una rúbrica ligeramente diferente (por ejemplo, C2 evalúa summary + comparison en Part 1) y la IA usa la del nivel que elijas.",
+    a: "A2 Key, B1 Preliminary, B2 First, C1 Advanced y C2 Proficiency. Cada nivel tiene sus propias tareas y descriptores (por ejemplo, en C2 la Part 1 pide resumir y valorar dos textos), y la IA corrige con los del nivel del simulacro.",
   },
   {
     q: "¿Puedo usarlo con mis alumnos si soy profesor?",
-    a: "Sí. Si tienes una academia, mira los planes para academias: incluyen panel del profesor donde puedes asignar mocks a tus alumnos, la IA corrige los Writings y tú validas o editas la corrección antes de pasarla al alumno. Muy útil para dar feedback rápido a grupos grandes.",
+    a: "Sí. Si tienes una academia, mira los planes para academias: incluyen panel del profesor donde puedes asignar mocks a tus alumnos, la IA corrige los Writings al momento y tú puedes revisar la corrección y cambiar la nota o el feedback. Muy útil para dar feedback rápido a grupos grandes.",
   },
   {
     q: "¿Cómo puedo probar antes de suscribirme?",
@@ -217,11 +179,11 @@ const faqs = [
   },
   {
     q: "¿Cuánto tarda la corrección?",
-    a: "Entre 15 y 45 segundos, dependiendo de la longitud del writing. La velocidad es idéntica sea B1 o C2.",
+    a: "Normalmente entre 15 y 45 segundos, según la longitud del texto.",
   },
   {
     q: "¿Guarda mis writings? ¿Los usa para entrenar?",
-    a: "Guardamos tus writings y correcciones en tu cuenta privada para que puedas revisar tu progreso. NO los usamos para entrenar ningún modelo (Anthropic no reutiliza el input de la API). Servidores en Frankfurt (Supabase), cifrado en reposo y en tránsito. Cumplimos GDPR.",
+    a: "Guardamos tus writings y correcciones en tu cuenta privada para que puedas revisar tu progreso. No los usamos para entrenar ningún modelo, y Anthropic no usa lo que le enviamos por su API para entrenar. La base de datos está en Frankfurt (Supabase), cifrada en reposo y en tránsito, y tratamos tus datos según el RGPD.",
   },
 ];
 
@@ -235,7 +197,7 @@ const jsonLd = {
       "@type": "Product",
       name: "Corrección de Writing Cambridge con IA — Acertlio",
       description:
-        "Corrector de Writing Cambridge con IA que aplica los 4 criterios públicos de evaluación de Cambridge (Content, Communicative Achievement, Organisation, Language). Puntuación 0–20 y feedback específico en español.",
+        "Corrección del Writing con IA que aplica los 4 criterios públicos de evaluación de Cambridge (Content, Communicative Achievement, Organisation, Language). Nota orientativa de 0 a 20 y feedback específico en español.",
       brand: { "@type": "Brand", name: "Acertlio" },
       offers: {
         "@type": "Offer",
@@ -246,8 +208,8 @@ const jsonLd = {
     },
     {
       "@type": "HowTo",
-      name: "Cómo corregir tu writing Cambridge con IA",
-      totalTime: "PT30S",
+      name: "Cómo corregir tu Writing Cambridge con IA",
+      totalTime: "PT1M",
       step: steps.map((s, i) => ({
         "@type": "HowToStep",
         position: i + 1,
@@ -266,12 +228,11 @@ const jsonLd = {
   ],
 };
 
-// Helper para renderizar celdas de comparativa
-function ComparisonCell({ value }: { value: boolean | string }) {
+function ComparisonCell({ value, highlight }: { value: boolean | string; highlight?: boolean }) {
   if (value === true) {
     return (
       <span className="flex items-center justify-center">
-        <Check className="h-5 w-5 text-ok" strokeWidth={2.5} />
+        <Check className={`h-5 w-5 ${highlight ? "text-mint" : "text-ok"}`} strokeWidth={2.5} />
       </span>
     );
   }
@@ -282,537 +243,343 @@ function ComparisonCell({ value }: { value: boolean | string }) {
       </span>
     );
   }
+  return <span className={`block text-center text-sm ${highlight ? "text-white" : "text-muted"}`}>{value}</span>;
+}
+
+const scoreRows = (s: typeof exampleCorrection.scores) => [
+  { l: "Content", v: s.content },
+  { l: "Communicative Achievement", v: s.communicative },
+  { l: "Organisation", v: s.organisation },
+  { l: "Language", v: s.language },
+];
+
+function ScoreCard({ compact }: { compact?: boolean }) {
+  const s = exampleCorrection.scores;
   return (
-    <span className="text-sm text-muted text-center block">{value}</span>
+    <div className="rounded-[20px] bg-white p-6 text-ink shadow-[0_30px_80px_-30px_rgba(0,0,0,0.55)]">
+      <div className="flex items-center justify-between">
+        <p className="text-xs text-muted">B2 First · Writing Part 1 · Essay</p>
+        <span className="rounded-full bg-paper px-2 py-0.5 text-[10px] text-muted">Ejemplo</span>
+      </div>
+      <p className="mt-2 font-display text-5xl font-semibold tracking-tight tabular-nums">
+        {s.total}
+        <span className="text-xl text-muted"> / 20</span>
+      </p>
+      <p className="mt-1 text-xs text-muted">{s.band}</p>
+      <div className="mt-5 space-y-2.5">
+        {scoreRows(s).map((c) => (
+          <div key={c.l} className="flex items-center gap-3">
+            <span className="w-44 truncate text-xs text-muted">{c.l}</span>
+            <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-paper">
+              <span className="block h-full rounded-full bg-navy" style={{ width: `${c.v * 20}%` }} />
+            </span>
+            <span className="w-8 text-right text-xs tabular-nums">{c.v}/5</span>
+          </div>
+        ))}
+      </div>
+      {compact && (
+        <p className="mt-5 border-t border-rule pt-4 text-xs leading-relaxed text-muted">
+          Buena estructura y conectores variados. Revisa: &ldquo;less cars&rdquo; → &ldquo;fewer
+          cars&rdquo; e &ldquo;is true that&rdquo; → &ldquo;it is true that&rdquo;.
+        </p>
+      )}
+    </div>
   );
 }
+
+// Pinta el feedback con los títulos en negrita (**así**) y las viñetas.
+function Feedback({ text }: { text: string }) {
+  return (
+    <div className="space-y-3 text-sm leading-relaxed text-ink">
+      {text.split("\n\n").map((block, i) => {
+        const lines = block.split("\n");
+        return (
+          <div key={i}>
+            {lines.map((line, j) => {
+              const title = line.match(/^\*\*(.+)\*\*$/);
+              if (title) return <p key={j} className="font-display font-semibold">{title[1]}</p>;
+              if (line.startsWith("•"))
+                return (
+                  <p key={j} className="mt-1 flex gap-2 text-muted">
+                    <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-navy/40" />
+                    <span>{line.slice(1).trim()}</span>
+                  </p>
+                );
+              return <p key={j}>{line}</p>;
+            })}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+const criteriaTones = ["bg-navy text-white", "bg-mint-soft", "bg-navy-50", "bg-mint text-navy"];
 
 export default function CorreccionWritingIAPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <MarketingHeader />
 
       <main>
-        {/* ═══════════════════════════════════
-            HERO
-            ═══════════════════════════════════ */}
-        <section className="border-b border-rule">
-          <div className="max-w-site mx-auto px-6 pt-20 pb-20">
-            <div className="grid lg:grid-cols-12 gap-12 items-center">
-              <div className="lg:col-span-7">
-                <p className="text-xs uppercase tracking-wider text-saffron mb-3 font-medium">
-                  Corrección de Writing con IA
-                </p>
-                <h1 className="font-semibold text-4xl md:text-5xl lg:text-6xl text-ink tracking-tight leading-[1.05]">
-                  Corrige tu Writing Cambridge en 30 segundos.
-                </h1>
-                <p className="mt-6 text-lg text-muted leading-relaxed">
-                  Pega tu essay, letter, review, article o report. La IA aplica
-                  los <strong className="text-ink">4 criterios públicos de evaluación de Cambridge</strong>{" "}
-                  y te devuelve puntuación por criterio + feedback específico
-                  <strong className="text-ink"> en español</strong>. Para B1
-                  Preliminary, B2 First, C1 Advanced y C2 Proficiency.
-                </p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <Link href="/empezar">
-                    <Button size="lg">Probar gratis 7 días</Button>
-                  </Link>
-                  <Link href="/precios">
-                    <Button variant="secondary" size="lg">
-                      Ver precios desde 9,95 €/mes + IVA
-                    </Button>
-                  </Link>
-                </div>
+        <PageHero
+          kicker="Corrección de Writing con IA"
+          title="Tu Writing corregido en menos de un minuto."
+          lead={
+            <p>
+              Haz el Writing de tu simulacro y la IA aplica los{" "}
+              <strong className="font-semibold text-white">4 criterios públicos de evaluación de Cambridge</strong>: nota
+              por criterio y feedback concreto{" "}
+              <strong className="font-semibold text-white">en español</strong>. Del A2 Key al C2 Proficiency.
+            </p>
+          }
+          actions={
+            <>
+              <Link href="/empezar">
+                <Button size="lg">Probar gratis 7 días</Button>
+              </Link>
+              <Link href="/precios?tab=alumnos">
+                <Button variant="ghost" size="lg" className="border border-white/25 text-white hover:bg-white/10">
+                  Desde 9,95 €/mes + IVA
+                </Button>
+              </Link>
+            </>
+          }
+          footnote={<HeroChecks items={["Sin tarjeta para probar", "Hasta 10 Writings al día", "Feedback en español"]} />}
+          aside={<ScoreCard compact />}
+        />
 
-                <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted">
-                  <span className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-ok" />
-                    Sin tarjeta para el trial
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-ok" />
-                    Criterios públicos de evaluación de Cambridge
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-ok" />
-                    Feedback en español
-                  </span>
-                </div>
+        <MintMarquee words={["Content", "Communicative Achievement", "Organisation", "Language", "Essay", "Email", "Article", "Review", "Report"]} />
+
+        {/* 01 · El problema */}
+        <section className="py-24 lg:py-32">
+          <div className="max-w-site mx-auto px-6">
+            <SectionHead n="01" label="El problema" title="Practicar Writing sin feedback es perder el tiempo." />
+            <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-3">
+              <div className="space-y-4 rounded-[24px] bg-paper p-8 leading-relaxed text-muted lg:col-span-2 lg:p-10">
+                <p>
+                  En Reading y Use of English sabes enseguida si vas bien, porque las
+                  respuestas son objetivas. El Writing no: un texto sin corregir no te dice
+                  si tu vocabulario ya es de B2 o todavía de B1, ni si tu estructura vale un
+                  3 o un 5.
+                </p>
+                <p>
+                  Normalmente hay dos caminos: esperar a que un profesor te lo corrija, que
+                  lleva días y cuesta dinero, o corregirte tú sin saber qué criterio te está
+                  bajando la nota.
+                </p>
+                <p className="font-display text-2xl font-semibold leading-snug tracking-[-0.02em] text-ink">
+                  Con Acertlio escribes, ves la corrección, aprendes y repites.
+                </p>
               </div>
-
-              {/* Mockup del output visual */}
-              <div className="lg:col-span-5">
-                <div className="rounded-lg border border-rule bg-white p-6 shadow-sm">
-                  <div className="flex items-center gap-2 mb-4">
-                    <CheckCircle2 className="h-5 w-5 text-ok" />
-                    <p className="text-xs uppercase tracking-wider text-ok font-semibold">
-                      Writing corregido
-                    </p>
-                  </div>
-                  <p className="text-xs text-muted mb-1">Nota del Writing</p>
-                  <div className="flex items-baseline gap-2 mb-4">
-                    <span className="text-4xl font-bold text-navy tabular-nums">
-                      15
-                    </span>
-                    <span className="text-lg text-navy">/ 20</span>
-                    <span className="text-sm text-muted ml-2">
-                      (75% · Grade B)
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-4 gap-2 mb-4">
-                    {[
-                      { l: "Content", v: 4 },
-                      { l: "Comm.", v: 4 },
-                      { l: "Org.", v: 4 },
-                      { l: "Lang.", v: 3 },
-                    ].map((c) => (
-                      <div
-                        key={c.l}
-                        className="text-center rounded border border-rule bg-paper p-2"
-                      >
-                        <p className="text-xs text-muted mb-1">{c.l}</p>
-                        <p className="text-lg font-semibold text-ink tabular-nums">
-                          {c.v}
-                        </p>
-                        <p className="text-xs text-muted">/ 5</p>
-                      </div>
-                    ))}
-                  </div>
-
-                  <p className="text-xs text-muted mb-2 font-medium">
-                    Feedback:
-                  </p>
-                  <p className="text-xs text-ink leading-relaxed">
-                    Buen essay con estructura clara. Uso adecuado de
-                    conectores. Vocabulario relevante al tema. Corregir:
-                    &ldquo;less cars&rdquo; → &ldquo;fewer cars&rdquo;, y
-                    &ldquo;is true that&rdquo; → &ldquo;it is true that&rdquo;.
+              <article className="relative flex min-h-[320px] flex-col overflow-hidden rounded-[24px] bg-navy p-8 text-white">
+                <ContourRings tone="dark" seed={19} rings={12} accent={5} cx={90} cy={90} spread={80} className="pointer-events-none absolute inset-0 h-full w-full" />
+                <div className="relative">
+                  <Clock className="h-6 w-6 text-mint" />
+                  <p className="mt-6 font-display text-6xl font-semibold tracking-[-0.04em] tabular-nums">15–45 s</p>
+                  <p className="mt-2 text-sm text-white/75">
+                    lo que suele tardar la corrección, según la longitud del texto.
                   </p>
                 </div>
-              </div>
+              </article>
             </div>
           </div>
         </section>
 
-        {/* ═══════════════════════════════════
-            PROBLEMA
-            ═══════════════════════════════════ */}
-        <section className="border-b border-rule bg-paper">
-          <div className="max-w-site mx-auto px-6 py-20">
-            <div className="max-w-3xl">
-              <p className="text-xs uppercase tracking-wider text-muted mb-3 font-medium">
-                El problema
-              </p>
-              <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                Practicar Writing sin feedback es perder el tiempo.
-              </h2>
-              <div className="mt-6 space-y-4 text-muted leading-relaxed">
-                <p>
-                  Puedes hacer muchos ejercicios de Reading y Use of English por tu cuenta y
-                  saber si vas bien porque las respuestas son objetivas. Pero
-                  el Writing no. Un Writing sin corregir es solo texto: no
-                  sabes si tu &ldquo;good vocabulary&rdquo; es realmente B2 o
-                  aún es B1, ni si tu estructura vale un 3 o un 5.
-                </p>
-                <p>
-                  Normalmente hay dos caminos: esperar a que un profesor te
-                  lo corrija, que lleva días y cuesta dinero, o corregirte tú
-                  sin saber qué criterio te está bajando la nota.
-                </p>
-                <p>
-                  La IA de Acertlio aplica los criterios públicos de evaluación de Cambridge y
-                  responde en español en 30 segundos. Escribe → corrige →
-                  aprende → repite.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ═══════════════════════════════════
-            CÓMO FUNCIONA — 3 pasos (HowTo)
-            ═══════════════════════════════════ */}
-        <section className="border-b border-rule">
-          <div className="max-w-site mx-auto px-6 py-20">
-            <div className="max-w-3xl mb-12">
-              <p className="text-xs uppercase tracking-wider text-saffron mb-3 font-medium">
-                Cómo funciona
-              </p>
-              <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                Tres pasos y tu writing está corregido.
-              </h2>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-px bg-rule rounded overflow-hidden border border-rule">
+        {/* 02 · Cómo funciona */}
+        <section className="bg-mint-soft/50 py-24 lg:py-32">
+          <div className="max-w-site mx-auto px-6">
+            <SectionHead n="02" label="Cómo funciona" title="Tres pasos y tu Writing está corregido." />
+            <ol className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-3">
               {steps.map((s) => {
                 const Icon = s.icon;
                 return (
-                  <div key={s.n} className="bg-white p-8">
-                    <div className="flex items-center justify-between mb-4">
-                      <Icon
-                        className="h-6 w-6 text-navy"
-                        strokeWidth={1.5}
-                      />
-                      <span className="font-mono text-xs text-saffron">
-                        {s.n}
+                  <li key={s.n} className="flex flex-col rounded-[24px] bg-white p-8 ring-1 ring-rule">
+                    <div className="flex items-center justify-between">
+                      <span className="grid h-11 w-11 place-items-center rounded-full bg-mint-soft text-navy">
+                        <Icon className="h-5 w-5" strokeWidth={1.75} />
                       </span>
+                      <span className="font-display text-3xl font-semibold tracking-[-0.04em] text-navy/20 tabular-nums">{s.n}</span>
                     </div>
-                    <h3 className="font-semibold text-ink text-lg leading-snug">
-                      {s.t}
-                    </h3>
-                    <p className="text-sm text-muted mt-3 leading-relaxed">
-                      {s.b}
-                    </p>
-                  </div>
+                    <h3 className="mt-6 font-display text-xl font-semibold leading-snug text-ink">{s.t}</h3>
+                    <p className="mt-3 text-sm leading-relaxed text-muted">{s.b}</p>
+                  </li>
                 );
               })}
-            </div>
+            </ol>
           </div>
         </section>
 
-        {/* ═══════════════════════════════════
-            RÚBRICA — 4 criterios
-            ═══════════════════════════════════ */}
-        <section className="border-b border-rule bg-paper">
-          <div className="max-w-site mx-auto px-6 py-20">
-            <div className="max-w-3xl mb-12">
-              <p className="text-xs uppercase tracking-wider text-muted mb-3 font-medium">
-                Qué evalúa la IA
-              </p>
-              <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                Los 4 criterios públicos de evaluación de Cambridge.
-              </h2>
-              <p className="mt-4 text-muted leading-relaxed">
-                Cada criterio se puntúa de 0 a 5. La suma da tu nota total
-                sobre 20, que se traduce a la Cambridge English Scale.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-px bg-rule rounded overflow-hidden border border-rule">
-              {criteria.map((c) => (
-                <div key={c.letter} className="bg-white p-7">
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 flex items-center justify-center h-12 w-12 rounded bg-navy text-white font-bold text-lg">
-                      {c.letter}
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-ink text-lg">
-                        {c.title}
-                      </h3>
-                      <p className="text-xs text-muted uppercase tracking-wider mt-0.5">
-                        {c.subtitle}
-                      </p>
-                      <p className="text-sm text-muted mt-3 leading-relaxed">
-                        {c.body}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ═══════════════════════════════════
-            EJEMPLO REAL
-            ═══════════════════════════════════ */}
-        <section className="border-b border-rule">
-          <div className="max-w-site mx-auto px-6 py-20">
-            <div className="max-w-3xl mb-12">
-              <p className="text-xs uppercase tracking-wider text-saffron mb-3 font-medium">
-                Ejemplo real
-              </p>
-              <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                Cómo corrige la IA un writing de B2 First.
-              </h2>
-            </div>
-
-            <div className="grid lg:grid-cols-2 gap-8">
-              {/* Prompt + Student text */}
-              <div>
-                <p className="text-xs uppercase tracking-wider text-muted mb-2 font-medium">
-                  Tarea
-                </p>
-                <div className="rounded border border-rule bg-paper p-5 mb-6">
-                  <p className="text-xs text-navy font-semibold mb-2">
-                    {exampleCorrection.task}
-                  </p>
-                  <p className="text-xs text-muted leading-relaxed italic">
-                    {exampleCorrection.prompt}
-                  </p>
-                </div>
-
-                <p className="text-xs uppercase tracking-wider text-muted mb-2 font-medium">
-                  Respuesta del alumno
-                </p>
-                <div className="rounded border border-rule bg-white p-5 font-mono text-xs leading-relaxed whitespace-pre-wrap text-ink max-h-80 overflow-y-auto">
-                  {exampleCorrection.studentText}
-                </div>
-              </div>
-
-              {/* Corrección */}
-              <div>
-                <p className="text-xs uppercase tracking-wider text-ok mb-2 font-medium flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4" />
-                  Corrección de la IA
-                </p>
-
-                <div className="rounded border-2 border-navy/20 bg-white p-5 mb-4">
-                  <p className="text-xs text-muted mb-1">Nota del Writing</p>
-                  <div className="flex items-baseline gap-2 mb-3">
-                    <span className="text-5xl font-bold text-navy tabular-nums">
-                      {exampleCorrection.scores.total}
-                    </span>
-                    <span className="text-xl text-navy">/ 20</span>
-                  </div>
-                  <p className="text-xs text-muted mb-4">
-                    {exampleCorrection.scores.band}
-                  </p>
-                  <div className="grid grid-cols-4 gap-2">
-                    {[
-                      {
-                        l: "Content",
-                        v: exampleCorrection.scores.content,
-                      },
-                      {
-                        l: "Comm.",
-                        v: exampleCorrection.scores.communicative,
-                      },
-                      {
-                        l: "Org.",
-                        v: exampleCorrection.scores.organisation,
-                      },
-                      {
-                        l: "Lang.",
-                        v: exampleCorrection.scores.language,
-                      },
-                    ].map((c) => (
-                      <div
-                        key={c.l}
-                        className="text-center rounded border border-rule bg-paper p-2"
-                      >
-                        <p className="text-xs text-muted mb-1">{c.l}</p>
-                        <p className="text-xl font-semibold text-ink tabular-nums">
-                          {c.v}
-                        </p>
-                        <p className="text-xs text-muted">/ 5</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="rounded border border-rule bg-paper p-5">
-                  <p className="text-xs text-muted mb-2 font-medium uppercase tracking-wider">
-                    Feedback
-                  </p>
-                  <p className="text-xs text-ink leading-relaxed whitespace-pre-wrap">
-                    {exampleCorrection.feedback}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ═══════════════════════════════════
-            COMPARATIVA
-            ═══════════════════════════════════ */}
-        <section className="border-b border-rule bg-paper">
-          <div className="max-w-site mx-auto px-6 py-20">
-            <div className="max-w-3xl mb-10">
-              <p className="text-xs uppercase tracking-wider text-muted mb-3 font-medium">
-                Comparativa
-              </p>
-              <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                Acertlio frente a corregirte solo o esperar a un profesor.
-              </h2>
-              <p className="mt-4 text-muted leading-relaxed">
-                Un profesor sigue siendo la mejor referencia antes del examen.
-                La corrección con IA sirve para practicar mucho entre medias,
-                con nota por criterio y explicación en español.
-              </p>
-            </div>
-
-            <div className="overflow-x-auto">
-              <div className="rounded border border-rule bg-white overflow-hidden min-w-[720px]">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-rule bg-paper">
-                      <th className="text-left p-4 font-medium text-ink w-1/3">
-                        &nbsp;
-                      </th>
-                      <th className="text-center p-4 font-semibold text-navy">
-                        Acertlio
-                      </th>
-                      <th className="text-center p-4 font-medium text-muted">
-                        Por tu cuenta
-                      </th>
-                      <th className="text-center p-4 font-medium text-muted">
-                        Profesor
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {comparison.map((row, i) => (
-                      <tr
-                        key={i}
-                        className={
-                          i < comparison.length - 1
-                            ? "border-b border-rule"
-                            : ""
-                        }
-                      >
-                        <td className="p-4 font-medium text-ink">
-                          {row.feature}
-                        </td>
-                        <td className="p-4 bg-navy/5">
-                          <ComparisonCell value={row.acertlio} />
-                        </td>
-                        <td className="p-4">
-                          <ComparisonCell value={row.solo} />
-                        </td>
-                        <td className="p-4">
-                          <ComparisonCell value={row.proffesor} />
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ═══════════════════════════════════
-            USOS PRINCIPALES
-            ═══════════════════════════════════ */}
-        <section className="border-b border-rule">
-          <div className="max-w-site mx-auto px-6 py-20">
-            <div className="max-w-3xl mb-12">
-              <p className="text-xs uppercase tracking-wider text-saffron mb-3 font-medium">
-                Para quién es
-              </p>
-              <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                Ideal para preparar el Writing por tu cuenta.
-              </h2>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-px bg-rule rounded overflow-hidden border border-rule">
-              {[
-                {
-                  icon: Target,
-                  t: "Alumnos que preparan Cambridge",
-                  b: "Escribe → corrige → aprende → repite. Con el plan de alumno (9,95 €/mes + IVA) puedes corregir hasta 10 Writings al día, sin esperar a nadie.",
-                },
-                {
-                  icon: Users,
-                  t: "Profesores particulares",
-                  b: "Pasas más tiempo enseñando y menos poniendo cruces rojas. Editas la corrección de la IA y la personalizas antes de dársela al alumno.",
-                },
-                {
-                  icon: Award,
-                  t: "Academias de idiomas",
-                  b: "Plan Business para academias completas con panel del profesor, gestión multi-grupo y corrección IA validada por el profesor.",
-                },
-              ].map((u) => {
-                const Icon = u.icon;
+        {/* 03 · Los 4 criterios */}
+        <section className="py-24 lg:py-32">
+          <div className="max-w-site mx-auto px-6">
+            <SectionHead
+              n="03"
+              label="Qué evalúa la IA"
+              title="Los 4 criterios públicos de evaluación de Cambridge."
+              lead="Cada criterio se puntúa de 0 a 5. La suma da una nota orientativa sobre 20."
+            />
+            <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2">
+              {criteria.map((c, i) => {
+                const tone = criteriaTones[i];
+                const dark = tone.includes("text-white");
                 return (
-                  <div key={u.t} className="bg-white p-7">
-                    <Icon
-                      className="h-6 w-6 text-navy mb-4"
-                      strokeWidth={1.5}
-                    />
-                    <h3 className="font-semibold text-ink">{u.t}</h3>
-                    <p className="text-sm text-muted mt-3 leading-relaxed">
-                      {u.b}
-                    </p>
-                  </div>
+                  <article key={c.letter} className={`flex gap-5 rounded-[24px] p-8 ${tone}`}>
+                    <span
+                      className={`grid h-14 w-14 flex-shrink-0 place-items-center rounded-2xl font-display text-lg font-semibold ${
+                        dark ? "bg-mint text-navy" : "bg-navy text-white"
+                      }`}
+                    >
+                      {c.letter}
+                    </span>
+                    <div>
+                      <h3 className={`font-display text-xl font-semibold ${dark ? "" : "text-ink"}`}>{c.title}</h3>
+                      <p className={`mt-0.5 text-sm ${dark ? "text-white/60" : "opacity-70"}`}>{c.subtitle}</p>
+                      <p className={`mt-3 text-sm leading-relaxed ${dark ? "text-white/80" : "opacity-90"}`}>{c.body}</p>
+                    </div>
+                  </article>
                 );
               })}
             </div>
+          </div>
+        </section>
 
-            <div className="mt-8 flex flex-wrap gap-3 justify-center">
-              <Link href="/precios">
-                <Button variant="secondary" size="lg">
-                  Ver planes para alumnos
-                </Button>
-              </Link>
-              <Link href="/academias">
-                <Button variant="secondary" size="lg">
-                  Ver planes para academias
-                </Button>
-              </Link>
+        {/* 04 · Ejemplo */}
+        <section className="bg-paper py-24 lg:py-32">
+          <div className="max-w-site mx-auto px-6">
+            <SectionHead n="04" label="Ejemplo" title="Así corrige la IA un Writing de B2 First." />
+            <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-2">
+              <div className="space-y-5">
+                <div className="rounded-[24px] bg-navy-50 p-7">
+                  <p className="text-sm font-semibold text-navy">{exampleCorrection.task}</p>
+                  <p className="mt-2 text-sm italic leading-relaxed text-muted">{exampleCorrection.prompt}</p>
+                </div>
+                <div className="rounded-[24px] bg-white p-7 ring-1 ring-rule">
+                  <p className="text-sm text-muted">Texto del alumno</p>
+                  <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-ink">{exampleCorrection.studentText}</p>
+                </div>
+              </div>
+              <div className="space-y-5">
+                <ScoreCard />
+                <div className="rounded-[24px] bg-mint-soft p-7">
+                  <p className="mb-3 text-sm text-muted">Feedback de la IA</p>
+                  <Feedback text={exampleCorrection.feedback} />
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* ═══════════════════════════════════
-            FAQ
-            ═══════════════════════════════════ */}
-        <section className="border-b border-rule bg-paper">
-          <div className="max-w-site mx-auto px-6 py-20">
-            <div className="max-w-3xl mb-10">
-              <p className="text-xs uppercase tracking-wider text-muted mb-3 font-medium">
-                Preguntas frecuentes
-              </p>
-              <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                Lo que otros alumnos y profesores nos preguntan.
-              </h2>
+        {/* 05 · Comparativa */}
+        <section className="py-24 lg:py-32">
+          <div className="max-w-site mx-auto px-6">
+            <SectionHead
+              n="05"
+              label="Comparativa"
+              title="Acertlio, corregirte por tu cuenta o esperar a un profesor."
+              lead="Un profesor sigue siendo la mejor referencia antes del examen. La corrección con IA sirve para practicar mucho entre medias, con nota por criterio y explicación en español."
+            />
+            <div className="mt-14 overflow-x-auto">
+              <div className="min-w-[720px] overflow-hidden rounded-[24px] ring-1 ring-rule">
+                <div className="grid grid-cols-12 bg-paper text-sm">
+                  <p className="col-span-6 p-5" />
+                  <p className="col-span-2 bg-navy p-5 text-center font-display font-semibold text-white">Acertlio</p>
+                  <p className="col-span-2 p-5 text-center text-muted">Por tu cuenta</p>
+                  <p className="col-span-2 p-5 text-center text-muted">Profesor</p>
+                </div>
+                {comparison.map((row) => (
+                  <div key={row.feature} className="grid grid-cols-12 items-center border-t border-rule">
+                    <p className="col-span-6 p-5 text-sm font-medium text-ink">{row.feature}</p>
+                    <div className="col-span-2 flex h-full items-center justify-center bg-navy p-5">
+                      <ComparisonCell value={row.acertlio} highlight />
+                    </div>
+                    <div className="col-span-2 p-5"><ComparisonCell value={row.solo} /></div>
+                    <div className="col-span-2 p-5"><ComparisonCell value={row.profesor} /></div>
+                  </div>
+                ))}
+              </div>
             </div>
+          </div>
+        </section>
 
-            <div className="max-w-3xl divide-y divide-rule border-y border-rule">
-              {faqs.map((f, i) => (
-                <details key={i} className="group py-5">
-                  <summary className="flex items-center justify-between cursor-pointer list-none">
-                    <h3 className="font-medium text-ink text-base pr-4">
-                      {f.q}
-                    </h3>
-                    <span className="text-muted text-2xl group-open:rotate-45 transition-transform flex-shrink-0">
-                      +
-                    </span>
-                  </summary>
-                  <p className="mt-3 text-sm text-muted leading-relaxed pr-8">
-                    {f.a}
+        {/* 06 · Para quién */}
+        <section className="bg-mint-soft/50 py-24 lg:py-32">
+          <div className="max-w-site mx-auto px-6">
+            <SectionHead n="06" label="Para quién es" title="Para practicar el Writing todas las veces que haga falta." />
+            <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-3">
+              <article className="relative flex min-h-[340px] flex-col overflow-hidden rounded-[24px] bg-mint p-8 text-navy">
+                <Target className="h-6 w-6" />
+                <h3 className="mt-6 font-display text-2xl font-semibold tracking-[-0.02em]">Alumnos que preparan Cambridge</h3>
+                <p className="mt-3 text-sm leading-relaxed text-navy/80">
+                  Con el plan de alumno (9,95 €/mes + IVA) corriges hasta 10 Writings al día,
+                  sin esperar a nadie.
+                </p>
+                <Link href="/precios?tab=alumnos" className="mt-auto inline-flex items-center gap-1.5 pt-8 font-display text-sm font-semibold transition-all hover:gap-2.5">
+                  Plan de alumno <ArrowRight className="h-4 w-4" />
+                </Link>
+              </article>
+              <article className="flex flex-col rounded-[24px] bg-white p-8 ring-1 ring-rule">
+                <Users className="h-6 w-6 text-navy" />
+                <h3 className="mt-6 font-display text-2xl font-semibold tracking-[-0.02em] text-ink">Profesores</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  En una academia, el profesor revisa la corrección de la IA y, si hace
+                  falta, cambia la nota o el feedback. Más tiempo para enseñar y menos poniendo cruces rojas.
+                </p>
+              </article>
+              <article className="relative flex flex-col overflow-hidden rounded-[24px] bg-navy p-8 text-white">
+                <ContourRings tone="dark" seed={37} rings={10} accent={4} cx={100} cy={100} spread={80} className="pointer-events-none absolute inset-0 h-full w-full" />
+                <div className="relative flex flex-1 flex-col">
+                  <Award className="h-6 w-6 text-mint" />
+                  <h3 className="mt-6 font-display text-2xl font-semibold tracking-[-0.02em]">Academias de idiomas</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-white/75">
+                    Planes desde 20 plazas con panel del profesor, grupos, informes y
+                    corrección IA que el profesor puede revisar.
                   </p>
-                </details>
-              ))}
+                  <Link href="/academias" className="mt-auto inline-flex items-center gap-1.5 pt-8 font-display text-sm font-semibold transition-all hover:gap-2.5">
+                    Planes para academias <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </article>
             </div>
           </div>
         </section>
 
-        {/* ═══════════════════════════════════
-            CTA FINAL
-            ═══════════════════════════════════ */}
-        <section className="bg-navy text-white">
-          <div className="max-w-site mx-auto px-6 py-20 grid md:grid-cols-12 gap-8 items-center">
-            <div className="md:col-span-8">
-              <h2 className="font-semibold text-3xl md:text-4xl tracking-tight leading-tight">
-                Empieza a corregir con IA hoy mismo.
-              </h2>
-              <p className="mt-4 text-white/80 leading-relaxed max-w-2xl">
-                7 días de prueba gratis. Sin tarjeta. 6 correcciones IA de
-                writings incluidas. Cancela cuando quieras.
-              </p>
-            </div>
-            <div className="md:col-span-4 md:text-right">
-              <Link href="/empezar">
-                <Button
-                  variant="secondary"
-                  size="lg"
-                  className="bg-white text-ink"
-                >
-                  Probar gratis 7 días
-                </Button>
+        <FaqSection
+          n="07"
+          title="Lo que nos preguntan."
+          intro={
+            <p>
+              ¿Algo más?{" "}
+              <Link href="/contacto" className="font-medium text-navy underline underline-offset-4">
+                Escríbenos
               </Link>
-            </div>
-          </div>
-        </section>
+              .
+            </p>
+          }
+          faqs={faqs}
+        />
+
+        <ClosingCta
+          n="08"
+          label="Empieza hoy"
+          title="Corrige tu próximo Writing con IA."
+          text="7 días gratis, sin tarjeta. Incluye hasta 3 simulacros con sus 6 correcciones de Writing."
+          seed={29}
+          actions={
+            <>
+              <Link href="/empezar">
+                <Button size="lg" className="bg-navy text-white hover:bg-navy-700">Probar gratis 7 días</Button>
+              </Link>
+              <Link href="/prueba">
+                <Button size="lg" variant="secondary" className="border-transparent">Prueba rápida sin registro</Button>
+              </Link>
+            </>
+          }
+        />
+
+        <IndependenceNote />
       </main>
 
       <MarketingFooter />

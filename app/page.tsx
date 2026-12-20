@@ -132,7 +132,7 @@ const faqs = [
   },
   {
     q: "¿Y si tengo una academia?",
-    a: "Los planes para academias empiezan en 49,95 €/mes + IVA (20 plazas). Incluyen panel del profesor, gestión multi-grupo, informes de progreso y corrección IA validada por el profesor. Consulta la página /academias para más detalles.",
+    a: "Los planes para academias empiezan en 49,95 €/mes + IVA (20 plazas). Incluyen panel del profesor, gestión multi-grupo, informes de progreso y corrección IA que el profesor puede revisar y ajustar. Consulta la página /academias para más detalles.",
   },
   {
     q: "¿Cuánto tarda en corregir un Writing la IA?",

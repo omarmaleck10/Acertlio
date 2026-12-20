@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, Sparkles, Clock, User, GraduationCap } from "lucide-react";
+import { Check, ArrowRight, User, GraduationCap } from "lucide-react";
 import {
   yearlyDiscount as computeYearlyDiscount,
   monthlyEquivalent as computeMonthlyEquivalent,
@@ -34,297 +34,211 @@ interface Props {
   individualPlan: Plan;
 }
 
-export function PricingTabs({
-  startTab,
-  academyPlans,
-  enterprisePlan,
-  individualPlan,
-}: Props) {
+function Segmented<T extends string>({
+  value,
+  onChange,
+  options,
+  label,
+}: {
+  value: T;
+  onChange: (v: T) => void;
+  options: { v: T; l: React.ReactNode }[];
+  label: string;
+}) {
+  return (
+    <div role="tablist" aria-label={label} className="inline-flex rounded-full border border-rule bg-white p-1 text-sm">
+      {options.map((o) => (
+        <button
+          key={o.v}
+          role="tab"
+          aria-selected={value === o.v}
+          onClick={() => onChange(o.v)}
+          className={`inline-flex items-center gap-2 rounded-full px-5 py-2 font-display font-semibold transition-colors ${
+            value === o.v ? "bg-navy text-white" : "text-muted hover:text-ink"
+          }`}
+        >
+          {o.l}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function PricingTabs({ startTab, academyPlans, enterprisePlan, individualPlan }: Props) {
   const [tab, setTab] = useState<"academies" | "individual">(startTab);
   const [interval, setInterval] = useState<"monthly" | "yearly">("monthly");
 
-  const yearlyDiscount = computeYearlyDiscount;
-  const monthlyEquivalent = computeMonthlyEquivalent;
+  const indPrice =
+    interval === "monthly"
+      ? individualPlan.monthly.price
+      : computeMonthlyEquivalent(individualPlan.yearly.price);
 
   return (
-    <div className="mt-10">
-      {/* Tabs de tipo de cliente */}
-      <div className="flex justify-center mb-4">
-        <div className="inline-flex rounded-lg border border-rule bg-white p-1">
-          <button
-            onClick={() => setTab("academies")}
-            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded font-medium text-sm transition-colors ${
-              tab === "academies"
-                ? "bg-navy text-white"
-                : "text-muted hover:text-ink"
-            }`}
-          >
-            <GraduationCap className="h-4 w-4" />
-            Para academias
-          </button>
-          <button
-            onClick={() => setTab("individual")}
-            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded font-medium text-sm transition-colors ${
-              tab === "individual"
-                ? "bg-navy text-white"
-                : "text-muted hover:text-ink"
-            }`}
-          >
-            <User className="h-4 w-4" />
-            Para alumnos
-          </button>
-        </div>
+    <div>
+      <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <Segmented
+          label="Tipo de cliente"
+          value={tab}
+          onChange={setTab}
+          options={[
+            { v: "individual", l: <><User className="h-4 w-4" /> Alumnos</> },
+            { v: "academies", l: <><GraduationCap className="h-4 w-4" /> Academias</> },
+          ]}
+        />
+        <Segmented
+          label="Periodo de pago"
+          value={interval}
+          onChange={setInterval}
+          options={[
+            { v: "monthly", l: "Mensual" },
+            {
+              v: "yearly",
+              l: (
+                <>
+                  Anual
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-xs ${
+                      interval === "yearly" ? "bg-mint text-navy" : "bg-mint-soft text-mint-ink"
+                    }`}
+                  >
+                    2 meses gratis
+                  </span>
+                </>
+              ),
+            },
+          ]}
+        />
       </div>
 
-      {/* Toggle mensual/anual */}
-      <div className="flex justify-center mb-10">
-        <div className="inline-flex rounded-full border border-rule bg-white p-1 text-sm">
-          <button
-            onClick={() => setInterval("monthly")}
-            className={`px-4 py-1.5 rounded-full font-medium transition-colors ${
-              interval === "monthly"
-                ? "bg-navy text-white"
-                : "text-muted hover:text-ink"
-            }`}
-          >
-            Mensual
-          </button>
-          <button
-            onClick={() => setInterval("yearly")}
-            className={`px-4 py-1.5 rounded-full font-medium transition-colors inline-flex items-center gap-1.5 ${
-              interval === "yearly"
-                ? "bg-navy text-white"
-                : "text-muted hover:text-ink"
-            }`}
-          >
-            Anual
-            <span
-              className={`inline-flex items-center rounded-full px-1.5 py-0.5 text-xs font-semibold ${
-                interval === "yearly"
-                  ? "bg-white/20 text-white"
-                  : "bg-saffron/15 text-saffron"
-              }`}
-            >
-              2 meses gratis
-            </span>
-          </button>
-        </div>
-      </div>
-
-      {/* ─── TAB Academias ────────────────────────────────────────── */}
+      {/* ─── Academias ─────────────────────────────────────────── */}
       {tab === "academies" && (
         <>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
             {Object.values(academyPlans).map((plan) => {
-              const price =
-                interval === "monthly" ? plan.monthly.price : plan.yearly.price;
-              const shownPrice =
-                interval === "monthly" ? price : monthlyEquivalent(price);
+              const total = interval === "monthly" ? plan.monthly.price : plan.yearly.price;
+              const shown = interval === "monthly" ? total : computeMonthlyEquivalent(total);
               const discount =
-                interval === "yearly"
-                  ? yearlyDiscount(plan.monthly.price, plan.yearly.price)
-                  : 0;
+                interval === "yearly" ? computeYearlyDiscount(plan.monthly.price, plan.yearly.price) : 0;
+              const dark = !!plan.popular;
               return (
-                <PlanCard
+                <article
                   key={plan.key}
-                  plan={plan}
-                  interval={interval}
-                  shownPrice={shownPrice}
-                  totalPrice={price}
-                  discount={discount}
-                  cta="Empezar prueba gratis"
-                  ctaHref={`/empezar/academia?plan=${plan.key}&interval=${interval}`}
-                  ctaNote="14 días gratis · sin tarjeta"
-                />
+                  className={`relative flex flex-col overflow-hidden rounded-[24px] p-8 ${
+                    dark ? "bg-navy text-white" : "bg-white ring-1 ring-rule"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-display text-2xl font-semibold tracking-[-0.02em]">{plan.name}</h3>
+                    {plan.popular && (
+                      <span className="rounded-full bg-mint px-3 py-1 text-xs font-semibold text-navy">Recomendado</span>
+                    )}
+                  </div>
+                  <p className={`mt-2 min-h-[40px] text-sm ${dark ? "text-white/70" : "text-muted"}`}>{plan.description}</p>
+
+                  <p className="mt-6 font-display text-5xl font-semibold tracking-[-0.04em] tabular-nums">
+                    {formatPrice(shown)}&nbsp;€
+                    <span className={`ml-1 text-base font-normal tracking-normal ${dark ? "text-white/60" : "text-muted"}`}>/mes</span>
+                  </p>
+                  <p className={`mt-1 text-xs ${dark ? "text-white/60" : "text-muted"}`}>
+                    {interval === "yearly"
+                      ? `${formatPrice(total)} €/año + IVA · ahorras ${discount} %`
+                      : "+ IVA · sin permanencia"}
+                  </p>
+
+                  {plan.seats && (
+                    <p className={`mt-6 rounded-2xl px-4 py-3 text-sm ${dark ? "bg-white/10" : "bg-mint-soft text-navy"}`}>
+                      <span className="font-display text-lg font-semibold tabular-nums">{plan.seats}</span> plazas de alumno
+                    </p>
+                  )}
+
+                  <ul className="mt-6 flex-1 space-y-2.5">
+                    {plan.features.map((f, i) => (
+                      <li key={i} className={`flex items-start gap-2 text-sm ${dark ? "text-white/85" : "text-ink"}`}>
+                        <Check className={`mt-0.5 h-4 w-4 shrink-0 ${dark ? "text-mint" : "text-ok"}`} />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <Link
+                    href={`/empezar/academia?plan=${plan.key}&interval=${interval}`}
+                    className={`mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full font-display font-semibold transition-colors ${
+                      dark ? "bg-mint text-navy hover:bg-mint-600" : "bg-navy text-white hover:bg-navy-600"
+                    }`}
+                  >
+                    Empezar prueba gratis <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <p className={`mt-2 text-center text-xs ${dark ? "text-white/60" : "text-muted"}`}>14 días gratis · sin tarjeta</p>
+                </article>
               );
             })}
           </div>
 
-          {/* Enterprise */}
-          <div className="mt-6 rounded-lg border border-rule bg-white p-6 flex flex-col md:flex-row md:items-center gap-4">
+          <div className="mt-5 flex flex-col gap-5 rounded-[24px] bg-mint-soft p-8 md:flex-row md:items-center">
             <div className="flex-1">
-              <div className="flex items-center gap-2 mb-1">
-                <Sparkles className="h-4 w-4 text-navy" />
-                <h3 className="text-lg font-semibold text-ink">
-                  {enterprisePlan.name}
-                </h3>
-              </div>
-              <p className="text-sm text-muted">
-                {enterprisePlan.description} Desde{" "}
-                <strong className="text-ink">{enterprisePlan.priceFrom} €/mes</strong>.
+              <p className="text-sm text-muted">{enterprisePlan.name}</p>
+              <p className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-ink">
+                {enterprisePlan.description}
+              </p>
+              <p className="mt-2 text-sm text-muted">
+                Más de 100 plazas, desde{" "}
+                <strong className="text-ink">{enterprisePlan.priceFrom} €/mes + IVA</strong>. Precio anual a medida.
               </p>
             </div>
             <Link
               href="/contacto?plan=enterprise"
-              className="inline-flex items-center justify-center h-11 px-5 rounded border-2 border-navy text-navy text-sm font-medium hover:bg-navy-50 shrink-0"
+              className="inline-flex h-12 shrink-0 items-center justify-center rounded-full bg-navy px-7 font-display font-semibold text-white hover:bg-navy-600"
             >
-              Hablar con ventas
+              Hablar con nosotros
             </Link>
           </div>
         </>
       )}
 
-      {/* ─── TAB Individuales ────────────────────────────────────── */}
+      {/* ─── Alumnos ───────────────────────────────────────────── */}
       {tab === "individual" && (
-        <div className="max-w-2xl mx-auto">
-          <div className="rounded-lg border-2 border-navy bg-white p-8 relative">
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-saffron text-navy text-xs font-semibold uppercase tracking-wider">
-              7 días gratis
-            </div>
-
-            <h3 className="text-2xl font-semibold text-ink">
-              {individualPlan.name}
+        <div className="mt-10 grid grid-cols-1 overflow-hidden rounded-[24px] lg:grid-cols-12">
+          <div className="bg-navy p-8 text-white lg:col-span-5 lg:p-10">
+            <p className="text-sm text-white/60">{individualPlan.name}</p>
+            <h3 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-[-0.02em]">
+              Preparo Cambridge por mi cuenta.
             </h3>
-            <p className="text-sm text-muted mt-1">
-              {individualPlan.description}
+            <p className="mt-8 font-display text-6xl font-semibold tracking-[-0.04em] tabular-nums">
+              {formatPrice(indPrice)}&nbsp;€
+              <span className="ml-1 text-base font-normal tracking-normal text-white/60">/mes + IVA</span>
             </p>
-
-            <div className="mt-6 flex items-baseline gap-2">
-              <span className="whitespace-nowrap text-5xl font-bold text-ink font-display tabular-nums">
-                {formatPrice(
-                  interval === "monthly"
-                    ? individualPlan.monthly.price
-                    : monthlyEquivalent(individualPlan.yearly.price),
-                )}
-                <span className="text-lg text-muted">{"\u00a0"}€</span>
-              </span>
-              <span className="text-sm text-muted">
-                /mes {interval === "yearly" && "facturado anualmente"}
-              </span>
-            </div>
-            <p className="text-xs text-muted mt-1">
-              + IVA ·{" "}
-              <strong className="font-semibold text-ink">
-                {formatPrice(
-                  withVAT(
-                    interval === "monthly"
-                      ? individualPlan.monthly.price
-                      : monthlyEquivalent(individualPlan.yearly.price),
-                  ),
-                )}
-                {"\u00a0"}€/mes con IVA incluido
-              </strong>
+            <p className="mt-2 text-sm text-white/70">
+              {formatPrice(withVAT(indPrice))} €/mes con IVA
+              {interval === "yearly" && ` · ${formatPrice(individualPlan.yearly.price)} €/año + IVA`}
             </p>
-            <p className="text-xs text-muted mt-0.5">
-              Sin permanencia · cancela cuando quieras
+            <Link
+              href={`/individual/empezar?interval=${interval}`}
+              className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-mint px-7 font-display font-semibold text-navy hover:bg-mint-600"
+            >
+              Empezar gratis 7 días <ArrowRight className="h-4 w-4" />
+            </Link>
+            <p className="mt-3 text-sm text-white/70">
+              Sin tarjeta. Si te convence, activas el plan desde tu panel; si no, no pagas nada.
             </p>
-
-            <ul className="mt-6 space-y-2.5">
+            <Link href="/prueba" className="mt-6 inline-block text-sm font-semibold text-mint underline-offset-4 hover:underline">
+              O haz antes la prueba rápida, sin registro →
+            </Link>
+          </div>
+          <div className="bg-mint-soft p-8 lg:col-span-7 lg:p-10">
+            <p className="text-sm text-muted">Qué incluye</p>
+            <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {individualPlan.features.map((f, i) => (
-                <li key={i} className="flex items-start gap-2 text-sm text-ink">
-                  <Check className="h-4 w-4 text-ok shrink-0 mt-0.5" />
+                <li key={i} className="flex items-start gap-2 rounded-2xl bg-white p-4 text-sm text-ink">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-ok" />
                   <span>{f}</span>
                 </li>
               ))}
             </ul>
-
-            <div className="mt-8 rounded border border-ok/30 bg-ok/5 p-4">
-              <p className="text-sm text-ink font-medium mb-1">
-                ✨ Empieza ya con 7 días de prueba
-              </p>
-              <p className="text-xs text-muted leading-relaxed">
-                Prueba con hasta 3 simulacros gratis y sin tarjeta. Si te
-                convence, activas el plan desde tu panel; si no, no pagas nada.
-              </p>
-              <div className="mt-4">
-                <Link
-                  href={`/individual/empezar?interval=${interval}`}
-                  className="inline-flex items-center gap-2 h-10 px-5 rounded bg-navy text-white text-sm font-semibold hover:bg-navy/90"
-                >
-                  Empezar prueba gratis →
-                </Link>
-              </div>
-            </div>
+            <p className="mt-6 text-sm text-muted">
+              La prueba gratis incluye hasta 3 simulacros completos con sus correcciones de Writing y 20 ejercicios de práctica.
+            </p>
           </div>
         </div>
-      )}
-    </div>
-  );
-}
-
-// ─── Card de plan ────────────────────────────────────────────────────
-function PlanCard({
-  plan,
-  interval,
-  shownPrice,
-  totalPrice,
-  discount,
-  cta,
-  ctaHref,
-  ctaNote,
-}: {
-  plan: Plan;
-  interval: "monthly" | "yearly";
-  shownPrice: number;
-  totalPrice: number;
-  discount: number;
-  cta: string;
-  ctaHref: string;
-  ctaNote?: string;
-}) {
-  return (
-    <div
-      className={`rounded-lg border-2 bg-white p-6 flex flex-col relative ${
-        plan.popular ? "border-navy" : "border-rule"
-      }`}
-    >
-      {plan.popular && (
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-navy text-white text-xs font-semibold uppercase tracking-wider">
-          Recomendado
-        </div>
-      )}
-
-      <h3 className="text-xl font-semibold text-ink">{plan.name}</h3>
-      <p className="text-sm text-muted mt-1 min-h-[40px]">{plan.description}</p>
-
-      <div className="mt-5">
-        <div className="flex items-baseline gap-1">
-          <span className="whitespace-nowrap text-4xl font-bold text-ink font-display tabular-nums">
-            {formatPrice(shownPrice)}
-            <span className="text-base text-muted">{"\u00a0"}€</span>
-          </span>
-          <span className="text-sm text-muted ml-1">/mes</span>
-        </div>
-        {interval === "yearly" && (
-          <p className="text-xs text-muted mt-0.5">
-            {formatPrice(totalPrice)} €/año · ahorras {discount}%
-          </p>
-        )}
-        {interval === "monthly" && (
-          <p className="text-xs text-muted mt-0.5">IVA no incluido</p>
-        )}
-      </div>
-
-      {plan.seats && (
-        <div className="mt-4 py-2 px-3 rounded bg-paper text-center">
-          <p className="text-xs uppercase tracking-wider text-muted">
-            Plazas concurrentes
-          </p>
-          <p className="font-mono font-semibold text-navy">{plan.seats}</p>
-        </div>
-      )}
-
-      <ul className="mt-5 space-y-2 flex-1">
-        {plan.features.map((f, i) => (
-          <li key={i} className="flex items-start gap-2 text-sm text-ink">
-            <Check className="h-4 w-4 text-ok shrink-0 mt-0.5" />
-            <span>{f}</span>
-          </li>
-        ))}
-      </ul>
-
-      <Link
-        href={ctaHref}
-        className={`mt-6 inline-flex items-center justify-center h-11 px-4 rounded text-sm font-medium ${
-          plan.popular
-            ? "bg-navy text-white hover:bg-navy-600"
-            : "border-2 border-navy text-navy hover:bg-navy-50"
-        }`}
-      >
-        {cta}
-      </Link>
-      {ctaNote && (
-        <p className="text-xs text-muted text-center mt-2">{ctaNote}</p>
       )}
     </div>
   );

@@ -58,7 +58,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
       {
         name: "Speaking",
         duration: "8-10 min",
-        description: "Dos candidatos y dos examinadores. Práctica guiada en Acertlio.",
+        description: "En parejas, con dos examinadores.",
       },
     ],
     totalDuration: "Aprox. 2 horas total",
@@ -71,7 +71,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     ],
     benefits: [
       "Formato Computer-Based con la estructura del examen de Cambridge",
-      "Corrección instantánea de Reading con nota Cambridge English Scale",
+      "Corrección instantánea de Reading con una nota estimada en la Cambridge English Scale",
       "Writing corregido con los 4 criterios públicos de evaluación de Cambridge",
       "Simulacros repetibles: practica cada mock las veces que necesites",
       "Estadísticas personalizadas de tu progreso por parte",
@@ -109,7 +109,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     metaTitle:
       "Preparación B1 Preliminary online — Simulacros de preparación | Acertlio",
     metaDescription:
-      "Prepara el examen Cambridge B1 Preliminary (PET) online. Simulacros en formato Computer-Based. Corrección automática con Cambridge English Scale y feedback pedagógico.",
+      "Prepara el examen Cambridge B1 Preliminary (PET) online. Simulacros en formato Computer-Based. Corrección automática con nota estimada en la Cambridge English Scale y feedback pedagógico.",
     hero: {
       kicker: "B1 Preliminary · PET",
       title: "Prepara tu B1 Preliminary con simulacros de preparación",
@@ -148,7 +148,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     ],
     benefits: [
       "Formato Computer-Based con la estructura del examen de Cambridge",
-      "Corrección instantánea con nota Cambridge English Scale",
+      "Corrección instantánea con una nota estimada en la Cambridge English Scale",
       "Writing corregido con los 4 criterios públicos de evaluación de Cambridge",
       "Feedback pedagógico: sabe dónde estás fallando y qué mejorar",
       "Repite los mocks tantas veces como quieras",
@@ -216,10 +216,10 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     ],
     benefits: [
       "Formato Computer-Based con la estructura del examen",
-      "Corrección automática con Cambridge English Scale",
+      "Corrección automática con una nota estimada en la Cambridge English Scale",
       "Writing corregido con los 4 criterios públicos de Cambridge (4 × 5 puntos)",
       "Feedback pedagógico personalizado en Reading y Use of English",
-      "Simulacros con dificultad calibrada al examen real",
+      "Simulacros con el tipo de tareas y el nivel de dificultad del examen",
       "Repite mocks las veces que necesites hasta dominar cada tipo de pregunta",
     ],
     gradeTable: [
@@ -246,7 +246,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     metaTitle:
       "Preparación C1 Advanced (CAE) online — Simulacros de preparación | Acertlio",
     metaDescription:
-      "Prepara el examen Cambridge C1 Advanced (CAE) online. Simulacros en formato Computer-Based, corrección automática Cambridge English Scale y feedback pedagógico.",
+      "Prepara el examen Cambridge C1 Advanced (CAE) online. Simulacros en formato Computer-Based, corrección automática con nota estimada en la Cambridge English Scale y feedback pedagógico.",
     hero: {
       kicker: "C1 Advanced · CAE",
       title: "Prepara tu C1 Advanced con simulacros de preparación",
@@ -286,7 +286,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     ],
     benefits: [
       "Formato Computer-Based con la estructura del examen",
-      "Corrección automática con Cambridge English Scale (160-210)",
+      "Corrección automática con una nota estimada en la Cambridge English Scale (160-210)",
       "Writing corregido con los 4 criterios públicos de evaluación de Cambridge",
       "Feedback pedagógico: sabe qué grammar/vocabulary trabajar",
       "Simulacros calibrados al nivel real del examen C1",
@@ -355,7 +355,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     ],
     benefits: [
       "Formato Computer-Based con la estructura del examen",
-      "Corrección automática con Cambridge English Scale (180-230)",
+      "Corrección automática con una nota estimada en la Cambridge English Scale (180-230)",
       "Writing corregido con los 4 criterios públicos de evaluación de Cambridge",
       "Feedback pedagógico específico para nivel proficiency",
       "Contenido calibrado al nivel más alto del examen real",
