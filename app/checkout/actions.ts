@@ -3,11 +3,10 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { stripe } from "@/lib/stripe/client";
+import { stripe, ivaTaxRates } from "@/lib/stripe/client";
 import {
   ACADEMY_PLANS,
   INDIVIDUAL_PLAN,
-  TRIAL_DAYS_ACADEMY,
   TRIAL_DAYS_INDIVIDUAL,
   type BillingInterval,
   type AcademyPlanKey,
@@ -83,13 +82,28 @@ export async function checkoutAcademyPlanAction(
     };
   }
 
+  // La academia ya tuvo su prueba gratis al registrarse (o por invitación):
+  // al pagar se conservan solo los días que le queden, no se regala otra.
+  const { data: currentSub } = await admin
+    .from("subscriptions")
+    .select("trial_ends_at")
+    .eq("academy_id", academy.id)
+    .maybeSingle();
+  const nowSec = Math.floor(Date.now() / 1000);
+  const trialEndSec = currentSub?.trial_ends_at
+    ? Math.floor(new Date(currentSub.trial_ends_at as string).getTime() / 1000)
+    : 0;
+  // Stripe exige que trial_end esté al menos 48 h en el futuro
+  const keepTrial = trialEndSec - nowSec >= 48 * 60 * 60;
+
   // Crear Checkout Session
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
     customer: customerId,
     line_items: [{ price: priceId, quantity: 1 }],
     subscription_data: {
-      trial_period_days: TRIAL_DAYS_ACADEMY,
+      ...(keepTrial ? { trial_end: trialEndSec } : {}),
+      default_tax_rates: ivaTaxRates(),
       metadata: {
         academy_id: academy.id,
         plan: planKey,
@@ -97,9 +111,9 @@ export async function checkoutAcademyPlanAction(
         billing_interval: interval,
       },
     },
-    // Tax desactivado hasta que el usuario active Stripe Tax (requiere autónomo)
-    // automatic_tax: { enabled: true },
-    // tax_id_collection: { enabled: true },
+    // IVA: Tax Rate fija del 21 % (default_tax_rates). Las academias pueden
+    // dar su NIF/CIF para que salga en la factura.
+    tax_id_collection: { enabled: true },
     customer_update: {
       address: "auto",
       name: "auto",
@@ -181,6 +195,7 @@ export async function checkoutIndividualPlanAction(
     line_items: [{ price: priceId, quantity: 1 }],
     subscription_data: {
       trial_period_days: TRIAL_DAYS_INDIVIDUAL,
+      default_tax_rates: ivaTaxRates(),
       metadata: {
         student_id: profile.id,
         plan: "individual",
@@ -189,8 +204,6 @@ export async function checkoutIndividualPlanAction(
         billing_interval: interval,
       },
     },
-    // Tax desactivado hasta que el usuario active Stripe Tax
-    // automatic_tax: { enabled: true },
     customer_update: { address: "auto", name: "auto" },
     billing_address_collection: "required",
     allow_promotion_codes: true,

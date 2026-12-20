@@ -80,8 +80,8 @@ export default async function AlumnoFacturacionPage(
   const plan = INDIVIDUAL_PLAN[interval];
   const priceLabel =
     interval === "yearly"
-      ? `${plan.price.toFixed(2).replace(".", ",")} € /año`
-      : `${plan.price.toFixed(2).replace(".", ",")} € /mes`;
+      ? `${plan.price.toFixed(2).replace(".", ",")} € /año + IVA`
+      : `${plan.price.toFixed(2).replace(".", ",")} € /mes + IVA`;
 
   return (
     <div className="px-8 py-8 max-w-3xl">

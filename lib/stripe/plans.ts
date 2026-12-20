@@ -2,7 +2,8 @@
  * Configuración central de planes y precios de Acertlio.
  *
  * Los precios se muestran en euros SIN IVA en la landing (con nota "+ IVA").
- * Stripe se configura para calcular IVA automáticamente vía Tax rates.
+ * El IVA (21 %) se suma en Stripe con una Tax Rate fija: STRIPE_TAX_RATE_IVA
+ * (ver lib/stripe/client.ts).
  *
  * IDs de Stripe (STRIPE_PRICE_*) se rellenan en variables de entorno
  * después de crear los productos en el dashboard de Stripe.

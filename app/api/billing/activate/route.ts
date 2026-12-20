@@ -12,7 +12,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { stripe } from "@/lib/stripe/client";
+import { stripe, ivaTaxRates } from "@/lib/stripe/client";
 import { INDIVIDUAL_PLAN, type BillingInterval } from "@/lib/stripe/plans";
 import { siteConfig } from "@/lib/site-config";
 
@@ -35,7 +35,7 @@ export async function POST() {
     const admin = createAdminClient();
     const { data: sub } = await admin
       .from("subscriptions")
-      .select("id, billing_interval, trial_ends_at, stripe_subscription_id, target_level")
+      .select("id, status, billing_interval, trial_ends_at, stripe_subscription_id, target_level")
       .eq("student_id", user.id)
       .eq("plan_type", "individual")
       .order("created_at", { ascending: false })
@@ -48,7 +48,9 @@ export async function POST() {
         { status: 404 }
       );
     }
-    if (sub.stripe_subscription_id) {
+    // Con suscripción de Stripe viva no se crea otra (se gestiona en el portal).
+    // Si la canceló, puede volver a activarla y se reutiliza la misma fila.
+    if (sub.stripe_subscription_id && sub.status !== "cancelled") {
       return NextResponse.json(
         { ok: false, error: "Tu tarjeta ya está añadida. Usa «Gestionar suscripción»." },
         { status: 400 }
@@ -80,12 +82,24 @@ export async function POST() {
       target_level: sub.target_level ?? "",
     };
 
+    // Si ya fue cliente (p. ej. canceló y vuelve), se reutiliza su customer
+    const { data: profile } = await admin
+      .from("profiles")
+      .select("stripe_customer_id")
+      .eq("id", user.id)
+      .maybeSingle();
+    const customerId = (profile?.stripe_customer_id as string | null | undefined) ?? null;
+
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
-      customer_email: user.email ?? undefined,
+      ...(customerId ? { customer: customerId } : { customer_email: user.email ?? undefined }),
       client_reference_id: user.id,
       line_items: [{ price: priceId, quantity: 1 }],
-      subscription_data: keepTrial ? { trial_end: trialEndSec, metadata } : { metadata },
+      subscription_data: {
+        ...(keepTrial ? { trial_end: trialEndSec } : {}),
+        metadata,
+        default_tax_rates: ivaTaxRates(),
+      },
       metadata,
       allow_promotion_codes: true,
       success_url: `${siteConfig.url}/alumno/facturacion?activated=1`,

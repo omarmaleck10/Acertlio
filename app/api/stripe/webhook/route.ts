@@ -72,8 +72,9 @@ export async function POST(req: Request) {
     }
   } catch (err) {
     console.error(`Webhook handler error for ${event.type}:`, err);
-    // Devolvemos 200 igualmente para que Stripe no reintente indefinidamente
-    // Un fallo puntual se puede reprocesar manualmente
+    // 500 → Stripe reintenta el evento (con espera creciente, hasta 3 días).
+    // Los handlers son idempotentes: reprocesar un evento no duplica nada.
+    return NextResponse.json({ error: "Handler error" }, { status: 500 });
   }
 
   return NextResponse.json({ received: true });
@@ -146,14 +147,30 @@ async function handleSubscriptionUpdated(
   };
 
   if (planType === "academy" && metadata.academy_id) {
-    await admin.from("subscriptions").upsert(
-      {
-        ...commonFields,
-        academy_id: metadata.academy_id,
-        student_id: null,
-      },
-      { onConflict: "stripe_subscription_id" }
-    );
+    // Cada academia tiene una sola fila (índice único por academy_id). Al
+    // registrarse ya se crea en prueba, sin stripe_subscription_id: hay que
+    // actualizar ESA fila. Un upsert por stripe_subscription_id intentaría
+    // insertar otra y fallaría por el índice único.
+    const academyFields = {
+      ...commonFields,
+      academy_id: metadata.academy_id,
+      student_id: null,
+      trial_reminder_sent_at: null,
+      trial_last_reminder_sent_at: null,
+      trial_expired_at: null,
+    };
+    const { data: existing } = await admin
+      .from("subscriptions")
+      .select("id")
+      .eq("academy_id", metadata.academy_id)
+      .maybeSingle();
+    const { error: subError } = existing
+      ? await admin.from("subscriptions").update(academyFields).eq("id", existing.id)
+      : await admin.from("subscriptions").insert(academyFields);
+    if (subError) {
+      console.error("[stripe/webhook] academia", metadata.academy_id, subError.message);
+      throw new Error(subError.message);
+    }
 
     // Si la suscripción está activa/trialing, la academia queda 'active'
     if (status === "active" || status === "trialing") {
@@ -185,9 +202,20 @@ async function handleSubscriptionUpdated(
     }
 
     if (!updatedExisting) {
-      await admin
+      // Una fila por alumno (índice único por student_id): si ya existe, se
+      // actualiza; si no, se crea.
+      const { data: existing } = await admin
         .from("subscriptions")
-        .upsert(individualFields, { onConflict: "stripe_subscription_id" });
+        .select("id")
+        .eq("student_id", metadata.student_id)
+        .maybeSingle();
+      const { error: subError } = existing
+        ? await admin.from("subscriptions").update(individualFields).eq("id", existing.id)
+        : await admin.from("subscriptions").insert(individualFields);
+      if (subError) {
+        console.error("[stripe/webhook] alumno", metadata.student_id, subError.message);
+        throw new Error(subError.message);
+      }
     }
 
     // Guardar el customer de Stripe en el perfil (lo usa el portal de
