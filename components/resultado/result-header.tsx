@@ -234,7 +234,7 @@ function WritingResultCard({ data }: { data: ResultData }) {
         <span className="font-semibold">{total}</span>
         <span className="text-muted"> de </span>
         <span className="font-semibold">{data.writing_max_score}</span>
-        <span className="text-muted"> puntos según rúbrica Cambridge</span>
+        <span className="text-muted"> puntos según los criterios públicos de evaluación de Cambridge</span>
       </p>
       <p className="text-xs text-muted mt-3 italic">
         Cada tarea de Writing muestra su corrección detallada más abajo,

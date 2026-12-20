@@ -53,6 +53,12 @@ export function LevelLandingPage({ config }: Props) {
               </Link>
             </div>
             <p className="mt-3 text-sm text-muted">7 días gratis, sin tarjeta. Después, 9,95 €/mes + IVA.</p>
+            <Link
+              href={`/prueba?nivel=${config.level}`}
+              className="mt-2 inline-block text-sm font-semibold text-navy underline underline-offset-4 hover:no-underline"
+            >
+              ¿Antes quieres probar? Haz la prueba rápida de {config.level}, sin registro
+            </Link>
           </div>
         </section>
 
@@ -65,8 +71,8 @@ export function LevelLandingPage({ config }: Props) {
               </h2>
               <p className="mt-3 text-muted">
                 {config.totalDuration}. En Acertlio ya puedes practicar las partes de
-                Reading, Use of English y Writing en formato Computer-Based. Listening llegará
-                próximamente; Speaking se practica en clase.
+                Reading, Use of English y Writing en formato Computer-Based. Por ahora no
+                incluye Listening ni Speaking.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

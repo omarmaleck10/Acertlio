@@ -13,7 +13,7 @@ export default function ProfesorWritingPage() {
         <FileText className="h-10 w-10 text-saffron mx-auto mb-4 opacity-70" />
         <p className="text-sm text-ink font-medium mb-2">Próximamente</p>
         <p className="text-sm text-muted max-w-md mx-auto">
-          Aquí verás los writings de tus alumnos con la rúbrica Cambridge oficial:
+          Aquí verás los writings de tus alumnos con los criterios públicos de evaluación de Cambridge:
           Content, Communicative Achievement, Organisation y Language. Cada uno
           de 0 a 5.
         </p>

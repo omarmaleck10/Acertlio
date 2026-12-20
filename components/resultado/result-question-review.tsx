@@ -277,7 +277,7 @@ function WritingQuestionReview({ question }: { question: ResultQuestion }) {
               Pendiente de corrección
             </p>
             <p className="text-xs text-muted mt-0.5">
-              Tu profesor te dará la nota con la rúbrica Cambridge (Content,
+              Tu profesor te dará la nota con los criterios públicos de Cambridge (Content,
               Communicative Achievement, Organisation, Language).
             </p>
           </div>

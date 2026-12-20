@@ -10,6 +10,7 @@ const cols = [
       { label: "Para academias", href: "/academias" },
       { label: "Corrección Writing IA", href: "/correccion-writing-ia" },
       { label: "Examen por ordenador", href: "/examen-cambridge-computer-based" },
+      { label: "Prueba rápida gratis", href: "/prueba" },
     ],
   },
   {
@@ -41,11 +42,12 @@ export function MarketingFooter() {
               Acertlio: simulacros tipo Cambridge por ordenador, de A2 a C2,
               con corrección IA del Writing. Para alumnos y academias.
             </p>
-            <div className="mt-5 flex gap-2">
+            <div className="mt-5 flex flex-wrap gap-2">
               {[
                 { label: "Instagram", href: "https://www.instagram.com/acertlio" },
                 { label: "TikTok", href: "https://www.tiktok.com/@acertlio" },
                 { label: "LinkedIn", href: "https://www.linkedin.com/company/acertlio/" },
+                { label: "YouTube", href: "https://www.youtube.com/@acertlio" },
               ].map((s) => (
                 <a
                   key={s.href}

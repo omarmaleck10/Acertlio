@@ -13,7 +13,7 @@ imageAlt: "Los 10 errores más comunes en el Writing del B2 First y cómo evitar
 featured: true
 ---
 
-Muchos Writings del **B2 First** no pierden nota por errores graves de gramática, sino por **patrones repetidos** que los criterios de evaluación de Cambridge tienen en cuenta y que el candidato no detecta solo. Esta guía reúne 10 errores frecuentes, con ejemplos escritos para el artículo, qué criterio afectan y cómo corregirlos antes del día del examen.
+Muchos Writings del **B2 First** no pierden nota por errores graves de gramática, sino por **patrones repetidos** que los criterios públicos de evaluación de Cambridge tienen en cuenta y que el candidato no detecta solo. Esta guía reúne 10 errores frecuentes, con ejemplos escritos para el artículo, qué criterio afectan y cómo corregirlos antes del día del examen.
 
 ## Un recordatorio rápido: cómo se evalúa el Writing B2
 
@@ -189,7 +189,7 @@ No es lo mismo leer un modelo "perfecto" que leer **un Writing con nota y coment
 
 ### 2 · Escribir con feedback estructurado, no "está bien" genérico
 
-La diferencia entre progresar y estancarse en el Writing es si el feedback que recibes te dice **qué criterio** bajó la nota, no solo "falta vocabulario". Si no tienes profesor que te corrija así, nuestra [corrección IA del Writing](/correccion-writing-ia) devuelve nota por los 4 criterios Cambridge en menos de 1 minuto. No sustituye al profesor, pero sí te permite practicar más veces por semana.
+La diferencia entre progresar y estancarse en el Writing es si el feedback que recibes te dice **qué criterio** bajó la nota, no solo "falta vocabulario". Si no tienes profesor que te corrija así, nuestra [corrección IA del Writing](/correccion-writing-ia) devuelve nota por los 4 criterios públicos de Cambridge en menos de 1 minuto. No sustituye al profesor, pero sí te permite practicar más veces por semana.
 
 ### 3 · Reescribir en lugar de solo escribir más
 
@@ -211,7 +211,7 @@ No. En el examen real, el Writing lo corrigen **examinadores** formados por Camb
 
 ### ¿La IA corrige el Writing como un examinador?
 
-La IA actual puede darte feedback muy útil sobre errores gramaticales y uso de vocabulario, pero necesita estar **ajustada a los 4 criterios de Cambridge** para dar una nota orientativa útil. Nuestra [corrección IA de Acertlio](/correccion-writing-ia) está diseñada específicamente para esto, pero el resultado es una primera corrección orientativa, no una nota oficial.
+La IA actual puede darte feedback muy útil sobre errores gramaticales y uso de vocabulario, pero necesita estar **ajustada a los 4 criterios públicos de Cambridge** para dar una nota orientativa útil. Nuestra [corrección IA de Acertlio](/correccion-writing-ia) está diseñada específicamente para esto, pero el resultado es una primera corrección orientativa, no una nota oficial.
 
 ### Si estoy flojo en Writing, ¿qué parte debo trabajar primero?
 
@@ -234,7 +234,7 @@ Sigue este orden: 1) Content (que tu Writing responda a lo que te piden), 2) Com
 
 Si quieres poner estos criterios en práctica ya, lo más útil es ver Writings reales con nota por criterio. En nuestro siguiente artículo tienes [5 ensayos de B2 First corregidos](/blog/writing-b2-first-5-ejemplos-corregidos) con feedback específico y qué habría necesitado cada uno para subir de grade.
 
-Y si quieres practicar con corrección por los 4 criterios de Cambridge, puedes probar nuestra [plataforma de simulacros B2 First](/preparacion-b2-first-online) 7 días gratis sin tarjeta.
+Y si quieres practicar con corrección por los 4 criterios públicos de Cambridge, puedes probar nuestra [plataforma de simulacros B2 First](/preparacion-b2-first-online) 7 días gratis sin tarjeta.
 
 ---
 

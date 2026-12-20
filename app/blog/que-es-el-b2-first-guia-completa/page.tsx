@@ -19,7 +19,7 @@ import {
 export const metadata: Metadata = {
   title: { absolute: "Qué es el B2 First: estructura, usos y cómo prepararlo (guía 2026) | Acertlio" },
   description:
-    "El B2 First (antes FCE) es el examen Cambridge más solicitado en España. Explicamos qué es, qué acredita, cómo se estructura, cuánto cuesta y para qué sirve.",
+    "El B2 First (antes FCE) es uno de los exámenes Cambridge más pedidos en España. Explicamos qué es, qué acredita, cómo se estructura, cuánto cuesta y para qué sirve.",
   alternates: { canonical: "/blog/que-es-el-b2-first-guia-completa" },
   keywords: [
     "que es el b2 first",
@@ -99,7 +99,7 @@ const jsonLd = {
       headline:
         "Qué es el B2 First: estructura, usos y cómo prepararlo (guía 2026)",
       description:
-        "El B2 First (antes FCE) es el examen Cambridge más solicitado en España. Explicamos qué es, cómo se estructura y para qué sirve.",
+        "El B2 First (antes FCE) es uno de los exámenes Cambridge más pedidos en España. Explicamos qué es, cómo se estructura y para qué sirve.",
       author: { "@type": "Organization", name: "Acertlio" },
       publisher: {
         "@type": "Organization",
@@ -220,9 +220,9 @@ export default function Post() {
                 Si te estás planteando sacar un certificado de inglés para la
                 universidad, para una oposición o para tu trabajo, es muy
                 probable que hayas oído hablar del{" "}
-                <strong className="text-ink">B2 First</strong>. Es el examen
-                oficial de Cambridge más solicitado en España, con miles de
-                candidatos cada año en más de 300 centros examinadores.
+                <strong className="text-ink">B2 First</strong>. Es uno de los
+                exámenes de Cambridge más pedidos en España y se puede hacer
+                en centros examinadores de todo el país.
               </p>
               <p>
                 En esta guía te explicamos <strong>qué es exactamente el B2
@@ -560,7 +560,7 @@ export default function Post() {
               <p>
                 Puedes presentarte en cualquier{" "}
                 <strong>centro autorizado por Cambridge English</strong>. En
-                España hay más de 300 centros: academias, escuelas oficiales de
+                España hay centros en muchas ciudades: academias, escuelas oficiales de
                 idiomas, institutos y universidades. Puedes consultar el listado
                 actualizado en cambridgeenglish.org filtrando por tu ciudad.
               </p>
@@ -680,7 +680,7 @@ export default function Post() {
                 </h3>
                 <p className="mt-4 text-white/80 leading-relaxed">
                   7 días de trial gratis. 3 mocks completos incluidos.
-                  Corrección IA del Writing con rúbrica Cambridge en 30
+                  Corrección IA del Writing con criterios públicos de Cambridge en 30
                   segundos.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">

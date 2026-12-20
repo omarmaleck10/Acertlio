@@ -1,7 +1,7 @@
 ---
 title: "Writing B2 First: 5 ejemplos de ensayos corregidos con nota (2026)"
 slug: "writing-b2-first-5-ejemplos-corregidos"
-description: "Cinco Writings de B2 First corregidos con nota por los 4 criterios Cambridge, feedback específico y qué habría necesitado cada uno para subir nota."
+description: "Cinco Writings de B2 First corregidos con nota por los 4 criterios públicos de Cambridge, feedback específico y qué habría necesitado cada uno para subir nota."
 date: "2026-12-17"
 updatedAt: "2026-12-18"
 category: "Writing"
@@ -13,7 +13,7 @@ imageAlt: "5 ejemplos de Writing B2 First corregidos con nota y feedback"
 featured: true
 ---
 
-Una de las formas más eficaces de preparar el **Writing del B2 First** es ver qué nota reciben otros candidatos y, sobre todo, **por qué**. Este artículo recoge 5 Writings de nivel medio: un essay (Part 1 obligatoria) y 4 textos de Part 2 (email, article, report y review). Cada uno viene con nota por los 4 criterios de evaluación de Cambridge, feedback específico y comentario sobre qué habría necesitado para subir nota.
+Una de las formas más eficaces de preparar el **Writing del B2 First** es ver qué nota reciben otros candidatos y, sobre todo, **por qué**. Este artículo recoge 5 Writings de nivel medio: un essay (Part 1 obligatoria) y 4 textos de Part 2 (email, article, report y review). Cada uno viene con nota por los 4 criterios públicos de evaluación de Cambridge, feedback específico y comentario sobre qué habría necesitado para subir nota.
 
 Los Writings son **originales**, escritos para este artículo. No reproducen Writings oficiales de Cambridge.
 

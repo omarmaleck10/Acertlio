@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     images: OG_IMAGES,
     title: "Prepara Cambridge por tu cuenta — Acertlio",
     description:
-      "Simulacros Cambridge Computer-Based con interfaz oficial y autocorrección instantánea. 7 días gratis.",
+      "Simulacros tipo Cambridge con una interfaz como la del examen por ordenador y autocorrección instantánea. 7 días gratis.",
     url: "/alumnos",
   },
 };
@@ -53,7 +53,7 @@ const flow = [
   {
     n: "02",
     t: "Empieza tu prueba gratis",
-    b: "7 días con hasta 3 simulacros. Sin cobro hasta el día 8.",
+    b: "7 días con hasta 3 simulacros. Sin tarjeta.",
   },
   {
     n: "03",
@@ -100,7 +100,7 @@ export default function AlumnosPage() {
                 </Link>
               </div>
               <p className="mt-4 text-xs text-muted">
-                7 días gratis · Hasta 3 simulacros · Sin cobro hasta el día 8
+                7 días gratis · Hasta 3 simulacros · Sin tarjeta
               </p>
             </div>
           </div>
@@ -207,7 +207,7 @@ export default function AlumnosPage() {
                 Empieza tu prueba gratis y ve por dentro cómo es.
               </h2>
               <p className="text-white/80 text-sm mt-3">
-                7 días · Hasta 3 simulacros · Sin cobro hasta el día 8
+                7 días · Hasta 3 simulacros · Sin tarjeta
               </p>
             </div>
             <div className="md:col-span-4 md:text-right">

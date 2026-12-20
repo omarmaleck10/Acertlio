@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
+import { getAcademyAccess } from "@/lib/academies/access";
+import { AcademyAccessEnded } from "@/components/academia/academy-access-ended";
+
 import { DashboardSidebar, SidebarItem } from "@/components/dashboard/sidebar";
 import { getCurrentUser } from "@/lib/supabase/user";
 import {
@@ -32,6 +36,19 @@ const items: SidebarItem[] = [
 export default async function AcademiaLayout({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
+
+  // Fin de prueba sin renovar: solo queda abierta Facturación
+  const access = await getAcademyAccess(user.profile.academy_id);
+  const pathname = (await headers()).get("x-pathname") ?? "";
+  if (access.blocked && !pathname.startsWith("/academia/facturacion")) {
+    return (
+      <AcademyAccessEnded
+        role="academy_admin"
+        academyName={access.academyName}
+        trialEndsAt={access.trialEndsAt}
+      />
+    );
+  }
 
   // Cargar el nombre de la academia (respetando RLS)
   const displayName = user.profile.full_name || user.email;

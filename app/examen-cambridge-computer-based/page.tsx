@@ -24,7 +24,7 @@ import {
 export const metadata: Metadata = {
   title: { absolute: "Examen Cambridge por ordenador (Computer-Based): guía y simulacros | Acertlio" },
   description:
-    "Todo sobre el examen Cambridge por ordenador: qué es, diferencias con el formato papel, ventajas del computer-based y cómo prepararte con simulacros con el mismo formato oficial. B1, B2, C1 y C2.",
+    "Todo sobre el examen Cambridge por ordenador: qué es, diferencias con el formato papel, ventajas del computer-based y cómo prepararte con simulacros que siguen la misma estructura que el examen por ordenador. B1, B2, C1 y C2.",
   alternates: { canonical: "/examen-cambridge-computer-based" },
   keywords: [
     "examen cambridge por ordenador",
@@ -139,7 +139,7 @@ const advantages = [
 const faqs = [
   {
     q: "¿Es más difícil el examen Cambridge por ordenador?",
-    a: "No. El contenido y las preguntas son idénticos al papel. Cambridge garantiza la misma dificultad. Lo que cambia es solo el formato de interacción (clic vs papel).",
+    a: "No. El contenido y las preguntas son idénticos al papel. Cambridge indica que es el mismo examen, con el mismo certificado. Lo que cambia es solo el formato de interacción (clic vs papel).",
   },
   {
     q: "¿Debo elegir ordenador o papel?",
@@ -159,7 +159,7 @@ const faqs = [
   },
   {
     q: "¿La corrección es diferente en ordenador vs papel?",
-    a: "El Reading, Use of English y Listening se corrigen igual: son objetivos. El Writing se corrige exactamente con la misma rúbrica oficial Cambridge — la única diferencia es que el examiner lee tu texto tecleado en vez de manuscrito. Nada más.",
+    a: "El Reading, Use of English y Listening se corrigen igual: son objetivos. El Writing se evalúa con los mismos criterios que en papel; la única diferencia es que el examiner lee tu texto tecleado en vez de manuscrito. Nada más.",
   },
   {
     q: "¿Puedo practicar el formato ordenador en casa?",
@@ -189,7 +189,7 @@ const levels = [
     code: "B2",
     name: "B2 First (FCE)",
     href: "/preparacion-b2-first-online",
-    description: "El más solicitado en España — grado, becas, oposiciones",
+    description: "Muy pedido en España: grado, becas, oposiciones",
     featured: true,
   },
   {
@@ -645,7 +645,7 @@ export default function ComputerBasedPage() {
                 Nuestros simulacros
               </p>
               <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                Simulacros Cambridge por ordenador por nivel.
+                Simulacros tipo Cambridge por ordenador por nivel.
               </h2>
               <p className="mt-4 text-muted leading-relaxed">
                 Todos los niveles Cambridge en formato computer-based. Elige el

@@ -13,9 +13,9 @@ import { Input, Label } from "@/components/ui/input";
 const initial: SignUpAcademyResult = { error: null };
 
 const PLAN_INFO: Record<string, { name: string; seats: number; price: string }> = {
-  starter: { name: "Starter", seats: 20, price: "49,95 €/mes" },
-  pro: { name: "Pro", seats: 50, price: "89,95 €/mes" },
-  business: { name: "Business", seats: 100, price: "149,95 €/mes" },
+  starter: { name: "Starter", seats: 20, price: "49,95 €/mes + IVA" },
+  pro: { name: "Pro", seats: 50, price: "89,95 €/mes + IVA" },
+  business: { name: "Business", seats: 100, price: "149,95 €/mes + IVA" },
 };
 
 interface Props {

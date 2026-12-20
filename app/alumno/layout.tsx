@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { getAcademyAccess } from "@/lib/academies/access";
+import { AcademyAccessEnded } from "@/components/academia/academy-access-ended";
+
 import { DashboardSidebar, SidebarItem } from "@/components/dashboard/sidebar";
 import { getCurrentUser } from "@/lib/supabase/user";
 import { LayoutDashboard, BookOpenCheck, History, BarChart3, CreditCard, Dumbbell } from "lucide-react";
@@ -26,6 +29,16 @@ export default async function AlumnoLayout({ children }: { children: React.React
   const isIndividual = Boolean(
     (user.profile as unknown as Record<string, unknown>).is_individual
   );
+
+  // Alumno de una academia dada de baja (fin de prueba sin renovar)
+  if (!isIndividual && user.profile.academy_id) {
+    const access = await getAcademyAccess(user.profile.academy_id);
+    if (access.blocked) {
+      return (
+        <AcademyAccessEnded role="student" academyName={access.academyName} trialEndsAt={access.trialEndsAt} />
+      );
+    }
+  }
 
   const items: SidebarItem[] = isIndividual
     ? [

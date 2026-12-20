@@ -19,9 +19,9 @@ import {
 // SEO metadata — extraído del Excel de estrategia SEO
 // ═════════════════════════════════════════════════════
 export const metadata: Metadata = {
-  title: { absolute: "Simulacros Cambridge para academias con corrección IA | Acertlio" },
+  title: { absolute: "Simulacros tipo Cambridge para academias con corrección IA | Acertlio" },
   description:
-    "La plataforma de simulacros Cambridge Computer-Based para academias de idiomas. Menos tiempo de corrección de Writings gracias a la IA. Panel del profesor, gestión multi-grupo, informes de progreso. Solicita una demo gratis.",
+    "Simulacros tipo Cambridge por ordenador para academias de idiomas, de A2 a C2. Primera corrección del Writing con IA, panel del profesor, grupos e informes de progreso. Plataforma independiente, sin afiliación con Cambridge.",
   alternates: { canonical: "/academias" },
   keywords: [
     "plataforma simulacros academia inglés",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: OG_IMAGES,
     title:
-      "La plataforma de simulacros Cambridge para tu academia — Acertlio",
+      "Simulacros tipo Cambridge para tu academia — Acertlio",
     description:
       "Menos tiempo corrigiendo Writings con IA. Panel del profesor + gestión multi-grupo. Solicita demo gratuita.",
     url: "/academias",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Simulacros Cambridge para academias con corrección IA",
+    title: "Simulacros tipo Cambridge para academias con corrección IA",
     description:
       "Ahorra tiempo corrigiendo Writings. Panel del profesor + multi-grupo. Solicita demo.",
   },
@@ -55,12 +55,12 @@ const benefits = [
   {
     icon: Clock,
     title: "Menos tiempo en corrección repetitiva",
-    body: "El Reading y el Use of English se corrigen solos. El Writing recibe una primera corrección con IA en menos de un minuto, con los criterios de Cambridge, que el profesor revisa. Tus profesores se dedican a enseñar, no a poner cruces.",
+    body: "El Reading y el Use of English se corrigen solos. El Writing recibe en menos de un minuto una primera corrección con IA, basada en los criterios públicos de evaluación de Cambridge, que el profesor revisa. Tus profesores se dedican a enseñar, no a poner cruces.",
   },
   {
     icon: Sparkles,
-    title: "Corrección de Writing con IA — criterios de Cambridge",
-    body: "Content, Communicative Achievement, Organisation y Language. Puntuación 0–20 según rúbrica Cambridge, con feedback específico en español y sugerencias de mejora.",
+    title: "Corrección de Writing con IA basada en los criterios públicos de Cambridge",
+    body: "Content, Communicative Achievement, Organisation y Language. Puntuación 0–20 basada en los criterios públicos de evaluación de Cambridge, con feedback específico en español y sugerencias de mejora.",
   },
   {
     icon: BarChart3,
@@ -75,12 +75,12 @@ const benefits = [
   {
     icon: ClipboardCheck,
     title: "El mismo formato que el examen por ordenador",
-    body: "Interfaz computer-based con la estructura, los tipos de pregunta y los tiempos del examen de Cambridge. Cuando tus alumnos lleguen al día D, la pantalla no será una sorpresa. Bajan los nervios, sube la nota.",
+    body: "Interfaz computer-based con la estructura, los tipos de pregunta y los tiempos del examen de Cambridge. Cuando tus alumnos lleguen al examen, la pantalla no les pillará por sorpresa.",
   },
   {
     icon: Shield,
-    title: "Datos en Europa, GDPR-compliant",
-    body: "Servidores en Frankfurt (Supabase). Datos de menores protegidos según normativa española. Tus profesores nunca ven datos de otras academias.",
+    title: "Datos alojados en la UE",
+    body: "Base de datos en Frankfurt (Supabase), con cifrado en reposo y en tránsito. Cada academia solo ve sus propios datos.",
   },
 ];
 
@@ -91,7 +91,7 @@ const flow = [
   {
     n: "01",
     t: "Contratas un plan",
-    b: "Starter (20 plazas), Pro (50), Business (100) o Enterprise (más de 100). Pago mensual o anual con 2 meses gratis.",
+    b: "Starter (20 plazas), Pro (50), Business (100) o Enterprise (más de 100). Pago mensual o anual (el anual cuesta 10 mensualidades).",
   },
   {
     n: "02",
@@ -117,7 +117,7 @@ const comparison = [
   {
     task: "Corregir un Writing (B2 First)",
     before: "15–20 minutos por escrito",
-    after: "30 segundos con IA (rúbrica Cambridge)",
+    after: "Menos de un minuto con IA, y el profesor la revisa",
   },
   {
     task: "Preparar un mock completo",
@@ -163,19 +163,19 @@ const faqs = [
   },
   {
     q: "¿Qué pasa con la privacidad de datos de menores?",
-    a: "Cumplimos GDPR y LOPD-GDD. Servidores en Frankfurt (Supabase, con cifrado en reposo y en tránsito). Los datos de cada academia están aislados de las demás. Los datos de menores requieren consentimiento del tutor legal en el alta, gestionado desde el panel del director.",
+    a: "Tratamos los datos según el RGPD y la LOPDGDD: base de datos en Frankfurt (Supabase), con cifrado en reposo y en tránsito, y los datos de cada academia separados de los de las demás. Para menores de 14 años hace falta el consentimiento de su madre, padre o tutor; lo explicamos en la política de privacidad.",
   },
   {
     q: "¿Y si un mes no lo usamos apenas?",
-    a: "La suscripción es mensual y se puede pausar en cualquier momento. Si contratas 50 plazas y solo usas 20, no las pierdes: siguen disponibles. Cuando un alumno termina el curso, esa plaza se libera y vuelve al pool para otro alumno.",
+    a: "El plan mensual no tiene permanencia: puedes cancelarlo cuando quieras. Si contratas 50 plazas y usas 20, el resto siguen disponibles. Cuando un alumno termina el curso, su plaza se libera para otro.",
   },
   {
     q: "¿Puedo probar antes de contratar?",
-    a: "Sí. Puedes dar de alta tu academia y usarla 14 días gratis, sin compromiso. Si lo prefieres, te hacemos antes una demo de 30 minutos por videollamada.",
+    a: "Sí. Al dar de alta tu academia tienes 14 días gratis, sin tarjeta y sin compromiso. Antes de que acabe la prueba te avisamos por email; si no queréis seguir, la cuenta se da de baja sola y no se cobra nada. Si lo prefieres, antes te hacemos una demo de 30 minutos por videollamada.",
   },
   {
     q: "¿Qué niveles Cambridge cubrís?",
-    a: "A2 Key, B1 Preliminary, B2 First, C1 Advanced y C2 Proficiency. 4 mocks por nivel de A2 a C1 y 2 en C2 (ampliándose). Listening llegará próximamente.",
+    a: "A2 Key, B1 Preliminary, B2 First, C1 Advanced y C2 Proficiency. 4 simulacros por nivel de A2 a C1 y 2 en C2, más 250 ejercicios de práctica. Ahora mismo los simulacros incluyen Reading, Use of English y Writing; el Listening todavía no está incluido.",
   },
 ];
 
@@ -189,7 +189,7 @@ const jsonLd = {
       "@type": "Product",
       name: "Acertlio para academias",
       description:
-        "Plataforma de simulacros Cambridge Computer-Based con corrección de Writing por IA para academias de idiomas.",
+        "Plataforma independiente de simulacros tipo Cambridge por ordenador, con corrección de Writing por IA, para academias de idiomas.",
       brand: { "@type": "Brand", name: "Acertlio" },
       offers: {
         "@type": "AggregateOffer",
@@ -237,11 +237,12 @@ export default function AcademiasPage() {
                 Para academias de idiomas
               </p>
               <h1 className="font-semibold text-4xl md:text-5xl lg:text-6xl text-ink tracking-tight leading-[1.05]">
-                La plataforma de simulacros Cambridge para tu academia.
+                Simulacros tipo Cambridge para tu academia.
               </h1>
               <p className="mt-6 text-lg text-muted leading-relaxed max-w-2xl">
-                Simulacros de preparación de A2 a C2 en formato computer-based, con
-                corrección de Writing por IA con los criterios de Cambridge.
+                Simulacros de preparación de A2 a C2 en formato por ordenador, con
+                una primera corrección del Writing por IA basada en los criterios
+                públicos de evaluación de Cambridge.
                 Tus profesores dedican menos tiempo a corregir y más a
                 enseñar.
               </p>
@@ -251,7 +252,7 @@ export default function AcademiasPage() {
                 </Link>
                 <Link href="/precios">
                   <Button variant="secondary" size="lg">
-                    Ver planes desde 49,95€/mes
+                    Ver planes desde 49,95 €/mes + IVA
                   </Button>
                 </Link>
               </div>
@@ -264,17 +265,22 @@ export default function AcademiasPage() {
                 </span>
                 <span className="flex items-center gap-2">
                   <Check className="h-4 w-4 text-ok" />
-                  Datos en Europa (GDPR)
+                  Datos alojados en la UE
                 </span>
                 <span className="flex items-center gap-2">
                   <Check className="h-4 w-4 text-ok" />
-                  Onboarding en 30 minutos
+                  14 días de prueba gratis
                 </span>
                 <span className="flex items-center gap-2">
                   <Check className="h-4 w-4 text-ok" />
                   18 mocks + 250 ejercicios
                 </span>
               </div>
+              <p className="mt-6 max-w-2xl text-xs text-muted leading-relaxed border-l-2 border-rule pl-3">
+                Acertlio es independiente: no está afiliada ni autorizada por
+                Cambridge University Press &amp; Assessment. Contenido original con
+                el formato de los exámenes Cambridge.
+              </p>
             </div>
           </div>
         </section>
@@ -296,16 +302,17 @@ export default function AcademiasPage() {
                   Un Writing de B2 First bien corregido tarda entre{" "}
                   <strong className="text-ink">15 y 20 minutos</strong>: leer,
                   puntuar Content/Communicative/Organisation/Language, escribir
-                  feedback específico, revisar. Multiplícalo por 4 grupos, 2
-                  writings por semana y 8 alumnos por grupo:{" "}
+                  feedback específico, revisar. En este ejemplo calculado (4
+                  grupos de 8 alumnos, 2 Writings por semana cada uno y unos 15
+                  minutos por texto) salen{" "}
                   <strong className="text-ink">
                     16 horas semanales por profesor.
                   </strong>
                 </p>
                 <p>
-                  Y encima, cuando llega el examen oficial, resulta que tus
-                  alumnos se estrellan con el formato por ordenador porque en la
-                  academia han practicado con papel.
+                  Y si tus alumnos se presentan por ordenador pero han
+                  practicado en papel, el formato de la pantalla puede pillarles
+                  por sorpresa el día del examen.
                 </p>
                 <p>
                   La solución no es contratar más profesores. Es{" "}
@@ -426,8 +433,8 @@ export default function AcademiasPage() {
                 Cuatro pasos. Sin formación previa.
               </h2>
               <p className="mt-4 text-muted leading-relaxed">
-                Desde que firmas hasta que tus profesores están usando la
-                plataforma pasan menos de 24 horas.
+                Darte de alta lleva unos minutos. Después invitas a profesores y
+                alumnos por email y cada uno entra con su contraseña.
               </p>
             </div>
             <div className="lg:col-span-8 grid sm:grid-cols-2 gap-px bg-rule rounded overflow-hidden border border-rule">
@@ -454,11 +461,11 @@ export default function AcademiasPage() {
                 Planes y precios
               </p>
               <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                Un precio por plaza. Sin sorpresas.
+                Precio cerrado por tramo de plazas. Sin sorpresas.
               </h2>
               <p className="mt-4 text-muted leading-relaxed">
-                Pagas por alumno activo. Cuando un alumno termina el curso, esa
-                plaza se libera y vuelve al pool.
+                Cada plan incluye un número de plazas de alumno. Cuando un alumno
+                termina el curso, su plaza se libera para otro. Precios sin IVA.
               </p>
             </div>
 
@@ -467,53 +474,51 @@ export default function AcademiasPage() {
                 {
                   name: "Starter",
                   plazas: "20 plazas",
-                  price: "49,95€",
+                  price: "49,95 €",
+                  year: "499,50 €/año + IVA",
                   best: "Academia pequeña",
                 },
                 {
                   name: "Pro",
                   plazas: "50 plazas",
-                  price: "89,95€",
-                  best: "Academia con IA writing",
-                  highlight: true,
+                  price: "89,95 €",
+                  year: "899,50 €/año + IVA",
+                  best: "Varios grupos y profesores",
                 },
                 {
                   name: "Business",
                   plazas: "100 plazas",
-                  price: "149,95€",
+                  price: "149,95 €",
+                  year: "1.499,50 €/año + IVA",
                   best: "Academia mediana",
                 },
                 {
                   name: "Enterprise",
                   plazas: "Más de 100 plazas",
-                  price: "Desde 250€",
-                  best: "Franquicia / red",
+                  price: "250 €",
+                  from: true,
+                  year: "Anual a medida",
+                  best: "Franquicia o red de academias",
                 },
               ].map((p) => (
-                <div
-                  key={p.name}
-                  className={`bg-white p-7 ${
-                    p.highlight ? "border-2 border-navy" : ""
-                  }`}
-                >
-                  {p.highlight && (
-                    <p className="text-xs uppercase tracking-wider text-saffron font-semibold mb-2">
-                      Más elegido
-                    </p>
-                  )}
+                <div key={p.name} className="bg-white p-7">
                   <h3 className="font-semibold text-ink text-lg">{p.name}</h3>
                   <p className="text-sm text-muted mt-1">{p.plazas}</p>
                   <p className="text-3xl font-bold text-ink mt-4 tabular-nums">
+                    {"from" in p && p.from && (
+                      <span className="block text-sm font-normal text-muted">Desde</span>
+                    )}
                     {p.price}
-                    <span className="text-sm font-normal text-muted">/mes</span>
+                    <span className="text-sm font-normal text-muted">/mes + IVA</span>
                   </p>
+                  <p className="text-xs text-muted mt-1">o {p.year}</p>
                   <p className="text-sm text-muted mt-4">{p.best}</p>
                 </div>
               ))}
             </div>
 
             <p className="text-sm text-muted mt-6 text-center">
-              Pago anual con 2 meses gratis. Cambia de plan cuando quieras.{" "}
+              Con el pago anual pagas 10 mensualidades y tienes 12 meses. Cambia de plan cuando quieras.{" "}
               <Link
                 href="/precios"
                 className="text-navy underline hover:no-underline"

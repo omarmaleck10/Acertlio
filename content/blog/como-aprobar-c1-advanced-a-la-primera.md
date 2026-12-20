@@ -91,7 +91,7 @@ Es el error más común. El C1 no es "lo mismo que el B2 pero con palabras más 
 
 ### Error 2 · Memorizar frases para el Writing
 
-Muchos estudiantes llegan al Writing con un repertorio memorizado de "linking phrases" (*moreover*, *furthermore*, *in addition*) y las encajan como pueden. El resultado es un texto que suena a plantilla. Los criterios de Cambridge valoran que uses los recursos con naturalidad, y una lista de conectores encajados a la fuerza no lo consigue.
+Muchos estudiantes llegan al Writing con un repertorio memorizado de "linking phrases" (*moreover*, *furthermore*, *in addition*) y las encajan como pueden. El resultado es un texto que suena a plantilla. Los criterios públicos de Cambridge valoran que uses los recursos con naturalidad, y una lista de conectores encajados a la fuerza no lo consigue.
 
 **Qué hacer**: en lugar de memorizar listas, practica reescribir párrafos auténticos cambiando el registro (de informal a formal, de personal a objetivo). El inglés C1 se demuestra por **cómo adaptas el lenguaje al tipo de texto**, no por meter palabras raras.
 
@@ -203,7 +203,7 @@ Puedes volver a presentarte sin límite de intentos. La convocatoria tiene coste
 
 ### ¿La IA puede ayudarme a corregir mi Writing?
 
-Sí, pero con criterio. Herramientas como ChatGPT dan feedback **gramatical** pero no siguen los criterios de Cambridge. Para preparar C1, lo útil es tener feedback por los 4 criterios oficiales (Content, Communicative Achievement, Organisation, Language). En [Acertlio](/correccion-writing-ia) hemos construido una corrección IA específicamente diseñada para esos 4 criterios con feedback en español. Es una primera corrección rápida que puede completar luego un profesor.
+Sí, pero con criterio. Un chatbot genérico corrige lo que le pidas, pero no siempre con los criterios del examen. Para preparar C1, lo útil es tener feedback por los 4 criterios de evaluación (Content, Communicative Achievement, Organisation, Language). En [Acertlio](/correccion-writing-ia) hemos construido una corrección IA específicamente diseñada para esos 4 criterios con feedback en español. Es una primera corrección rápida que puede completar luego un profesor.
 
 ### ¿Cuántas horas al día debo estudiar en el mes del examen?
 
@@ -224,7 +224,7 @@ Más de 2 horas al día en el mes del examen rinde cada vez menos. La preparaci�
 
 Si estás en los últimos 3 meses, el siguiente paso que te va a dar más retorno es **hacer un simulacro completo bajo condiciones reales** para saber exactamente de qué nivel partes. Con esa foto, puedes construir el plan de los 2 meses siguientes.
 
-En [Acertlio](/preparacion-c1-advanced-online) tenemos 4 simulacros completos de C1 Advanced con el mismo formato Computer-Based que tendrás el día del examen, corrección IA del Writing según los 4 criterios de Cambridge y 50 ejercicios de práctica de nivel C1 para trabajar cada parte. Puedes probarlos **7 días gratis** sin tarjeta.
+En [Acertlio](/preparacion-c1-advanced-online) tenemos 4 simulacros completos de C1 Advanced con el mismo formato Computer-Based que tendrás el día del examen, corrección IA del Writing según los 4 criterios públicos de Cambridge y 50 ejercicios de práctica de nivel C1 para trabajar cada parte. Puedes probarlos **7 días gratis** sin tarjeta.
 
 ---
 

@@ -18,7 +18,8 @@ export const siteConfig = {
     "https://www.instagram.com/acertlio",
     "https://www.tiktok.com/@acertlio",
     "https://www.linkedin.com/company/acertlio/",
-    // YouTube: añadir el canal cuando exista
+    "https://www.youtube.com/@acertlio",
+    "https://www.youtube.com/channel/UCG4g8RSK7hI7wdzGF-9rhmg",
   ] as string[],
   description:
     "Simulacros tipo Cambridge por ordenador de A2 Key a C2 Proficiency, con corrección del Writing con IA. Para academias de inglés y alumnos que se preparan por su cuenta.",

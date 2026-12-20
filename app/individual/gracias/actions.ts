@@ -287,7 +287,7 @@ function buildWelcomeHtml(params: {
           <ul style="margin:0;padding-left:20px;font-size:13px;color:#071F44;line-height:1.7;">
             <li>7 días gratis</li>
             <li>Hasta 3 simulacros durante la prueba</li>
-            <li>No se te cobra hasta el día 8</li>
+            <li>Sin tarjeta: no se te cobra nada si no activas el plan</li>
             <li>Cancela cuando quieras desde tu panel</li>
           </ul>
         </td></tr>

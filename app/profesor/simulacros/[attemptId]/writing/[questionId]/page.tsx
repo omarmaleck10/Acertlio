@@ -9,7 +9,7 @@ import { WritingCorrectionForm } from "@/components/profesor/writing-correction-
  * Interfaz de corrección de un Writing task por el profesor.
  * Muestra:
  *  - Instrucciones + input del alumno a la izquierda
- *  - Rúbrica Cambridge (4 criterios × 0-5) + feedback a la derecha
+ *  - Criterios públicos de Cambridge (4 criterios × 0-5) + feedback a la derecha
  *  - Navegación entre writings del intento
  */
 export default async function CorregirWritingPage(

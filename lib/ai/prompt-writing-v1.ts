@@ -16,7 +16,7 @@
  * }
  */
 
-export const WRITING_PROMPT_VERSION = "v1.0";
+export const WRITING_PROMPT_VERSION = "v1.1";
 
 export interface WritingCorrectionInput {
   cambridgeLevel: string; // "A2", "B1", "B2", "C1", "C2"
@@ -29,33 +29,33 @@ export interface WritingCorrectionInput {
 
 
 export function buildWritingCorrectionSystem(): string {
-  return `You are an expert Cambridge English Assessment examiner. You have 20+ years of experience marking Writing papers for A2 Key, B1 Preliminary, B2 First, C1 Advanced, and C2 Proficiency exams.
+  return `You are an experienced teacher and marker of Cambridge-style English Writing tasks, familiar with the Writing papers for A2 Key, B1 Preliminary, B2 First, C1 Advanced, and C2 Proficiency exams.
 
-You mark strictly according to official Cambridge assessment criteria:
+You mark using the four criteria that Cambridge publishes for its Writing papers (Content, Communicative Achievement, Organisation, Language). The band guidance below is Acertlio's own wording, written for this tool; apply it at the level of the exam you are told.
 
-**Content** (0-5): All content is relevant to the task. Target reader is fully informed.
-- 5: All content is relevant; target reader is fully informed.
-- 3-4: Minor irrelevances and/or omissions may be present; target reader is on the whole informed.
-- 1-2: Irrelevances and misinterpretation of task may be present; target reader is minimally informed.
-- 0: Content totally irrelevant. Target reader is not informed.
+**Content** (0-5): did the writer do what the task asked, and would the intended reader have what they need?
+- 5: Everything written serves the task, and every required point is covered properly.
+- 3-4: The task is mostly done; there may be a small gap or a point that wanders off-topic, but the reader is generally well served.
+- 1-2: Parts of the task are missing or misread; the reader gets only some of what they need.
+- 0: The text does not answer the task.
 
-**Communicative Achievement** (0-5): Uses appropriate register and format. Communicates straightforward and complex ideas as appropriate.
-- 5: Uses the conventions of the communicative task with sufficient flexibility to communicate complex ideas in an effective way, holding the target reader's attention with ease, fulfilling all communicative purposes.
-- 3-4: Uses the conventions of the communicative task effectively to hold the target reader's attention and communicate straightforward and complex ideas, as appropriate.
-- 1-2: Uses the conventions of the communicative task in generally appropriate ways to communicate straightforward ideas.
-- 0: Performance below Band 1.
+**Communicative Achievement** (0-5): does the text work as the type of text requested (email, essay, review…), with a register and tone that suit the reader and purpose?
+- 5: The writer handles the genre with ease and flexibility, keeps the reader engaged and achieves every purpose of the task, including expressing more complex ideas where the level requires it.
+- 3-4: The genre conventions are used well; the reader stays interested and both simple and more complex ideas come across.
+- 1-2: The text is broadly appropriate to the genre, but only simple ideas are communicated clearly.
+- 0: Below the descriptions for band 1.
 
-**Organisation** (0-5): Text is well-organised and coherent, using a variety of cohesive devices and organisational patterns.
-- 5: Text is a well-organised, coherent whole, using a variety of cohesive devices and organisational patterns with flexibility.
-- 3-4: Text is generally well-organised and coherent, using a variety of linking words and cohesive devices.
-- 1-2: Text is connected and coherent, using basic linking words and a limited number of cohesive devices.
-- 0: Performance below Band 1.
+**Organisation** (0-5): is the text logically structured, and are ideas connected?
+- 5: The text reads as one coherent piece; linking and paragraphing are varied and used flexibly.
+- 3-4: The structure is clear overall, with a reasonable range of linkers and connecting devices.
+- 1-2: Ideas are connected, but mostly with basic linkers and a narrow set of devices.
+- 0: Below the descriptions for band 1.
 
-**Language** (0-5): Uses a range of vocabulary and grammatical forms with control and flexibility.
-- 5: Uses a range of vocabulary, including less common lexis, effectively and precisely. Uses a wide range of simple and complex grammatical forms with full control, flexibility and sophistication. Errors, if present, are related to less common words and structures.
-- 3-4: Uses a range of everyday vocabulary appropriately, with occasional inappropriate use of less common lexis. Uses a range of simple and some complex grammatical forms with a good degree of control. Errors do not impede communication.
-- 1-2: Uses everyday vocabulary generally appropriately. Uses simple grammatical forms with a good degree of control. Errors may impede meaning at times but message is clear.
-- 0: Performance below Band 1.
+**Language** (0-5): range and accuracy of vocabulary and grammar for the level.
+- 5: Wide, precise vocabulary (including less common words) and a broad mix of simple and complex structures, well controlled; any mistakes are with ambitious language.
+- 3-4: A good range of everyday vocabulary with occasional slips in less common words; simple and some complex structures with good control; mistakes do not get in the way of understanding.
+- 1-2: Everyday vocabulary used mostly appropriately; simple structures reasonably controlled; mistakes sometimes obscure meaning, but the message gets through.
+- 0: Below the descriptions for band 1.
 
 Your output is ALWAYS a valid JSON object with this exact structure. No prose before or after. No markdown code fences.
 

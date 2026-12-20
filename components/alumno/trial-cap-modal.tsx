@@ -15,7 +15,7 @@ interface Props {
  *
  * Le da 2 opciones:
  *   1. Actualizar ahora → portal Stripe (facturación)
- *   2. Esperar al día 8 (se activa automáticamente)
+ *   2. Seguir con la Práctica (la prueba es sin tarjeta)
  */
 export function TrialCapModal({ open, onClose, daysLeftInTrial }: Props) {
   if (!open) return null;
@@ -76,8 +76,8 @@ export function TrialCapModal({ open, onClose, daysLeftInTrial }: Props) {
                 </p>
                 <p className="text-xs text-muted mt-1 leading-relaxed">
                   Activa tu suscripción hoy mismo y desbloquea acceso
-                  ilimitado inmediatamente. Se te cobrará el primer pago
-                  al activar.
+                  ilimitado inmediatamente. El primer pago se cobra al
+                  activarla.
                 </p>
               </div>
               <ArrowRight className="h-4 w-4 text-navy flex-shrink-0 mt-1" />
@@ -90,18 +90,17 @@ export function TrialCapModal({ open, onClose, daysLeftInTrial }: Props) {
               <Clock className="h-4 w-4 text-muted flex-shrink-0 mt-1" />
               <div className="flex-1">
                 <p className="text-sm font-semibold text-ink">
-                  Esperar al día 8
+                  Seguir con la Práctica
                 </p>
                 <p className="text-xs text-muted mt-1 leading-relaxed">
                   {daysLeftInTrial !== null && daysLeftInTrial > 0 ? (
                     <>
-                      En <strong>{daysLeftInTrial} días</strong> tu suscripción
-                      se activará automáticamente y podrás empezar mocks
-                      ilimitadamente. No tienes que hacer nada.
+                      Te quedan <strong>{daysLeftInTrial} días</strong> de prueba
+                      para usar los ejercicios de Práctica.{" "}
                     </>
-                  ) : (
-                    "Tu suscripción se activará automáticamente el día 8 de tu trial y podrás empezar mocks ilimitadamente."
-                  )}
+                  ) : null}
+                  Como la prueba es sin tarjeta, no se te cobrará nada si no
+                  activas el plan tú.
                 </p>
               </div>
             </div>

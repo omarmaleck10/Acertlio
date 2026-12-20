@@ -23,7 +23,7 @@ import {
 export const metadata: Metadata = {
   title: { absolute: "Corrección de Writing Cambridge con IA en 30 segundos | Acertlio" },
   description:
-    "Corrige tus Writings B2 First, C1 Advanced y C2 Proficiency con IA en 30 segundos. Puntuación según los 4 criterios de Cambridge (Content, Communicative, Organisation, Language). Feedback específico en español. Prueba gratis.",
+    "Corrige tus Writings B2 First, C1 Advanced y C2 Proficiency con IA en 30 segundos. Puntuación según los 4 criterios públicos de Cambridge (Content, Communicative, Organisation, Language). Feedback específico en español. Prueba gratis.",
   alternates: { canonical: "/correccion-writing-ia" },
   keywords: [
     "corrección writing cambridge",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     title:
       "Corrección de Writing Cambridge con IA — los 4 criterios | Acertlio",
     description:
-      "Corrige tus Writings de A2 a C2 con IA en 30 segundos. Puntuación rúbrica Cambridge + feedback en español.",
+      "Corrige tus Writings de A2 a C2 con IA en 30 segundos. Puntuación con los criterios públicos de Cambridge + feedback en español.",
     url: "/correccion-writing-ia",
     type: "website",
   },
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Corrección de Writing Cambridge con IA en 30 segundos",
     description:
-      "Los 4 criterios de Cambridge. Feedback en español. Prueba gratis 1 writing sin registro.",
+      "Los 4 criterios públicos de Cambridge. Feedback en español. Prueba gratis 1 writing sin registro.",
   },
 };
 
@@ -65,7 +65,7 @@ const steps = [
     n: "02",
     icon: Zap,
     t: "La IA corrige en 30 segundos",
-    b: "Aplica los 4 criterios de evaluación de Cambridge. Genera puntuación, feedback específico y sugerencias de mejora en español.",
+    b: "Aplica los 4 criterios públicos de evaluación de Cambridge. Genera puntuación, feedback específico y sugerencias de mejora en español.",
   },
   {
     n: "03",
@@ -76,7 +76,7 @@ const steps = [
 ];
 
 // ═════════════════════════════════════════════════════
-// 4 criterios de la rúbrica Cambridge
+// 4 criterios de la criterios públicos de Cambridge
 // ═════════════════════════════════════════════════════
 const criteria = [
   {
@@ -110,60 +110,46 @@ const criteria = [
 // ═════════════════════════════════════════════════════
 const comparison = [
   {
-    feature: "Los 4 criterios de evaluación de Cambridge",
+    feature: "Sigue los 4 criterios públicos de evaluación de Cambridge",
     acertlio: true,
-    writeimprove: false,
-    chatgpt: "Solo si sabes el prompt",
+    solo: "Con las guías públicas",
     proffesor: true,
   },
   {
     feature: "Puntuación por criterio (0–5 cada uno)",
     acertlio: true,
-    writeimprove: false,
-    chatgpt: false,
-    proffesor: true,
+    solo: false,
+    proffesor: "Según el profesor",
   },
   {
-    feature: "Feedback en español",
+    feature: "Explicación en español",
     acertlio: true,
-    writeimprove: false,
-    chatgpt: "Sí, si lo pides",
-    proffesor: true,
+    solo: false,
+    proffesor: "Según el profesor",
   },
   {
-    feature: "Corrección en 30 segundos",
+    feature: "Respuesta en menos de un minuto",
     acertlio: true,
-    writeimprove: true,
-    chatgpt: true,
+    solo: false,
     proffesor: false,
   },
   {
-    feature: "Especializado en Cambridge (no genérico)",
+    feature: "Sugerencias de mejora concretas",
     acertlio: true,
-    writeimprove: "Parcial",
-    chatgpt: false,
+    solo: false,
     proffesor: true,
   },
   {
-    feature: "Sugerencias de mejora específicas",
+    feature: "Historial de tus Writings",
     acertlio: true,
-    writeimprove: false,
-    chatgpt: "Genéricas",
-    proffesor: true,
-  },
-  {
-    feature: "Guarda tu historial de writings",
-    acertlio: true,
-    writeimprove: true,
-    chatgpt: false,
-    proffesor: false,
+    solo: false,
+    proffesor: "Según el profesor",
   },
   {
     feature: "Precio",
-    acertlio: "9,95€/mes",
-    writeimprove: "Gratis",
-    chatgpt: "20€/mes",
-    proffesor: "40–60€/hora",
+    acertlio: "Desde 9,95 €/mes + IVA",
+    solo: "Gratis",
+    proffesor: "Por horas",
   },
 ];
 
@@ -210,12 +196,8 @@ In conclusion, reducing car use is a good idea, but is not the only solution. We
 // ═════════════════════════════════════════════════════
 const faqs = [
   {
-    q: "¿La IA de Acertlio es igual que ChatGPT?",
-    a: "No. ChatGPT es un modelo genérico: puedes pedirle que corrija un writing pero necesitas saber exactamente cómo pedirlo (prompt) y aún así el feedback será genérico. Acertlio usa un modelo de IA de última generación (Claude, de Anthropic) con un prompt especializado que aplica estrictamente los 4 criterios de evaluación de Cambridge y devuelve puntuación por criterio.",
-  },
-  {
-    q: "¿Y qué diferencia hay con Cambridge Write & Improve?",
-    a: "Write & Improve es una herramienta gratuita oficial de Cambridge, pero es genérica: te dice si tu texto tiene un nivel A2/B1/B2/etc, corrige errores de gramática y sugiere vocabulario. Pero NO aplica la rúbrica del examen (Content/Communicative/Organisation/Language), NO da puntuación por criterio y NO detecta si has cumplido con los puntos específicos que pedía la tarea. Acertlio sí.",
+    q: "¿En qué se diferencia de pedirle a un chatbot que me corrija?",
+    a: "Un chatbot genérico corrige lo que le pidas, como se lo pidas. Acertlio usa un modelo de IA (Claude, de Anthropic) con instrucciones preparadas para el Writing de cada nivel: tiene en cuenta la tarea y el número de palabras, puntúa los 4 criterios públicos de evaluación de Cambridge y te lo explica en español.",
   },
   {
     q: "¿La corrección de la IA es tan precisa como la de un profesor Cambridge examiner?",
@@ -223,11 +205,11 @@ const faqs = [
   },
   {
     q: "¿Qué niveles Cambridge cubre?",
-    a: "A2 Key, B1 Preliminary, B2 First, C1 Advanced y C2 Proficiency. Cada nivel usa una rúbrica ligeramente diferente (por ejemplo, C2 evalúa summary + comparison en Part 1) y la IA la aplica correctamente según el nivel que le indiques.",
+    a: "A2 Key, B1 Preliminary, B2 First, C1 Advanced y C2 Proficiency. Cada nivel usa una rúbrica ligeramente diferente (por ejemplo, C2 evalúa summary + comparison en Part 1) y la IA usa la del nivel que elijas.",
   },
   {
     q: "¿Puedo usarlo con mis alumnos si soy profesor?",
-    a: "Sí. Si tienes una academia, mira el plan Business: incluye panel del profesor donde puedes asignar mocks a tus alumnos, la IA corrige los Writings y tú validas o editas la corrección antes de pasarla al alumno. Muy útil para dar feedback rápido a grupos grandes.",
+    a: "Sí. Si tienes una academia, mira los planes para academias: incluyen panel del profesor donde puedes asignar mocks a tus alumnos, la IA corrige los Writings y tú validas o editas la corrección antes de pasarla al alumno. Muy útil para dar feedback rápido a grupos grandes.",
   },
   {
     q: "¿Cómo puedo probar antes de suscribirme?",
@@ -253,7 +235,7 @@ const jsonLd = {
       "@type": "Product",
       name: "Corrección de Writing Cambridge con IA — Acertlio",
       description:
-        "Corrector de Writing Cambridge con IA que aplica los 4 criterios de evaluación de Cambridge (Content, Communicative Achievement, Organisation, Language). Puntuación 0–20 y feedback específico en español.",
+        "Corrector de Writing Cambridge con IA que aplica los 4 criterios públicos de evaluación de Cambridge (Content, Communicative Achievement, Organisation, Language). Puntuación 0–20 y feedback específico en español.",
       brand: { "@type": "Brand", name: "Acertlio" },
       offers: {
         "@type": "Offer",
@@ -331,7 +313,7 @@ export default function CorreccionWritingIAPage() {
                 </h1>
                 <p className="mt-6 text-lg text-muted leading-relaxed">
                   Pega tu essay, letter, review, article o report. La IA aplica
-                  los <strong className="text-ink">4 criterios de evaluación de Cambridge</strong>{" "}
+                  los <strong className="text-ink">4 criterios públicos de evaluación de Cambridge</strong>{" "}
                   y te devuelve puntuación por criterio + feedback específico
                   <strong className="text-ink"> en español</strong>. Para B1
                   Preliminary, B2 First, C1 Advanced y C2 Proficiency.
@@ -342,7 +324,7 @@ export default function CorreccionWritingIAPage() {
                   </Link>
                   <Link href="/precios">
                     <Button variant="secondary" size="lg">
-                      Ver precios desde 9,95€/mes
+                      Ver precios desde 9,95 €/mes + IVA
                     </Button>
                   </Link>
                 </div>
@@ -354,7 +336,7 @@ export default function CorreccionWritingIAPage() {
                   </span>
                   <span className="flex items-center gap-2">
                     <Check className="h-4 w-4 text-ok" />
-                    Criterios de evaluación de Cambridge
+                    Criterios públicos de evaluación de Cambridge
                   </span>
                   <span className="flex items-center gap-2">
                     <Check className="h-4 w-4 text-ok" />
@@ -432,35 +414,19 @@ export default function CorreccionWritingIAPage() {
               </h2>
               <div className="mt-6 space-y-4 text-muted leading-relaxed">
                 <p>
-                  Puedes hacer 20 mocks de Reading y Listening por tu cuenta y
+                  Puedes hacer muchos ejercicios de Reading y Use of English por tu cuenta y
                   saber si vas bien porque las respuestas son objetivas. Pero
                   el Writing no. Un Writing sin corregir es solo texto: no
                   sabes si tu &ldquo;good vocabulary&rdquo; es realmente B2 o
                   aún es B1, ni si tu estructura vale un 3 o un 5.
                 </p>
                 <p>
-                  Y las opciones tradicionales son malas:
+                  Normalmente hay dos caminos: esperar a que un profesor te
+                  lo corrija, que lleva días y cuesta dinero, o corregirte tú
+                  sin saber qué criterio te está bajando la nota.
                 </p>
-                <ul className="ml-6 space-y-2 list-disc marker:text-saffron">
-                  <li>
-                    <strong className="text-ink">Un profesor humano</strong>:
-                    40-60€/hora y tarda 24-48 horas en devolverte la
-                    corrección.
-                  </li>
-                  <li>
-                    <strong className="text-ink">
-                      Cambridge Write &amp; Improve
-                    </strong>
-                    : gratis pero genérico (no aplica la rúbrica del examen).
-                  </li>
-                  <li>
-                    <strong className="text-ink">ChatGPT</strong>: te dice cosas
-                    útiles si sabes qué preguntarle, pero no está especializado
-                    y su feedback varía mucho.
-                  </li>
-                </ul>
                 <p>
-                  La IA de Acertlio aplica los criterios de evaluación de Cambridge y
+                  La IA de Acertlio aplica los criterios públicos de evaluación de Cambridge y
                   responde en español en 30 segundos. Escribe → corrige →
                   aprende → repite.
                 </p>
@@ -520,7 +486,7 @@ export default function CorreccionWritingIAPage() {
                 Qué evalúa la IA
               </p>
               <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                Los 4 criterios de evaluación de Cambridge.
+                Los 4 criterios públicos de evaluación de Cambridge.
               </h2>
               <p className="mt-4 text-muted leading-relaxed">
                 Cada criterio se puntúa de 0 a 5. La suma da tu nota total
@@ -664,12 +630,12 @@ export default function CorreccionWritingIAPage() {
                 Comparativa
               </p>
               <h2 className="font-semibold text-3xl md:text-4xl text-ink tracking-tight leading-tight">
-                Acertlio vs las alternativas.
+                Acertlio frente a corregirte solo o esperar a un profesor.
               </h2>
               <p className="mt-4 text-muted leading-relaxed">
-                Todas tienen su uso. Pero solo Acertlio combina los 4 criterios de Cambridge
-                + puntuación por criterio + feedback en español a precio de
-                trial mensual.
+                Un profesor sigue siendo la mejor referencia antes del examen.
+                La corrección con IA sirve para practicar mucho entre medias,
+                con nota por criterio y explicación en español.
               </p>
             </div>
 
@@ -685,10 +651,7 @@ export default function CorreccionWritingIAPage() {
                         Acertlio
                       </th>
                       <th className="text-center p-4 font-medium text-muted">
-                        Write &amp; Improve
-                      </th>
-                      <th className="text-center p-4 font-medium text-muted">
-                        ChatGPT
+                        Por tu cuenta
                       </th>
                       <th className="text-center p-4 font-medium text-muted">
                         Profesor
@@ -712,10 +675,7 @@ export default function CorreccionWritingIAPage() {
                           <ComparisonCell value={row.acertlio} />
                         </td>
                         <td className="p-4">
-                          <ComparisonCell value={row.writeimprove} />
-                        </td>
-                        <td className="p-4">
-                          <ComparisonCell value={row.chatgpt} />
+                          <ComparisonCell value={row.solo} />
                         </td>
                         <td className="p-4">
                           <ComparisonCell value={row.proffesor} />
@@ -748,7 +708,7 @@ export default function CorreccionWritingIAPage() {
                 {
                   icon: Target,
                   t: "Alumnos que preparan Cambridge",
-                  b: "Escribe → corrige → aprende → repite. En un mes puedes hacer 30 writings corregidos por 9,95€. Con un profesor te costaría 1.200€.",
+                  b: "Escribe → corrige → aprende → repite. Con el plan de alumno (9,95 €/mes + IVA) puedes corregir hasta 10 Writings al día, sin esperar a nadie.",
                 },
                 {
                   icon: Users,

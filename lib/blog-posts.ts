@@ -115,7 +115,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     slug: "writing-b2-first-5-ejemplos-corregidos",
     title: "Writing B2 First: 5 ejemplos de ensayos corregidos con nota (2026)",
     excerpt:
-      "Un essay y cuatro textos de Part 2 (email, article, report y review) corregidos por los 4 criterios de Cambridge, con feedback y cómo subir de grade.",
+      "Un essay y cuatro textos de Part 2 (email, article, report y review) corregidos por los 4 criterios públicos de Cambridge, con feedback y cómo subir de grade.",
     keyword: "writing b2 ejemplos",
     category: "Writing",
     publishedAt: "2026-12-17",
@@ -135,7 +135,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     slug: "que-es-el-b2-first-guia-completa",
     title: "Qué es el B2 First: estructura, usos y cómo prepararlo (guía 2026)",
     excerpt:
-      "El B2 First (antes FCE) es el examen Cambridge más solicitado en España. Explicamos qué es, qué acredita, cómo se estructura y para qué sirve — universidad, becas, oposiciones o trabajo.",
+      "El B2 First (antes FCE) es uno de los exámenes Cambridge más pedidos en España. Explicamos qué es, qué acredita, cómo se estructura y para qué sirve — universidad, becas, oposiciones o trabajo.",
     keyword: "que es el b2 first",
     category: "Info Niveles",
     publishedAt: "2026-08-06",

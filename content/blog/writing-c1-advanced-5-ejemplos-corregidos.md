@@ -17,7 +17,7 @@ Una de las mejores formas de preparar el **Writing del C1 Advanced** es ver qué
 
 Los textos son **originales**, escritos para este artículo. No reproducen Writings oficiales de Cambridge.
 
-## Cómo se evalúa el Writing C1 según los criterios de Cambridge
+## Cómo se evalúa el Writing C1 según los criterios públicos de Cambridge
 
 Antes de los ejemplos, el marco. Cambridge evalúa cada Writing en **4 criterios**, cada uno sobre 5 puntos:
 

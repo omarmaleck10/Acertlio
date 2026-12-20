@@ -17,7 +17,7 @@ import { siteConfig, OG_IMAGES } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: { absolute: "Acertlio · Simulacros tipo Cambridge online con corrección IA del Writing" },
   description:
-    "Prepara tu examen Cambridge de A2 a C2 con simulacros tipo Cambridge por ordenador y corrección IA del Writing en menos de un minuto con los criterios de Cambridge. Para alumnos y academias. Trial 7 días gratis.",
+    "Prepara tu examen Cambridge de A2 a C2 con simulacros tipo Cambridge por ordenador y corrección IA del Writing en menos de un minuto con los criterios públicos de Cambridge. Para alumnos y academias. Trial 7 días gratis.",
   alternates: { canonical: "/" },
   keywords: [
     "simulacros cambridge online",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: OG_IMAGES,
     title:
-      "Simulacros Cambridge Computer-Based con corrección IA — Acertlio",
+      "Simulacros tipo Cambridge por ordenador con corrección IA — Acertlio",
     description:
       "Prepara Cambridge con simulacros por ordenador. Corrección IA del Writing en menos de un minuto. Prueba 7 días gratis.",
     url: "/",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title:
-      "Simulacros Cambridge online con corrección IA — Acertlio",
+      "Simulacros tipo Cambridge online con corrección IA — Acertlio",
     description:
       "Simulacros de preparación A2-C2 en formato computer-based. Corrección IA del Writing en menos de un minuto.",
   },
@@ -91,7 +91,7 @@ const softwareJsonLd = {
   applicationCategory: "EducationalApplication",
   operatingSystem: "Web",
   description:
-    "Plataforma de simulacros Cambridge Computer-Based con corrección IA del Writing. Para alumnos individuales y academias de idiomas.",
+    "Plataforma de simulacros tipo Cambridge por ordenador con corrección IA del Writing. Para alumnos individuales y academias de idiomas.",
   url: siteConfig.url,
   offers: {
     "@type": "AggregateOffer",
@@ -124,15 +124,15 @@ const faqs = [
   },
   {
     q: "¿Cómo funciona la corrección IA del Writing?",
-    a: "En cuanto envías el Writing, la IA lo analiza siguiendo los 4 criterios de evaluación de Cambridge (Content, Communicative Achievement, Organisation, Language). En menos de un minuto te da una puntuación orientativa de 0-20 y feedback específico en español con sugerencias de mejora.",
+    a: "En cuanto envías el Writing, la IA lo analiza siguiendo los 4 criterios públicos de evaluación de Cambridge (Content, Communicative Achievement, Organisation, Language). En menos de un minuto te da una puntuación orientativa de 0-20 y feedback específico en español con sugerencias de mejora.",
   },
   {
     q: "¿Puedo usarlo si soy un alumno individual sin academia?",
-    a: "Sí. El plan Individual son 9,95 €/mes + IVA (12,04 € con IVA) e incluye acceso a todos los mocks, correcciones IA ilimitadas del Writing y los 250 ejercicios de práctica interactivos. Trial 7 días gratis sin tarjeta (con 20 ejercicios de práctica incluidos).",
+    a: "Sí. El plan Individual son 9,95 €/mes + IVA (12,04 € con IVA) e incluye acceso a todos los mocks, corrección IA del Writing (hasta 10 al día) y los 250 ejercicios de práctica interactivos. Trial 7 días gratis sin tarjeta (con 20 ejercicios de práctica incluidos).",
   },
   {
     q: "¿Y si tengo una academia?",
-    a: "Los planes para academias empiezan en 49,95€/mes (20 plazas). Incluyen panel del profesor, gestión multi-grupo, informes de progreso y corrección IA validada por el profesor. Consulta la página /academias para más detalles.",
+    a: "Los planes para academias empiezan en 49,95 €/mes + IVA (20 plazas). Incluyen panel del profesor, gestión multi-grupo, informes de progreso y corrección IA validada por el profesor. Consulta la página /academias para más detalles.",
   },
   {
     q: "¿Cuánto tarda en corregir un Writing la IA?",
@@ -144,7 +144,7 @@ const faqs = [
   },
   {
     q: "¿Dónde se alojan los datos?",
-    a: "En Frankfurt (Alemania), servidor de Supabase. Cifrado en reposo y en tránsito, cumplimiento GDPR y LOPD-GDD. Los datos de menores requieren consentimiento del tutor legal.",
+    a: "En Frankfurt (Alemania), servidor de Supabase. Cifrado en reposo y en tránsito, tratamiento según el RGPD y la LOPDGDD. Para menores de 14 años hace falta el consentimiento de su madre, padre o tutor.",
   },
 ];
 
@@ -219,6 +219,12 @@ export default function HomePage() {
                     </Button>
                   </Link>
                 </div>
+                <Link
+                  href="/prueba"
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-mint underline-offset-4 hover:underline"
+                >
+                  O haz la prueba rápida: 10 preguntas, sin registro →
+                </Link>
                 <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/75">
                   {["Sin tarjeta", "18 simulacros", "250 ejercicios"].map((t) => (
                     <li key={t} className="flex items-center gap-1.5">
@@ -285,7 +291,7 @@ export default function HomePage() {
                     Nota y feedback en menos de un minuto.
                   </h3>
                   <p className="mt-4 text-sm leading-relaxed text-muted">
-                    La IA evalúa tu texto con los 4 criterios de Cambridge y te
+                    La IA evalúa tu texto con los 4 criterios públicos de Cambridge y te
                     explica en español qué mejorar. En una academia, el profesor
                     la revisa y la ajusta.
                   </p>
@@ -424,7 +430,7 @@ export default function HomePage() {
                   9,95&nbsp;€<span className="ml-1 text-base font-normal tracking-normal text-muted">/mes + IVA</span>
                 </p>
                 <ul className="mt-6 space-y-2 text-sm text-ink">
-                  {["Todos los simulacros de tu nivel", "Correcciones IA del Writing ilimitadas", "250 ejercicios de práctica", "Sin permanencia"].map((i) => (
+                  {["Todos los simulacros de tu nivel", "Corrección IA del Writing, hasta 10 al día", "250 ejercicios de práctica", "Sin permanencia"].map((i) => (
                     <li key={i} className="flex items-center gap-2"><Check className="h-4 w-4 text-ok" />{i}</li>
                   ))}
                 </ul>

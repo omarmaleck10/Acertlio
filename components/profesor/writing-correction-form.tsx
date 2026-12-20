@@ -19,7 +19,7 @@ import {
 
 const initial: CorrectionResult = { error: null, success: null };
 
-// Rúbrica Cambridge simplificada como guía en la interfaz
+// Criterios públicos de Cambridge simplificada como guía en la interfaz
 const RUBRIC_HINTS = {
   content: {
     title: "Content",
@@ -126,7 +126,7 @@ export function WritingCorrectionForm({
       <header className="px-5 py-4 border-b border-rule bg-paper">
         <div className="flex items-center justify-between mb-1">
           <h2 className="text-xs uppercase tracking-wider text-muted font-medium">
-            Rúbrica Cambridge
+            Criterios públicos de Cambridge
           </h2>
           {wasCorrected && (
             <span className="inline-flex items-center gap-1 text-xs text-ok">

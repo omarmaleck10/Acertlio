@@ -30,7 +30,7 @@ const options: Array<{
     icon: Building2,
     title: "Tengo una academia pequeña",
     description: "Hasta 20 alumnos usando la plataforma a la vez.",
-    hint: "Plan Starter · 49,95 €/mes · 14 días gratis",
+    hint: "Plan Starter · 49,95 €/mes + IVA · 14 días gratis",
     href: "/empezar/academia?plan=starter",
   },
   {
@@ -38,7 +38,7 @@ const options: Array<{
     icon: Building,
     title: "Tengo una academia grande",
     description: "Hasta 100 alumnos usando la plataforma a la vez.",
-    hint: "Plan Business · 149,95 €/mes · 14 días gratis",
+    hint: "Plan Business · 149,95 €/mes + IVA · 14 días gratis",
     href: "/empezar/academia?plan=business",
   },
   {

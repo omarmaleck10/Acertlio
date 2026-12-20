@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "acertlio — simulacros tipo Cambridge",
     short_name: "acertlio",
-    description: "Simulacros Cambridge por ordenador de A2 a C2, con corrección de Writing con IA.",
+    description: "Simulacros tipo Cambridge por ordenador de A2 a C2, con corrección de Writing con IA.",
     start_url: "/",
     display: "standalone",
     background_color: "#FFFFFF",

@@ -158,7 +158,7 @@ Sí. La nota final es la media de las cuatro pruebas, así que una prueba floja 
 
 ## Practica el B1 Preliminary con Acertlio
 
-En Acertlio tienes **4 simulacros completos de B1 Preliminary** de Reading y Writing en el formato del examen por ordenador, y **50 ejercicios de práctica** por partes. El Reading se corrige al instante; el email y el artículo o la historia los corrige una IA con los criterios de Cambridge, con explicación en español. Todavía no incluimos Listening ni Speaking.
+En Acertlio tienes **4 simulacros completos de B1 Preliminary** de Reading y Writing en el formato del examen por ordenador, y **50 ejercicios de práctica** por partes. El Reading se corrige al instante; el email y el artículo o la historia los corrige una IA con los criterios públicos de Cambridge, con explicación en español. Todavía no incluimos Listening ni Speaking.
 
 [Ver la preparación del B1 Preliminary](/preparacion-b1-preliminary-online) · [Probar 7 días gratis](/empezar)
 

@@ -137,8 +137,9 @@ export function InviteLanding({ invite }: { invite: AcademyInvite }) {
               <div>
                 <p className="font-display text-lg font-semibold text-ink">Cuando terminen los {label}</p>
                 <p className="mt-1 leading-relaxed text-body">
-                  Decidís si seguir con el plan que mejor os encaje. Si no seguís, no
-                  se cobra nada: no os pedimos tarjeta para empezar.
+                  Dos semanas antes os escribimos para preguntaros si queréis seguir.
+                  Si no seguís, la cuenta se da de baja al terminar y no se cobra
+                  nada: no os pedimos tarjeta para empezar.
                 </p>
               </div>
             </div>

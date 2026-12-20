@@ -67,7 +67,7 @@ const TOC = [
 const faqs = [
   {
     q: "¿Es difícil aprobar el B2 First a la primera?",
-    a: "Aproximadamente el 70% de los candidatos aprueba a la primera según los datos históricos de Cambridge English. La clave está en la preparación estructurada: entender la rúbrica del examen, hacer simulacros regulares, y trabajar los errores frecuentes de hispanohablantes.",
+    a: "Depende del punto de partida, pero se puede si llegas con nivel B2 real y conoces el examen. La clave está en la preparación estructurada: entender la rúbrica del examen, hacer simulacros regulares, y trabajar los errores frecuentes de hispanohablantes.",
   },
   {
     q: "¿Cuánto tiempo se tarda en preparar el B2 First desde cero?",
@@ -91,7 +91,7 @@ const faqs = [
   },
   {
     q: "¿Qué hago si suspendo el B2 First?",
-    a: "Si suspendes con Grade C-B (147-159 puntos) recibes el certificado del nivel B1 automáticamente, así que no te vas sin nada. Analiza qué parte fallaste (Cambridge te da el desglose), refuerza esa parte específicamente y preséntate en 2-3 meses. No caigas en el error de presentarte a la siguiente convocatoria sin cambiar nada de tu preparación.",
+    a: "Si sacas entre 140 y 159 puntos no apruebas el B2, pero recibes un certificado de nivel B1, así que no te vas sin nada. Analiza qué parte fallaste (Cambridge te da el desglose), refuerza esa parte específicamente y preséntate en 2-3 meses. No caigas en el error de presentarte a la siguiente convocatoria sin cambiar nada de tu preparación.",
   },
 ];
 
@@ -238,14 +238,10 @@ export default function Post() {
             {/* Intro */}
             <div className="prose-content space-y-5 text-ink text-lg leading-relaxed">
               <p className="text-xl text-muted">
-                El B2 First es el examen más solicitado en España: lo piden
+                El B2 First es uno de los exámenes de inglés más pedidos en España: lo piden
                 universidades para dar por acreditado el nivel exigido en
-                grados, oposiciones y muchos programas de becas. Según los
-                datos históricos de Cambridge English,{" "}
-                <strong className="text-ink">
-                  aproximadamente el 70% de los candidatos aprueba a la primera
-                </strong>
-                . El 30% restante suele fallar por las mismas razones:
+                grados, oposiciones y muchos programas de becas. Quien no lo
+                aprueba a la primera suele fallar por las mismas razones:
                 subestimar el Writing, no practicar bajo condiciones reales de
                 examen, y llegar el día D sin haber visto nunca la interfaz
                 computer-based.
@@ -440,9 +436,9 @@ export default function Post() {
               </div>
 
               <p>
-                Si suspendes con puntuación entre 147 y 159, recibes
+                Si suspendes con una puntuación entre 140 y 159, recibes
                 automáticamente un certificado de nivel B1. No te vas sin nada,
-                pero obviamente no es lo que buscabas. Por debajo de 147, no
+                pero obviamente no es lo que buscabas. Por debajo de 140, no
                 hay certificado.
               </p>
               <p>
@@ -904,7 +900,7 @@ export default function Post() {
                 <p className="mt-4 text-white/80 leading-relaxed">
                   7 días gratis. 3 mocks completos incluidos. Formato
                   computer-based como el del examen. Corrección IA del
-                  Writing con rúbrica Cambridge en 30 segundos.
+                  Writing con criterios públicos de Cambridge en 30 segundos.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link href="/empezar">

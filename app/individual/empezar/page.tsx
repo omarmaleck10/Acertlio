@@ -31,6 +31,8 @@ const SOURCES = [
   { value: "google", label: "Google" },
   { value: "instagram", label: "Instagram" },
   { value: "tiktok", label: "TikTok" },
+  { value: "youtube", label: "YouTube" },
+  { value: "linkedin", label: "LinkedIn" },
   { value: "friend", label: "Un amigo o familiar" },
   { value: "academy", label: "Mi academia" },
   { value: "other", label: "Otro" },

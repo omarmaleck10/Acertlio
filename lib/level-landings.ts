@@ -42,7 +42,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
       kicker: "A2 Key · KET",
       title: "Prepara tu A2 Key online con simulacros de preparación",
       subtitle:
-        "Simulacros A2 Key en formato Computer-Based: Reading y Writing con corrección al instante. Listening, próximamente.",
+        "Simulacros A2 Key en formato Computer-Based: Reading y Writing con corrección al instante. Por ahora no incluye Listening.",
     },
     examParts: [
       {
@@ -72,7 +72,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     benefits: [
       "Formato Computer-Based con la estructura del examen de Cambridge",
       "Corrección instantánea de Reading con nota Cambridge English Scale",
-      "Writing corregido con los 4 criterios de evaluación de Cambridge",
+      "Writing corregido con los 4 criterios públicos de evaluación de Cambridge",
       "Simulacros repetibles: practica cada mock las veces que necesites",
       "Estadísticas personalizadas de tu progreso por parte",
       "Sin descargas ni instalaciones: entra desde cualquier ordenador",
@@ -114,7 +114,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
       kicker: "B1 Preliminary · PET",
       title: "Prepara tu B1 Preliminary con simulacros de preparación",
       subtitle:
-        "Simulacros B1 Preliminary en formato Computer-Based: Reading y Writing con corrección instantánea. Listening, próximamente.",
+        "Simulacros B1 Preliminary en formato Computer-Based: Reading y Writing con corrección instantánea. Por ahora no incluye Listening.",
     },
     examParts: [
       {
@@ -149,7 +149,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     benefits: [
       "Formato Computer-Based con la estructura del examen de Cambridge",
       "Corrección instantánea con nota Cambridge English Scale",
-      "Writing corregido con los 4 criterios de evaluación de Cambridge",
+      "Writing corregido con los 4 criterios públicos de evaluación de Cambridge",
       "Feedback pedagógico: sabe dónde estás fallando y qué mejorar",
       "Repite los mocks tantas veces como quieras",
       "Simulacros construidos por profesionales con años de experiencia Cambridge",
@@ -182,7 +182,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
       kicker: "B2 First · FCE",
       title: "Prepara tu B2 First online con simulacros de preparación",
       subtitle:
-        "Simulacros B2 First en formato Computer-Based: Reading & Use of English y Writing, con resultado en Cambridge English Scale. Listening, próximamente.",
+        "Simulacros B2 First en formato Computer-Based: Reading & Use of English y Writing, con una nota estimada en la Cambridge English Scale. Por ahora no incluye Listening.",
     },
     examParts: [
       {
@@ -217,7 +217,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     benefits: [
       "Formato Computer-Based con la estructura del examen",
       "Corrección automática con Cambridge English Scale",
-      "Writing corregido con los 4 criterios de Cambridge (4 × 5 puntos)",
+      "Writing corregido con los 4 criterios públicos de Cambridge (4 × 5 puntos)",
       "Feedback pedagógico personalizado en Reading y Use of English",
       "Simulacros con dificultad calibrada al examen real",
       "Repite mocks las veces que necesites hasta dominar cada tipo de pregunta",
@@ -251,7 +251,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
       kicker: "C1 Advanced · CAE",
       title: "Prepara tu C1 Advanced con simulacros de preparación",
       subtitle:
-        "Simulacros C1 Advanced en formato Computer-Based: Reading & Use of English y Writing, con resultado en Cambridge English Scale. Listening, próximamente.",
+        "Simulacros C1 Advanced en formato Computer-Based: Reading & Use of English y Writing, con una nota estimada en la Cambridge English Scale. Por ahora no incluye Listening.",
     },
     examParts: [
       {
@@ -287,7 +287,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     benefits: [
       "Formato Computer-Based con la estructura del examen",
       "Corrección automática con Cambridge English Scale (160-210)",
-      "Writing corregido con los 4 criterios de evaluación de Cambridge",
+      "Writing corregido con los 4 criterios públicos de evaluación de Cambridge",
       "Feedback pedagógico: sabe qué grammar/vocabulary trabajar",
       "Simulacros calibrados al nivel real del examen C1",
       "Repite los mocks tantas veces como necesites",
@@ -321,7 +321,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
       kicker: "C2 Proficiency · CPE",
       title: "Prepara tu C2 Proficiency online con simulacros de preparación",
       subtitle:
-        "El nivel más alto de Cambridge en formato Computer-Based: Reading & Use of English y Writing con corrección instantánea. Listening, próximamente.",
+        "El nivel más alto de Cambridge en formato Computer-Based: Reading & Use of English y Writing con corrección instantánea. Por ahora no incluye Listening.",
     },
     examParts: [
       {
@@ -356,7 +356,7 @@ export const LEVEL_LANDINGS: Record<string, LevelLandingConfig> = {
     benefits: [
       "Formato Computer-Based con la estructura del examen",
       "Corrección automática con Cambridge English Scale (180-230)",
-      "Writing corregido con los 4 criterios de evaluación de Cambridge",
+      "Writing corregido con los 4 criterios públicos de evaluación de Cambridge",
       "Feedback pedagógico específico para nivel proficiency",
       "Contenido calibrado al nivel más alto del examen real",
       "Repite mocks tantas veces como necesites",

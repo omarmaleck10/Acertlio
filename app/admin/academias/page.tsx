@@ -1,5 +1,6 @@
 import { Building2 } from "lucide-react";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { setAcademyAccessAction } from "./actions";
 
 export default async function AdminAcademiasPage() {
   const admin = createAdminClient();
@@ -8,6 +9,12 @@ export default async function AdminAcademiasPage() {
     .from("academies")
     .select("id, name, cif, city, plan, total_seats, status, created_at, email")
     .order("created_at", { ascending: false });
+
+  const { data: subs } = await admin
+    .from("subscriptions")
+    .select("academy_id, status, trial_ends_at, stripe_subscription_id")
+    .not("academy_id", "is", null);
+  const subByAcademy = new Map((subs ?? []).map((x) => [x.academy_id as string, x]));
 
   // Para cada academia, conteo de alumnos y licencias usadas
   const academiesEnriched = await Promise.all(
@@ -26,7 +33,7 @@ export default async function AdminAcademiasPage() {
           .eq("is_active", true)
           .not("student_id", "is", null),
       ]);
-      return { ...a, studentCount: students ?? 0, usedLic: usedLic ?? 0 };
+      return { ...a, studentCount: students ?? 0, usedLic: usedLic ?? 0, sub: subByAcademy.get(a.id) ?? null };
     })
   );
 
@@ -52,7 +59,9 @@ export default async function AdminAcademiasPage() {
                 <th className="text-right px-4 py-3 font-medium">Plazas</th>
                 <th className="text-right px-4 py-3 font-medium">Alumnos</th>
                 <th className="text-left px-4 py-3 font-medium">Estado</th>
+                <th className="text-left px-4 py-3 font-medium">Prueba</th>
                 <th className="text-right px-4 py-3 font-medium">Alta</th>
+                <th className="text-right px-4 py-3 font-medium">Acceso</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-rule">
@@ -83,8 +92,34 @@ export default async function AdminAcademiasPage() {
                       {a.status}
                     </span>
                   </td>
+                  <td className="px-4 py-3 text-xs text-muted">
+                    {a.sub?.trial_ends_at
+                      ? `${a.sub.status === "trialing" ? "Termina" : "Terminó"} el ${new Date(a.sub.trial_ends_at).toLocaleDateString("es-ES")}`
+                      : "—"}
+                    {a.sub?.stripe_subscription_id ? " · Stripe" : ""}
+                  </td>
                   <td className="px-4 py-3 text-right text-xs text-muted">
                     {new Date(a.created_at).toLocaleDateString("es-ES")}
+                  </td>
+                  <td className="px-4 py-3 text-right">
+                    <div className="flex justify-end gap-1.5">
+                      {[
+                        { mode: "extend", label: "+30 días" },
+                        { mode: "active", label: "Activar" },
+                        { mode: "cancel", label: "Dar de baja" },
+                      ].map((b) => (
+                        <form key={b.mode} action={setAcademyAccessAction}>
+                          <input type="hidden" name="academy_id" value={a.id} />
+                          <input type="hidden" name="mode" value={b.mode} />
+                          <button
+                            type="submit"
+                            className="rounded border border-rule px-2 py-1 text-xs text-ink hover:border-navy/40"
+                          >
+                            {b.label}
+                          </button>
+                        </form>
+                      ))}
+                    </div>
                   </td>
                 </tr>
               ))}

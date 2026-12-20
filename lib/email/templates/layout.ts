@@ -102,7 +102,7 @@ export function emailLayout({
           <tr>
             <td style="padding: 20px 32px; border-top: 1px solid ${RULE}; background-color:${PAPER}; border-radius: 0 0 8px 8px;">
               <p style="margin:0; font-size:12px; color:${MUTED}; line-height:1.5;">
-                Acertlio · Simulacros Cambridge Computer-Based para academias.<br />
+                Acertlio · Simulacros tipo Cambridge por ordenador para academias.<br />
                 <a href="https://acertlio.com" style="color:${NAVY}; text-decoration:none;">acertlio.com</a>
               </p>
             </td>

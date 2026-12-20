@@ -417,7 +417,7 @@ export async function loadResultData(
         organisation_score: wc.organisation_score,
         language_score: wc.language_score,
         total_score: wc.total_score,
-        max_score: 20, // Rúbrica Cambridge: 4 criterios x 5 puntos
+        max_score: 20, // Criterios públicos de Cambridge: 4 criterios x 5 puntos
         teacher_notes: (wc.feedback as string | null) ?? null,
         corrected_at: effectiveCorrectedAt,
         corrected_by_ai: isCorrectedByAI,

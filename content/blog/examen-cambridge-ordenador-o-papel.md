@@ -98,7 +98,7 @@ No. Las tareas y los tiempos son los mismos. Lo que cambia es la forma de respon
 
 ## Practica en el formato del examen por ordenador
 
-Acertlio reproduce el formato del examen por ordenador: reloj en pantalla, preguntas por partes, contador de palabras en el Writing y corrección al terminar. Tienes simulacros de **A2 Key a C2 Proficiency**, y el Writing lo corrige una IA con los criterios de Cambridge en menos de un minuto.
+Acertlio reproduce el formato del examen por ordenador: reloj en pantalla, preguntas por partes, contador de palabras en el Writing y corrección al terminar. Tienes simulacros de **A2 Key a C2 Proficiency**, y el Writing lo corrige una IA con los criterios públicos de Cambridge en menos de un minuto.
 
 [Probar 7 días gratis](/empezar) · [Ver cómo es el examen por ordenador](/examen-cambridge-computer-based)
 

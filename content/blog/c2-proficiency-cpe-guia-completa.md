@@ -146,7 +146,7 @@ El salto se nota sobre todo en el Use of English (estructuras y vocabulario meno
 
 ## Practica el C2 Proficiency con Acertlio
 
-En Acertlio tienes **2 simulacros completos de C2 Proficiency** de Reading and Use of English y Writing en el formato del examen por ordenador, y **50 ejercicios de práctica** (15 de Reading, 26 de Use of English y 9 de Writing). El Reading y el Use of English se corrigen al instante; el Writing lo corrige una IA con los criterios de Cambridge y te explica en español qué mejorar.
+En Acertlio tienes **2 simulacros completos de C2 Proficiency** de Reading and Use of English y Writing en el formato del examen por ordenador, y **50 ejercicios de práctica** (15 de Reading, 26 de Use of English y 9 de Writing). El Reading y el Use of English se corrigen al instante; el Writing lo corrige una IA con los criterios públicos de Cambridge y te explica en español qué mejorar.
 
 [Ver la preparación del C2 Proficiency](/preparacion-c2-proficiency-online) · [Probar 7 días gratis](/empezar)
 

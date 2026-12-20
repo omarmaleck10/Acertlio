@@ -35,6 +35,8 @@ const PUBLIC_PATHS = [
   "/correccion-writing-ia",
   "/examen-cambridge-computer-based",
   "/que-es-acertlio",
+  // Prueba rápida sin registro (tráfico de redes)
+  "/prueba",
   // Invitaciones privadas para academias (no indexables)
   "/invitacion",
   "/preparacion-a2-key-online",
@@ -71,7 +73,15 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
-  let supabaseResponse = NextResponse.next({ request });
+  // La ruta viaja en una cabecera para que los layouts sepan en qué página
+  // están (p. ej. dejar Facturación abierta a una academia dada de baja).
+  const forwardHeaders = () => {
+    const h = new Headers(request.headers);
+    h.set("x-pathname", request.nextUrl.pathname);
+    return h;
+  };
+
+  let supabaseResponse = NextResponse.next({ request: { headers: forwardHeaders() } });
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -87,7 +97,7 @@ export async function middleware(request: NextRequest) {
           cookiesToSet.forEach(({ name, value }) =>
             request.cookies.set(name, value)
           );
-          supabaseResponse = NextResponse.next({ request });
+          supabaseResponse = NextResponse.next({ request: { headers: forwardHeaders() } });
           cookiesToSet.forEach(({ name, value, options }) =>
             supabaseResponse.cookies.set(name, value, options)
           );

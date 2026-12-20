@@ -223,7 +223,7 @@ export default async function MarkdownPostPage({ params }: Props) {
                 </h2>
                 <p className="mt-4 text-white/80 leading-relaxed">
                   7 días gratis sin tarjeta: simulacros en formato Computer-Based, corrección IA del Writing por
-                  los 4 criterios de Cambridge y ejercicios de práctica interactivos.
+                  los 4 criterios públicos de Cambridge y ejercicios de práctica interactivos.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link href="/empezar">

@@ -34,7 +34,7 @@ export function TrialBanner({ status }: Props) {
               </p>
               <p className="text-xs text-muted mt-0.5">
                 Simulacros: {status.mocks_used}/{status.cap} usados.
-                Se activa tu suscripción el día 8 automáticamente.
+                Sin tarjeta: no se te cobra nada si no activas el plan.
               </p>
             </div>
           </div>
@@ -61,8 +61,8 @@ export function TrialBanner({ status }: Props) {
               </p>
               <p className="text-xs text-muted mt-0.5">
                 Simulacros: {status.mocks_used}/{status.cap} usados.
-                Tu suscripción se activará automáticamente y pasarás a
-                acceso ilimitado.
+                Para seguir cuando acabe la prueba, activa tu plan desde
+                facturación.
               </p>
             </div>
           </div>
@@ -87,10 +87,9 @@ export function TrialBanner({ status }: Props) {
               <strong>Has completado tus 3 simulacros de prueba</strong>
             </p>
             <p className="text-xs text-muted mt-0.5">
-              Espera al día 8 y tu suscripción se activará automáticamente
-              con acceso ilimitado a tus mocks.
+              Para hacer más simulacros, activa tu plan.
               {status.days_left_in_trial !== null && status.days_left_in_trial > 0
-                ? ` Quedan ${status.days_left_in_trial} días.`
+                ? ` Te quedan ${status.days_left_in_trial} días de prueba para la Práctica.`
                 : ""}
               {" "}Puedes seguir revisando los mocks que ya empezaste, o
               actualizar tu plan desde tu panel de facturación.

@@ -72,7 +72,7 @@ export function inviteTeacherEmail(params: {
 
     <p style="margin: 0 0 16px 0;">
       <strong>${escapeHtml(params.academyName)}</strong> te ha invitado a unirte a Acertlio como profesor.
-      Acertlio es la plataforma de simulacros Cambridge Computer-Based que usa tu academia
+      Acertlio es la plataforma de simulacros tipo Cambridge por ordenador que usa tu academia
       para preparar a los alumnos con la misma interfaz, tiempos y reglas del examen real.
     </p>
 
@@ -83,7 +83,7 @@ export function inviteTeacherEmail(params: {
     <ul style="margin: 0 0 24px 0; padding-left: 20px;">
       <li style="margin-bottom: 8px;">Ver los alumnos que la academia te asigne.</li>
       <li style="margin-bottom: 8px;">Asignar simulacros a alumnos individuales o a grupos enteros.</li>
-      <li style="margin-bottom: 8px;">Corregir los Writings con los 4 criterios de evaluación de Cambridge.</li>
+      <li style="margin-bottom: 8px;">Corregir los Writings con los 4 criterios públicos de evaluación de Cambridge.</li>
       <li style="margin-bottom: 8px;">Ver estadísticas de rendimiento de tus grupos.</li>
     </ul>
 

@@ -166,7 +166,7 @@ Sí. Las tareas son idénticas a las del examen en papel y los resultados llegan
 
 ## Practica el A2 Key con Acertlio
 
-En Acertlio tienes **4 simulacros completos de A2 Key** de Reading and Writing en el formato del examen por ordenador, y **50 ejercicios de práctica** por partes. El Reading se corrige al instante y los textos de las partes 6 y 7 los corrige una IA con los criterios de Cambridge, con explicación en español. Todavía no incluimos Listening ni Speaking.
+En Acertlio tienes **4 simulacros completos de A2 Key** de Reading and Writing en el formato del examen por ordenador, y **50 ejercicios de práctica** por partes. El Reading se corrige al instante y los textos de las partes 6 y 7 los corrige una IA con los criterios públicos de Cambridge, con explicación en español. Todavía no incluimos Listening ni Speaking.
 
 [Ver la preparación del A2 Key](/preparacion-a2-key-online) · [Probar 7 días gratis](/empezar)
 

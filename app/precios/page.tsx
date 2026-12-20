@@ -87,7 +87,7 @@ export default async function PreciosPage(
           "@type": "Product",
           name: "Acertlio",
           description:
-            "Plataforma de simulacros Cambridge Computer-Based para academias españolas y alumnos individuales.",
+            "Plataforma de simulacros tipo Cambridge por ordenador para academias españolas y alumnos individuales.",
           brand: { "@type": "Brand", name: "Acertlio" },
           offers: {
             "@type": "AggregateOffer",

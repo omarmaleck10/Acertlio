@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendEmail } from "@/lib/email/brevo";
 import { trialEndingEmail, trialEndedEmail } from "@/lib/email/templates/trial";
+import { runAcademyTrialLifecycle } from "@/lib/academies/trial-lifecycle";
 
 /**
  * Cron diario: avisos del periodo de prueba de alumnos individuales que
@@ -14,6 +15,9 @@ import { trialEndingEmail, trialEndedEmail } from "@/lib/email/templates/trial";
  * Cada aviso se envía una sola vez: antes de enviar se marca la fecha en
  * profiles (trial_reminder_sent_at / trial_ended_email_sent_at) con una
  * actualización condicional, así una ejecución repetida no duplica.
+ *
+ * También lleva el fin de prueba de las academias (lib/academies/trial-lifecycle):
+ * aviso dos semanas antes, último aviso y baja al terminar.
  *
  * Autenticación: Authorization: Bearer CRON_SECRET (Vercel Cron lo añade).
  */
@@ -69,9 +73,11 @@ export async function GET(request: NextRequest) {
       .limit(MAX_PER_RUN),
   ]);
 
+  const academies = await runAcademyTrialLifecycle(now);
+
   const all = [...(ending ?? []), ...(ended ?? [])] as Candidate[];
   if (all.length === 0) {
-    return NextResponse.json({ reminders: 0, ended: 0 });
+    return NextResponse.json({ reminders: 0, ended: 0, academies });
   }
 
   const ids = Array.from(new Set(all.map((c) => c.id)));
@@ -152,5 +158,5 @@ export async function GET(request: NextRequest) {
     if (ok) result.ended++;
   }
 
-  return NextResponse.json(result);
+  return NextResponse.json({ ...result, academies });
 }
