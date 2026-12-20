@@ -124,6 +124,7 @@ export async function autogradePaperAttempt(
   let correctCount = 0;
   let totalCount = 0;
   let writingPending = 0;
+  const perAnswer: { question_id: string; is_correct: boolean; points_earned: number }[] = [];
 
   for (const q of questions) {
     // Skip writing (se corrige a mano)
@@ -158,7 +159,21 @@ export async function autogradePaperAttempt(
       rawScore += points;
       correctCount += 1;
     }
+    perAnswer.push({ question_id: q.id, is_correct: isCorrect, points_earned: isCorrect ? points : 0 });
   }
+
+  // Guardar el resultado de cada respuesta: recalculateAttemptScore suma
+  // answers.points_earned para la nota global del intento.
+  const now = new Date().toISOString();
+  await Promise.all(
+    perAnswer.map((a) =>
+      admin
+        .from("answers")
+        .update({ is_correct: a.is_correct, points_earned: a.points_earned, updated_at: now })
+        .eq("paper_attempt_id", paperAttemptId)
+        .eq("question_id", a.question_id),
+    ),
+  );
 
   // 7. Guardar en paper_attempt
   await admin

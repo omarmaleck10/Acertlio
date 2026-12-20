@@ -447,6 +447,14 @@ export async function closePaperAction(
     // No bloqueamos el flujo — el paper ya está cerrado correctamente.
   }
 
+  // Nota global del intento (la usan los informes del profesor y la dirección).
+  try {
+    const { recalculateAttemptScore } = await import("@/lib/exams/recalculate");
+    await recalculateAttemptScore(attempt.id);
+  } catch (e) {
+    console.error("[recalculate] Failed at close time:", e);
+  }
+
   revalidatePath(`/alumno/examenes/${examId}`);
   return {};
 }

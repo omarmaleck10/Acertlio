@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Users, ClipboardCheck, FileText, ArrowRight } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/supabase/user";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { countPendingWritings } from "@/lib/writing/teacher-scope";
 
 export default async function ProfesorResumenPage() {
   const supabase = createClient();
@@ -28,6 +30,18 @@ export default async function ProfesorResumenPage() {
 
   const totalStudents = studentIds.length;
 
+  // Simulacros entregados por tus alumnos en los últimos 30 días y Writings por corregir.
+  const since = new Date(Date.now() - 30 * 24 * 3600_000).toISOString();
+  const { count: recentMocks } = studentIds.length
+    ? await createAdminClient()
+        .from("paper_attempts")
+        .select("id", { count: "exact", head: true })
+        .in("student_id", studentIds)
+        .in("status", ["completed", "time_expired"])
+        .gte("completed_at", since)
+    : { count: 0 };
+  const pendingWritings = await countPendingWritings(user.profile).catch(() => 0);
+
   return (
     <div className="px-8 py-8 max-w-5xl">
       <header className="mb-8">
@@ -53,14 +67,14 @@ export default async function ProfesorResumenPage() {
         <StatCard
           icon={<ClipboardCheck className="h-4 w-4" />}
           label="Simulacros"
-          value="0"
-          hint="Próximamente"
+          value={String(recentMocks ?? 0)}
+          hint="Partes entregadas en 30 días"
           href="/profesor/simulacros"
         />
         <StatCard
           icon={<FileText className="h-4 w-4" />}
           label="Writings"
-          value="0"
+          value={String(pendingWritings)}
           hint="Pendientes de corregir"
           href="/profesor/writing"
         />
